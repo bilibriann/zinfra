@@ -117,6 +117,10 @@ export default async function Home() {
           sizes="100vw"
           className="-z-10 object-cover object-right"
         />
+        {/* Velo del azul de marca sobre la foto, a prueba: unifica el hero con el
+            header y le da fondo parejo al texto blanco. La opacidad es el único
+            valor a ajustar. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary/60" />
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-12 lg:py-28">
           <Reveal>
             <p
