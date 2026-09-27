@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   // idéntico al de antes de existir el deploy provisorio. No se usa assetPrefix:
   // la doc lo reserva para CDNs y desaconseja usarlo para servir en un sub-path.
   basePath,
-  // Hostinger es hosting estático: no corre Node. Sin 'export' el build genera un
+  // HostGator es hosting estático: no corre Node. Sin 'export' el build genera un
   // servidor que allí no puede arrancar. Es también lo que vuelve ilegales headers(),
   // cookies() y revalidate en todo el proyecto.
   output: 'export',

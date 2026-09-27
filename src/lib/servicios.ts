@@ -60,8 +60,10 @@ async function comoFamilias(valor: unknown): Promise<FamiliaProducto[]> {
   const familias = await Promise.all(
     valor.map(async (f): Promise<FamiliaProducto[]> => {
       if (typeof f !== 'object' || f === null) return []
-      const { nombre, subtitulo, destacados, items, imagen, pieDeFoto } =
-        f as Record<string, unknown>
+      const { nombre, subtitulo, destacados, items, imagen, pieDeFoto } = f as Record<
+        string,
+        unknown
+      >
       if (typeof nombre !== 'string') return []
       const ruta = typeof imagen === 'string' ? imagen : ''
       return [
@@ -112,7 +114,8 @@ async function normalizar(data: Record<string, unknown>): Promise<Servicio> {
   return {
     slug: String(data.slug ?? ''),
     titulo: String(data.titulo ?? ''),
-    tituloSeo: typeof data.tituloSeo === 'string' ? data.tituloSeo : String(data.titulo ?? ''),
+    tituloSeo:
+      typeof data.tituloSeo === 'string' ? data.tituloSeo : String(data.titulo ?? ''),
     resumen: String(data.resumen ?? ''),
     descripcion: String(data.descripcion ?? ''),
     alcance: typeof data.alcance === 'string' ? data.alcance : '',

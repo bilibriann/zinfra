@@ -5,7 +5,7 @@
  *
  * Los originales del cliente son de cámara: 349 MB en total, hasta 48 megapíxeles
  * por archivo. Todo lo que vive en public/ se copia tal cual a out/ y de ahí sube
- * a Hostinger, así que los originales se guardan fuera (assets-originales/, que va
+ * a HostGator, así que los originales se guardan fuera (assets-originales/, que va
  * en .gitignore) y aquí se derivan las copias webp que sí se publican.
  *
  * El encuadre es `contain` sobre blanco, no `cover`: son fotos de producto sobre

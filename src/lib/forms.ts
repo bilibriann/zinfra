@@ -6,8 +6,8 @@ export interface FormResult {
 }
 
 /**
- * Único camino de envío del sitio. Contacto, newsletter y las cotizaciones por
- * producto pasan todos por aquí; no agregues un segundo `fetch` en otro lado.
+ * Único camino de envío del sitio. El formulario de cotización y cualquier otro
+ * formulario que se sume pasan por aquí; no agregues un segundo `fetch` en otro lado.
  *
  * El destinatario sale siempre de CONTACT_EMAIL (src/config.ts). Ojo: en el
  * plan gratuito Web3Forms entrega al buzón asociado a la access key e ignora

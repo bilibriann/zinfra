@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verifica `out/` antes de subirlo a Hostinger. Existe porque los tres modos de
+ * Verifica `out/` antes de subirlo a HostGator. Existe porque los tres modos de
  * fallo que tiene este export son silenciosos: el sitio se ve bien en local y
  * llega roto al hosting.
  *
@@ -60,7 +60,7 @@ if (index.includes('/zinfra/_next/')) {
 const js = await bundle()
 if (!js.includes('api.web3forms.com')) {
   fallos.push(
-    'El endpoint de formularios no quedó en el bundle: falta .env al construir. Contacto, newsletter y cotizaciones quedarían muertos.'
+    'El endpoint de formularios no quedó en el bundle: falta .env al construir. El formulario de cotización quedaría muerto.'
   )
 } else if (js.includes('PEGA_AQUI_LA_ACCESS_KEY')) {
   fallos.push(
@@ -68,13 +68,15 @@ if (!js.includes('api.web3forms.com')) {
   )
 }
 
-// 4. Contenido de prueba que no debe publicarse.
-const noticiasDir = path.join(OUT, 'noticias')
-try {
-  const hay = (await readdir(noticiasDir)).filter((f) => f.includes('prueba'))
-  if (hay.length) avisos.push(`Noticias placeholder en el export: ${hay.join(', ')}`)
-} catch {
-  /* sin carpeta noticias: correcto */
+// 4. Dominio — mientras siteConfig.url siga en TODO, los canonical, el sitemap y
+// la ficha para buscadores apuntan a un dominio que no existe.
+if (index.includes('todo.cl')) {
+  avisos.push('siteConfig.url sigue en TODO: canonical y sitemap apuntan a todo.cl.')
+}
+
+// 5. SEO — los archivos que generan app/sitemap.ts y app/robots.ts.
+for (const archivo of ['sitemap.xml', 'robots.txt', '404.html']) {
+  if (!(await existe(archivo))) fallos.push(`Falta out/${archivo}.`)
 }
 
 for (const a of avisos) console.warn(`⚠ ${a}`)
@@ -84,4 +86,4 @@ if (fallos.length) {
   console.error(`\n${fallos.length} problema(s). No subas este export.`)
   process.exit(1)
 }
-console.log('✓ Export listo para Hostinger.')
+console.log('✓ Export listo para HostGator.')

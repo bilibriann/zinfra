@@ -55,7 +55,11 @@ export default function CotizacionForm() {
     const modelo = params.get('modelo')
     const producto = form.elements.namedItem('producto')
     const marcaModelo = form.elements.namedItem('marcaModelo')
-    if (linea && producto instanceof HTMLSelectElement && LINEAS.some((l) => l.valor === linea)) {
+    if (
+      linea &&
+      producto instanceof HTMLSelectElement &&
+      LINEAS.some((l) => l.valor === linea)
+    ) {
       producto.value = linea
     }
     if (modelo && marcaModelo instanceof HTMLInputElement) {

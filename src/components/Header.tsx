@@ -84,9 +84,12 @@ export function Header({ servicios }: Props) {
       <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:px-12">
         <Link href="/" className="shrink-0">
           {/* Dos archivos, no un filtro: el original es opaco y `invert` lo volvía un
-              rectángulo blanco. La versión clara la deriva scripts/logo-transparente.mjs. */}
+              rectángulo blanco. Ambos tienen fondo transparente: el header con
+              scroll es blanco al 90% con desenfoque, no blanco puro, y un logo con
+              fondo blanco propio se notaba como un recuadro de otro tono. Los
+              derivan scripts/logo-transparente.mjs y scripts/marca-derivados.mjs. */}
           <Image
-            src={scrolled ? '/logo/ZINFRA-LOGO.png' : '/logo/zinfra-logo-claro.png'}
+            src={scrolled ? '/logo/zinfra-logo-color.png' : '/logo/zinfra-logo-claro.png'}
             alt="ZINFRA Solutions"
             width={400}
             height={180}

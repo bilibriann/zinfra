@@ -3,7 +3,8 @@ import { Poppins, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SmoothScroll } from '@/components/SmoothScroll'
-import { siteConfig } from '@/config'
+import { WhatsAppFlotante } from '@/components/WhatsAppFlotante'
+import { siteConfig, esPendiente } from '@/config'
 import { getAllServicios } from '@/lib/servicios'
 import './globals.css'
 
@@ -26,6 +27,50 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  // La imagen la pone src/app/opengraph-image.jpg, que Next enlaza solo en cada
+  // página. Aquí va lo que la acompaña en la vista previa de WhatsApp o LinkedIn.
+  openGraph: {
+    type: 'website',
+    locale: 'es_CL',
+    siteName: siteConfig.name,
+  },
+  twitter: { card: 'summary_large_image' },
+}
+
+/**
+ * Ficha de empresa para buscadores (schema.org). Todo dato pendiente del cliente
+ * se omite en vez de publicarse: cuando llegue y se complete en src/config.ts,
+ * entra solo en el próximo build.
+ */
+function datosEstructurados() {
+  const { contacto } = siteConfig
+  const valor = (v: string | undefined) => (esPendiente(v) ? undefined : v)
+  const redes = Object.values(siteConfig.redes).filter((url) => !esPendiente(url))
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: siteConfig.name,
+    description: siteConfig.description,
+    url: valor(siteConfig.url),
+    image: valor(siteConfig.url) && new URL('/opengraph-image.jpg', siteConfig.url).href,
+    logo:
+      valor(siteConfig.url) &&
+      new URL('/logo/zinfra-logo-color.png', siteConfig.url).href,
+    telephone: valor(contacto.telefono),
+    email: valor(contacto.email),
+    openingHours: valor(contacto.horario),
+    address: valor(contacto.direccion) && {
+      '@type': 'PostalAddress',
+      streetAddress: contacto.direccion,
+      addressCountry: 'CL',
+    },
+    areaServed: { '@type': 'Country', name: 'Chile' },
+    brand: [
+      { '@type': 'Brand', name: 'DE WIT' },
+      { '@type': 'Brand', name: 'Watson McDaniel' },
+    ],
+    sameAs: redes.length > 0 ? redes : undefined,
+  }
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
@@ -50,6 +95,15 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <Header servicios={enlacesServicios} />
         <main className="flex-1 pt-14">{children}</main>
         <Footer />
+        <WhatsAppFlotante />
+        {/* `<` escapado: la doc de Next lo pide para que un texto del JSON no
+            pueda cerrar el <script>. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(datosEstructurados()).replace(/</g, '\\u003c'),
+          }}
+        />
       </body>
     </html>
   )
