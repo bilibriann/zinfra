@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
 import { getAllServicios } from '@/lib/servicios'
+import { indiceBusqueda } from '@/lib/busqueda'
+import { Buscador } from '@/components/Buscador'
 import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
 import { siteConfig } from '@/config'
@@ -108,7 +110,10 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-primary text-on-primary">
+      {/* Sin overflow-hidden y con z-10: el desplegable del buscador cae por debajo
+          del hero y no debe quedar recortado ni tapado por la sección siguiente. La
+          foto y el velo ya van en inset-0, así que no hay nada que recortar. */}
+      <section className="relative isolate z-10 bg-primary text-on-primary">
         <Image
           src="/images/hero/zinfra-home3.webp"
           alt=""
@@ -139,6 +144,9 @@ export default async function Home() {
               con una atención orientada a las necesidades específicas de cada proceso.
             </p>
             <div className="mt-8">
+              <Buscador indice={indiceBusqueda(servicios)} />
+            </div>
+            <div className="mt-6">
               <ButtonLink href="/contacto" variant="primary">
                 Solicita una cotización
               </ButtonLink>

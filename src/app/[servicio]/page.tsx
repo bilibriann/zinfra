@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { assetPath } from '@/lib/assetPath'
 import { getAllServicios, getServicio } from '@/lib/servicios'
+import { anclaFamilia } from '@/lib/busqueda'
 import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
 
@@ -117,6 +118,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                       con `first:`, porque cada <article> es el primer hijo de su
                       propio <Reveal> y `first:` le quitaba la línea a todas. */}
                   <article
+                    id={anclaFamilia(familia.nombre)}
                     className={
                       i === 0
                         ? 'pb-12 md:pb-16'
