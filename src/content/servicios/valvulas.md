@@ -11,11 +11,12 @@ descripcion: >-
   asiento de cero fuga. La línea DE WIT completa la conducción con bola, globo,
   aguja y seguridad en bronce, acero al carbón y acero inoxidable.
 alcance: De 1/8" a 36". Hasta 10.000 PSIG en válvula de aguja y clase 600 en guillotina.
-marca: DE WIT · Watson McDaniel · SUHKANG
+marca: DE WIT · SUHKANG
 catalogo: /catalogos/Valve.pdf
 imagen: /images/servicios/valvulas.webp
 familias:
   - nombre: Guillotina para pulpas — Serie HSS
+    paginaCatalogo: 1
     subtitulo: Cierre bidireccional para slurry abrasivo en gran diámetro.
     destacados:
       - '2" – 36"'
@@ -43,6 +44,8 @@ familias:
       - campo: Aplicaciones
         valor: 'Concentradoras, transporte de pulpas, relaves, espesamiento y filtración'
   - nombre: Válvulas de bola
+    catalogo: /catalogos/Vapor.pdf
+    paginaCatalogo: 8
     subtitulo: Cierre de un cuarto de vuelta para fluidos limpios.
     destacados:
       - '1.000 PSIG'
@@ -60,6 +63,8 @@ familias:
       - campo: Medidas
         valor: '1/2" a 3"'
   - nombre: Válvulas de globo
+    catalogo: /catalogos/Vapor.pdf
+    paginaCatalogo: 9
     subtitulo: Regulación y corte en vapor saturado y servicio WOG.
     destacados:
       - '150 LBS'
@@ -77,6 +82,8 @@ familias:
       - campo: Presión
         valor: 'Nominal 150 LBS, 1/2" a 2" NPT'
   - nombre: Válvulas de aguja
+    catalogo: /catalogos/Vapor.pdf
+    paginaCatalogo: 9
     subtitulo: Corte y purga de precisión para líneas de instrumentación.
     destacados:
       - '10.000 PSIG'
@@ -96,6 +103,8 @@ familias:
       - campo: Servicio
         valor: 'WOG y vapor, -40 a 260 °C'
   - nombre: Válvulas de seguridad y solenoides
+    catalogo: /catalogos/Vapor.pdf
+    paginaCatalogo: 6
     subtitulo: Alivio de sobrepresión y corte con accionamiento eléctrico.
     destacados:
       - '250 PSIG'

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { siteConfig, esPendiente } from '@/config'
-import { CallIcon, MailIcon } from '@/components/icons'
+import { CallIcon, MailIcon, PinIcon } from '@/components/icons'
 
 const NOMBRES_REDES: Record<keyof typeof siteConfig.redes, string> = {
   linkedin: 'LinkedIn',
@@ -13,6 +13,9 @@ export function Footer() {
   // Ningún pendiente del cliente llega al HTML: el correo aparece cuando esté
   // confirmado, y la columna de redes cuando haya al menos una URL real.
   const correo = esPendiente(siteConfig.contacto.email) ? null : siteConfig.contacto.email
+  const direccion = esPendiente(siteConfig.contacto.direccion)
+    ? null
+    : siteConfig.contacto.direccion
   const redes = (Object.keys(NOMBRES_REDES) as (keyof typeof NOMBRES_REDES)[])
     .map((red) => ({ nombre: NOMBRES_REDES[red], url: siteConfig.redes[red] }))
     .filter((red): red is { nombre: string; url: string } => !esPendiente(red.url))
@@ -27,9 +30,9 @@ export function Footer() {
             <Image
               src="/logo/zinfra-logo-claro.png"
               alt="ZINFRA Solutions"
-              width={400}
-              height={180}
-              className="h-14 w-auto object-contain"
+              width={1400}
+              height={372}
+              className="h-16 w-auto object-contain"
             />
           </Link>
           <p className="leading-relaxed text-white/60">{siteConfig.description}</p>
@@ -73,6 +76,12 @@ export function Footer() {
               <CallIcon className="h-4 w-4 text-inverse-on-surface" />{' '}
               {siteConfig.contacto.telefono}
             </p>
+            {direccion && (
+              <p className="flex items-start gap-2 text-sm text-white/70">
+                <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-inverse-on-surface" />{' '}
+                {direccion}
+              </p>
+            )}
           </div>
         </div>
         {redes.length > 0 && (

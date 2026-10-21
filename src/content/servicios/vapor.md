@@ -8,11 +8,12 @@ descripcion: >-
   reductoras de presión, juntas rotativas e instrumentación de presión y
   temperatura para servicio de vapor.
 alcance: Hasta 600 PSIG y 426 °C según equipo. Clases 150, 300 y 600.
-marca: DE WIT · Watson McDaniel
+marca: DE WIT
 catalogo: /catalogos/Vapor.pdf
 imagen: /images/servicios/vapor.webp
 familias:
   - nombre: Trampeo y manejo de condensado
+    paginaCatalogo: 6
     subtitulo: Descarga de condensado y purga de aire en la red de vapor.
     destacados:
       - '600 PSIG'
@@ -30,6 +31,7 @@ familias:
       - campo: Eliminador EAFF
         valor: 'Hierro dúctil, flotador AISI 304'
   - nombre: Seguridad y regulación
+    paginaCatalogo: 6
     subtitulo: Alivio de sobrepresión y reducción a presión de servicio.
     destacados:
       - '250 PSIG'
@@ -47,6 +49,7 @@ familias:
       - campo: Medidas
         valor: '1/2", 3/4" y 1"'
   - nombre: Filtros "Y"
+    paginaCatalogo: 6
     subtitulo: Retención de sólidos aguas arriba de trampas y reductoras.
     destacados:
       - 'CLASE 600'
@@ -63,6 +66,7 @@ familias:
       - campo: Serie FY81-SS
         valor: 'Clase 600 — 1.480 PSIG, 320 °C; cedazo AISI 304'
   - nombre: Válvulas solenoides para vapor
+    paginaCatalogo: 7
     subtitulo: Corte eléctrico en línea de vapor saturado y agua caliente.
     destacados:
       - '0-150 PSIG'
@@ -80,6 +84,7 @@ familias:
       - campo: Serie BC
         valor: 'Bajo consumo, 6 W; voltajes 12/24 VCD y 24/110/220 VAC'
   - nombre: Juntas rotativas
+    paginaCatalogo: 7
     subtitulo: Paso de vapor o fluido a un elemento en rotación.
     destacados:
       - '1.000 RPM'
@@ -97,6 +102,7 @@ familias:
       - campo: Materiales
         valor: 'Rotor AISI 304 y empaque de grafito'
   - nombre: Instrumentación para vapor
+    paginaCatalogo: 3
     subtitulo: Lectura de presión y temperatura en servicio de vapor.
     destacados:
       - 'IP65'
@@ -114,6 +120,7 @@ familias:
       - campo: Industriales
         valor: 'HTI-R6, HTI-P6, TI-TA y termopozos TTZ'
   - nombre: Servicios de ingeniería
+    paginaCatalogo: 10
     subtitulo: Equipos armados a medida del sistema de vapor.
     destacados:
       - 'A LA MEDIDA'

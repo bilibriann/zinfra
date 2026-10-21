@@ -13,6 +13,7 @@ catalogo: /catalogos/Instrumentacion.pdf
 imagen: /images/servicios/instrumentacion.webp
 familias:
   - nombre: Manómetros industriales
+    paginaCatalogo: 2
     subtitulo: Medición de presión de uso general en planta.
     destacados:
       - 'ø40 – ø160 MM'
@@ -32,6 +33,7 @@ familias:
       - campo: Protección
         valor: 'IP-65, ø40 a ø160 mm'
   - nombre: Manómetros de proceso
+    paginaCatalogo: 3
     subtitulo: Aleaciones especiales para fluidos corrosivos y servicio NACE.
     destacados:
       - '0-1.600 KG/CM²'
@@ -51,6 +53,7 @@ familias:
       - campo: Diámetros
         valor: 'ø63 a ø250 mm'
   - nombre: Frente sólido y seguridad
+    paginaCatalogo: 4
     subtitulo: Caja de torreta con respaldo eyectable para alta presión.
     destacados:
       - '0-7.000 BAR'
@@ -68,6 +71,7 @@ familias:
       - campo: Materiales
         valor: 'Cristal inastillable, caja AISI 304'
   - nombre: Alta precisión y prueba
+    paginaCatalogo: 5
     subtitulo: Patrones de contraste para calibración y banco de prueba.
     destacados:
       - '±0.25%'
@@ -83,6 +87,7 @@ familias:
       - campo: Serie 91 Caisson
         valor: '±0.25%, bourdon de cobre berilio, 0-1 a 0-10 bar'
   - nombre: Diafragma y baja presión
+    paginaCatalogo: 6
     subtitulo: Medición de milibares en aire, gas y tiro de caldera.
     destacados:
       - '0-25 MBAR'
@@ -100,6 +105,7 @@ familias:
       - campo: Serie 2002 de panel
         valor: '72x72, 96x96, 144x144 y 192x192 mm'
   - nombre: Presión diferencial
+    paginaCatalogo: 7
     subtitulo: Lectura de caída de presión entre dos puntos del proceso.
     destacados:
       - '0-400 BAR'
@@ -117,6 +123,7 @@ familias:
       - campo: Presión estática
         valor: 'Máxima hasta 100 bar'
   - nombre: Especiales y transmisores
+    paginaCatalogo: 8
     subtitulo: Doble aguja, sumergibles y salida electrónica 4-20 mA.
     destacados:
       - '4-20 MA'

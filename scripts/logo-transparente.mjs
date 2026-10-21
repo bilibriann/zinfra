@@ -154,9 +154,10 @@ for (let y = 0; y < alto; y++) {
     const esNaranja = r - b > 60 && r >= g && g > b
     if (esNaranja && alfa > 0) {
       // Naranja Zinfra plano: el degradado del archivo original no es de marca.
-      cruda[destino++] = 0xff
-      cruda[destino++] = 0x9c
-      cruda[destino++] = 0x1a
+      // Mismo valor que --color-accent en globals.css.
+      cruda[destino++] = 0xf5
+      cruda[destino++] = 0x73
+      cruda[destino++] = 0x00
     } else {
       cruda[destino++] = 255
       cruda[destino++] = 255

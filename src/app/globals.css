@@ -23,11 +23,12 @@
   /* Tinte claro del mismo azul, solo fondos (badges). Mezcla, no un azul nuevo. */
   --color-primary-tint: color-mix(in srgb, var(--marca-cuerpo) 9%, white);
 
-  /* Naranja Zinfra — el 10%: botones principales, resaltados e iconos clave.
-     Su texto va en gris carbón: blanco sobre este naranja da 2.1:1 y reprueba AA. */
-  --color-accent: #ff9c1a;
+  /* Naranja Zinfra — el 10%: botones principales, resaltados e iconos clave. Es el
+     naranja plano del logo (la raya bajo SOLUTIONS, igual al tercio alto de la A).
+     Su texto va en gris carbón (~5:1): blanco encima da 2.9:1 y reprueba AA. */
+  --color-accent: #f57300;
   --color-on-accent: #2a2a2a;
-  --color-accent-container: #e88a08; /* hover/pressed del CTA */
+  --color-accent-container: #e86d00; /* hover/pressed del CTA, aún ≥4.5:1 con carbón */
 
   /* Verde petróleo — acento secundario, solo detalles sobre fondo claro (líneas,
      bullets). 4.9:1 sobre blanco y con texto blanco encima; sobre el azul da ~3:1,
@@ -37,11 +38,12 @@
   --color-tertiary-container: color-mix(in srgb, #0e7c86 10%, white);
   --color-on-tertiary-container: #0e7c86;
 
-  /* Amarillo señal — fondo de una sola banda del home, para dar un punto de color
-     fuerte sin tocar el naranja del CTA. Más limón que el naranja para no
-     confundirse con él. Sobre él, texto carbón (~12:1) y acentos en azul: el
-     blanco, el verde y el naranja no se leen encima. */
-  --color-signal: #ffd000;
+  /* Señal — fondo de las bandas de color fuerte (una del home y las franjas
+     finales). El naranja del logo con el brillo bajado, por pedido del cliente: a
+     toda la banda el acento encandilaba. No se oscurece más porque el texto carbón
+     encima quedaría bajo 4.5:1. Acentos en azul: el blanco, el verde y el naranja
+     no se leen encima. */
+  --color-signal: #e86d00;
   --color-on-signal: #2a2a2a;
 
   --color-error: #ba1a1a;
@@ -67,7 +69,7 @@
   --color-outline-variant: color-mix(in srgb, var(--marca-cuerpo) 14%, transparent);
   --color-inverse-surface: var(--marca-cuerpo);
   --color-inverse-on-surface: #ffffff;
-  --color-inverse-primary: #ff9c1a;
+  --color-inverse-primary: var(--color-accent);
   --color-whatsapp: #25d366; /* color de marca, impuesto por WhatsApp */
 
   /* Display — título de página (H1 de cada servicio). Un escalón

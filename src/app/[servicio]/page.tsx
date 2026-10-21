@@ -7,6 +7,7 @@ import { getAllServicios, getServicio } from '@/lib/servicios'
 import { anclaFamilia } from '@/lib/busqueda'
 import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
+import { DownloadIcon } from '@/components/icons'
 
 // Las 4 rutas se conocen en build: cualquier otro slug es 404, no una página vacía.
 export const dynamicParams = false
@@ -220,27 +221,47 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                           ))}
                         </dl>
 
-                        {/* Enlaces de texto y no botones: el CTA fuerte ya está en el
-                            hero y en la banda final, aquí solo se deja la salida a
-                            mano. La cotización llega con línea y familia rellenas; el
-                            catálogo es el del servicio, no hay uno por familia. */}
-                        <div className="text-body-sm mt-6 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-primary">
+                        {/* Botones compactos en azul, no el naranja del CTA fuerte del
+                            hero y la banda final: se ven sin competir con él. Mismo
+                            levantar-y-asentar que <Button>. La cotización llega con
+                            línea y familia rellenas; el catálogo es el del servicio,
+                            no hay uno por familia. "Ver más modelos" abre el PDF
+                            en la hoja de la familia (#page=N, que respetan los
+                            visores de PDF de escritorio; en móvil algunos abren
+                            desde la primera hoja), porque la ficha muestra solo
+                            los modelos destacados. */}
+                        <div className="mt-7 flex flex-wrap gap-3">
                           <Link
                             href={{
                               pathname: '/contacto',
                               query: { linea: servicio.titulo, modelo: familia.nombre },
                             }}
-                            className="underline-offset-4 hover:underline"
+                            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0 active:scale-95"
                           >
                             Solicitar cotización <span aria-hidden="true">→</span>
                           </Link>
+                          {familia.paginaCatalogo && (
+                            <a
+                              href={`${assetPath(familia.catalogo || servicio.catalogo)}#page=${familia.paginaCatalogo}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-tint hover:shadow-lg hover:shadow-primary/20 active:translate-y-0 active:scale-95"
+                            >
+                              Ver más modelos
+                              <span className="sr-only">
+                                de {familia.nombre} en el catálogo PDF
+                              </span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
                           <a
                             href={assetPath(servicio.catalogo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="underline-offset-4 hover:underline"
+                            className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-tint hover:shadow-lg hover:shadow-primary/20 active:translate-y-0 active:scale-95"
                           >
-                            Descargar catálogo <span aria-hidden="true">↓</span>
+                            <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+                            Descargar catálogo
                           </a>
                         </div>
                       </div>

@@ -67,7 +67,6 @@ function datosEstructurados() {
     areaServed: { '@type': 'Country', name: 'Chile' },
     brand: [
       { '@type': 'Brand', name: 'DE WIT' },
-      { '@type': 'Brand', name: 'Watson McDaniel' },
     ],
     sameAs: redes.length > 0 ? redes : undefined,
   }

@@ -36,8 +36,8 @@ const RAZONES = [
 ]
 
 // Una línea, un color del manual. Alternan claro y oscuro para que ninguna banda
-// quede pegada a otra del mismo peso; el naranja no es fondo de nada — solo bullet y
-// enlace sobre azul, que es su papel del 10%. En las bandas claras el bullet va en
+// quede pegada a otra del mismo peso; en las bandas azules el naranja es solo el
+// bullet, que es su papel del 10%. En las bandas claras el bullet va en
 // verde petróleo: sobre azul ese verde no alcanza contraste.
 const TONOS_LINEA = [
   {
@@ -45,7 +45,8 @@ const TONOS_LINEA = [
     titulo: 'text-on-surface',
     texto: 'text-on-surface-variant',
     acento: 'text-tertiary',
-    enlace: 'text-primary',
+    boton:
+      'bg-primary text-on-primary group-hover:shadow-lg group-hover:shadow-primary/30',
     regla: 'border-outline-variant',
   },
   {
@@ -53,7 +54,7 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/80',
     acento: 'text-accent',
-    enlace: 'text-accent',
+    boton: 'bg-white text-primary group-hover:bg-white/90 group-hover:shadow-lg',
     regla: 'border-white/25',
   },
   {
@@ -64,7 +65,8 @@ const TONOS_LINEA = [
     titulo: 'text-on-signal',
     texto: 'text-on-signal',
     acento: 'text-primary',
-    enlace: 'text-primary',
+    boton:
+      'bg-primary text-on-primary group-hover:shadow-lg group-hover:shadow-primary/30',
     regla: 'border-on-signal/20',
   },
   {
@@ -72,7 +74,7 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/75',
     acento: 'text-accent',
-    enlace: 'text-accent',
+    boton: 'bg-white text-primary group-hover:bg-white/90 group-hover:shadow-lg',
     regla: 'border-white/25',
   },
 ]
@@ -187,13 +189,12 @@ export default async function Home() {
               Marcas
             </p>
             <h2 className="text-headline-lg-mobile md:text-headline-xl mt-3 text-on-surface">
-              DE WIT · Watson McDaniel
+              DE WIT
             </h2>
             <p className="text-body-md mt-4 max-w-2xl text-on-surface-variant">
-              Trabajamos con productos DE WIT y equipos Watson McDaniel, incorporando
-              soluciones orientadas a aplicaciones industriales de medición, control,
-              vapor y manejo de procesos. Cada línea tiene su catálogo disponible para
-              descarga.
+              Trabajamos con productos DE WIT, incorporando soluciones orientadas a
+              aplicaciones industriales de medición, control, vapor y manejo de procesos.
+              Cada línea tiene su catálogo disponible para descarga.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {servicios.map((servicio) => (
@@ -264,8 +265,11 @@ export default async function Home() {
                       <p className={`text-body-md mt-4 max-w-xl ${tono.texto}`}>
                         {servicio.resumen}
                       </p>
+                      {/* Pinta un botón pero es un span: la banda entera ya es el
+                          <Link>, y un enlace dentro de otro es HTML inválido. Por
+                          eso reacciona al hover de la banda (group-hover). */}
                       <span
-                        className={`text-body-md mt-6 inline-block font-semibold ${tono.enlace}`}
+                        className={`mt-6 inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-all duration-200 group-hover:-translate-y-0.5 ${tono.boton}`}
                       >
                         Ver {servicio.titulo.toLowerCase()}
                         <span
@@ -299,17 +303,16 @@ export default async function Home() {
         )
       })}
 
-      {/* Franja final en amarillo señal, igual que en las páginas de servicio. Todo
-          en carbón y acentos azules; el CTA va en azul porque el naranja se pierde
-          sobre amarillo. */}
-      <section className="bg-signal text-on-signal">
+      {/* Franja final en blanco, por pedido del cliente: queda entre la última
+          banda azul y el footer azul. Acentos y CTA en azul de marca. */}
+      <section className="bg-background text-on-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xl">
               <h2 className="text-headline-lg-mobile md:text-headline-xl">
                 ¿Buscas un equipo específico?
               </h2>
-              <p className="text-body-md mt-3">
+              <p className="text-body-md mt-3 text-on-surface-variant">
                 Envíanos tu requerimiento y nuestro equipo evaluará la alternativa
                 adecuada para tu aplicación.
               </p>
@@ -319,7 +322,7 @@ export default async function Home() {
                 </ButtonLink>
               </div>
             </div>
-            <div className="rounded-md border border-on-signal/25 p-6">
+            <div className="rounded-md border border-outline-variant p-6">
               <p className="text-label-sm font-mono uppercase">Puedes indicarnos</p>
               <ul className="text-body-md mt-4 space-y-2">
                 {DATOS_COTIZACION.map((item) => (
@@ -332,7 +335,7 @@ export default async function Home() {
                 ))}
               </ul>
               <p className="text-body-md mt-6">
-                WhatsApp {siteConfig.contacto.whatsapp} · Las Condes, Santiago
+                WhatsApp {siteConfig.contacto.whatsapp} · {siteConfig.contacto.direccion}
               </p>
             </div>
           </div>

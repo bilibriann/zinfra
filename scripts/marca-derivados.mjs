@@ -22,7 +22,7 @@ const HERO = 'public/images/hero/zinfra-home3.webp'
 
 // Mismos valores que --marca-cuerpo y --color-accent en globals.css.
 const AZUL = { r: 0x0d, g: 0x22, b: 0x58 }
-const NARANJA = { r: 0xff, g: 0x9c, b: 0x1a }
+const NARANJA = { r: 0xf5, g: 0x73, b: 0x00 }
 
 async function rgba(ruta) {
   const { data, info } = await sharp(ruta)
@@ -34,6 +34,17 @@ async function rgba(ruta) {
 
 function aPng(data, ancho, alto) {
   return sharp(data, { raw: { width: ancho, height: alto, channels: 4 } })
+}
+
+/**
+ * Los dos logos que usa el sitio, sin el margen vacío del original (casi la mitad
+ * del lienzo): con margen, el wordmark se veía a la mitad de la altura que se le
+ * daba en el header y el footer. Recortar algo ya recortado no cambia nada, así
+ * que el script se puede correr las veces que sea.
+ */
+async function recortar(ruta) {
+  const buf = await sharp(ruta).trim().png({ compressionLevel: 9 }).toBuffer()
+  await writeFile(ruta, buf)
 }
 
 /**
@@ -62,19 +73,25 @@ async function logoColor() {
 }
 
 /**
- * La Λ naranja del wordmark, recortada sola. Se toma del logo claro, donde el
- * naranja ya viene plano; se descarta todo lo blanco y la raya naranja de abajo
- * (bajo y = 500), que no es parte de la letra.
+ * La Λ naranja del wordmark, recortada sola y en naranja plano. Se toma del
+ * original, que nunca se recorta, para que la raya naranja de abajo (bajo
+ * y = 500) quede siempre en el mismo lugar y se pueda descartar: no es parte de
+ * la letra. Mismo criterio de naranja y de opacidad que logo-transparente.mjs.
  */
 async function lambda() {
-  const { data, ancho, alto } = await rgba(LOGO_CLARO)
+  const { data, ancho, alto } = await rgba(LOGO)
   const salida = Buffer.alloc(data.length)
   for (let y = 0; y < Math.min(alto, 500); y++) {
     for (let x = 0; x < ancho; x++) {
       const i = (y * ancho + x) * 4
-      const esNaranja = data[i] === NARANJA.r && data[i + 2] === NARANJA.b
-      if (!esNaranja) continue
-      data.copy(salida, i, i, i + 4)
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
+      if (!(r - b > 60 && r >= g && g > b)) continue
+      const alfa = 255 - Math.min(r, g, b)
+      if (alfa < 34) continue
+      salida[i] = NARANJA.r
+      salida[i + 1] = NARANJA.g
+      salida[i + 2] = NARANJA.b
+      salida[i + 3] = alfa > 120 ? 255 : Math.round(((alfa - 34) * 255) / (255 - 34))
     }
   }
   return aPng(salida, ancho, alto).png().trim().toBuffer()
@@ -135,7 +152,7 @@ async function opengraph() {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${ALTO}">` +
       `<rect width="${ANCHO}" height="${ALTO}" fill="rgb(${AZUL.r},${AZUL.g},${AZUL.b})" fill-opacity="0.78"/></svg>`
   )
-  const logo = await sharp(LOGO_CLARO).resize({ width: 760 }).toBuffer()
+  const logo = await sharp(LOGO_CLARO).resize({ width: 640 }).toBuffer()
   await sharp(HERO)
     .resize(ANCHO, ALTO, { fit: 'cover', position: 'right' })
     .composite([{ input: velo }, { input: logo, gravity: 'center' }])
@@ -144,6 +161,8 @@ async function opengraph() {
 }
 
 await logoColor()
+await recortar(LOGO_CLARO)
+await recortar('public/logo/zinfra-logo-color.png')
 const letra = await lambda()
 await writeFile(
   'src/app/favicon.ico',

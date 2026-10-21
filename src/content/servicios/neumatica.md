@@ -12,6 +12,7 @@ catalogo: /catalogos/neumatics.pdf
 imagen: /images/servicios/neumatica.webp
 familias:
   - nombre: Tratamiento de aire
+    paginaCatalogo: 4
     subtitulo: Preparación del aire comprimido antes del punto de uso.
     destacados:
       - 'HASTA 3.6 MPA'
@@ -29,6 +30,7 @@ familias:
       - campo: Serie SS
         valor: 'Acero inoxidable, -20 a 80 °C'
   - nombre: Complementos de aire
+    paginaCatalogo: 7
     subtitulo: Drenaje, regulación proporcional y almacenamiento.
     destacados:
       - '4-20 MA'
@@ -46,6 +48,7 @@ familias:
       - campo: Series DBA y DBAT
         valor: 'Amplificador de presión y depósito de aire'
   - nombre: Válvulas de accionamiento eléctrico
+    paginaCatalogo: 9
     subtitulo: Electroválvulas 3/2, 5/2 y 5/3 para mando de actuadores.
     destacados:
       - 'ISO 5599-1'
@@ -62,6 +65,7 @@ familias:
       - campo: Bobinas
         valor: '12/24 VDC y 24/110/220 VAC'
   - nombre: Válvulas neumáticas, manuales y manifold
+    paginaCatalogo: 10
     subtitulo: Mando por aire piloto, palanca, pedal y paro de emergencia.
     destacados:
       - '1 – 10 ESTACIONES'
@@ -78,6 +82,7 @@ familias:
       - campo: Serie VG
         valor: 'Botón tipo hongo y paro de emergencia'
   - nombre: Válvulas de proceso
+    paginaCatalogo: 13
     subtitulo: Corte de agua, vapor y fluidos en línea de proceso.
     destacados:
       - 'HASTA 180 °C'
@@ -95,6 +100,7 @@ familias:
       - campo: Servicio
         valor: 'Hasta 180 °C, conexiones G1/8 a G2'
   - nombre: Cilindros y actuadores
+    paginaCatalogo: 35
     subtitulo: Actuación lineal, guiada y de sujeción.
     destacados:
       - 'ø32 – 200 MM'
@@ -112,6 +118,7 @@ familias:
       - campo: Sujeción y pinzas
         valor: 'TJ y MK, pinzas MHZ2 y MHC2'
   - nombre: Conexiones y mangueras
+    paginaCatalogo: 17
     subtitulo: Distribución del aire desde la red hasta el actuador.
     destacados:
       - '20 BAR'
@@ -129,6 +136,7 @@ familias:
       - campo: Series especiales
         valor: 'PBH alta presión 20 bar, TUFR antiestática, PUH antichispa y PST silicón hasta 200 °C'
   - nombre: Sensores y accesorios
+    paginaCatalogo: 39
     subtitulo: Detección de posición y montaje del actuador.
     destacados:
       - 'PNP / NPN'

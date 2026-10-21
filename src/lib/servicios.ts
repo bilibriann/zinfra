@@ -50,6 +50,14 @@ export interface FamiliaProducto {
   /** Pie de foto, y también el texto del placeholder mientras la foto no llega. */
   pieDeFoto: string
   imagenDisponible: boolean
+  /**
+   * PDF donde está la familia completa. Vacío usa el catálogo del servicio; se
+   * declara solo cuando la familia vive en otro, como bola o aguja, que DE WIT
+   * publica en el catálogo de vapor y no en el de válvulas.
+   */
+  catalogo: string
+  /** Página del PDF donde empieza la familia; null si no está ubicada. */
+  paginaCatalogo: number | null
 }
 
 const serviciosDir = path.join(process.cwd(), 'src/content/servicios')
@@ -60,10 +68,16 @@ async function comoFamilias(valor: unknown): Promise<FamiliaProducto[]> {
   const familias = await Promise.all(
     valor.map(async (f): Promise<FamiliaProducto[]> => {
       if (typeof f !== 'object' || f === null) return []
-      const { nombre, subtitulo, destacados, items, imagen, pieDeFoto } = f as Record<
-        string,
-        unknown
-      >
+      const {
+        nombre,
+        subtitulo,
+        destacados,
+        items,
+        imagen,
+        pieDeFoto,
+        catalogo,
+        paginaCatalogo,
+      } = f as Record<string, unknown>
       if (typeof nombre !== 'string') return []
       const ruta = typeof imagen === 'string' ? imagen : ''
       return [
@@ -75,6 +89,13 @@ async function comoFamilias(valor: unknown): Promise<FamiliaProducto[]> {
           imagen: ruta,
           pieDeFoto: typeof pieDeFoto === 'string' ? pieDeFoto : '',
           imagenDisponible: await existeEnPublic(ruta),
+          catalogo: typeof catalogo === 'string' ? catalogo : '',
+          paginaCatalogo:
+            typeof paginaCatalogo === 'number' &&
+            Number.isInteger(paginaCatalogo) &&
+            paginaCatalogo > 0
+              ? paginaCatalogo
+              : null,
         },
       ]
     })

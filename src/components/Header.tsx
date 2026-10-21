@@ -91,10 +91,10 @@ export function Header({ servicios }: Props) {
           <Image
             src={scrolled ? '/logo/zinfra-logo-color.png' : '/logo/zinfra-logo-claro.png'}
             alt="ZINFRA Solutions"
-            width={400}
-            height={180}
+            width={1400}
+            height={372}
             priority
-            className="h-9 w-auto object-contain transition-all duration-300"
+            className="h-11 w-auto object-contain transition-all duration-300"
           />
         </Link>
         <ul
