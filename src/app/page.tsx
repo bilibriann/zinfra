@@ -6,6 +6,7 @@ import { indiceBusqueda } from '@/lib/busqueda'
 import { Buscador } from '@/components/Buscador'
 import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
+import { ResaltadoLista } from '@/components/ResaltadoLista'
 import { siteConfig } from '@/config'
 import { BoltIcon, GearIcon, UbicacionIcon, WrenchIcon } from '@/components/icons'
 
@@ -39,7 +40,8 @@ const RAZONES = [
 // quede pegada a otra del mismo peso; en las bandas azules el naranja es solo el
 // número de la línea, que es su papel del 10%. En las bandas claras el número va
 // en verde petróleo: sobre azul ese verde no alcanza contraste. `enlace` es el
-// color del subrayado de "Ver línea…".
+// color del subrayado de "Ver línea…"; `resaltado` y `barra`, los del fondo que
+// sigue al cursor por las familias.
 const TONOS_LINEA = [
   {
     fondo: 'bg-background',
@@ -48,6 +50,8 @@ const TONOS_LINEA = [
     acento: 'text-tertiary',
     enlace: 'decoration-primary',
     regla: 'border-outline-variant',
+    resaltado: 'bg-primary/5',
+    barra: 'bg-primary',
   },
   {
     fondo: 'bg-primary',
@@ -56,6 +60,8 @@ const TONOS_LINEA = [
     acento: 'text-accent',
     enlace: 'decoration-accent',
     regla: 'border-white/25',
+    resaltado: 'bg-white/8',
+    barra: 'bg-accent',
   },
   {
     // La banda amarilla: sigue la alternancia claro/oscuro y, con la franja final,
@@ -67,6 +73,8 @@ const TONOS_LINEA = [
     acento: 'text-primary',
     enlace: 'decoration-primary',
     regla: 'border-on-signal/20',
+    resaltado: 'bg-on-signal/8',
+    barra: 'bg-primary',
   },
   {
     fondo: 'bg-primary',
@@ -75,6 +83,8 @@ const TONOS_LINEA = [
     acento: 'text-accent',
     enlace: 'decoration-accent',
     regla: 'border-white/25',
+    resaltado: 'bg-white/8',
+    barra: 'bg-accent',
   },
 ]
 
@@ -176,27 +186,31 @@ export default async function Home() {
           {/* Las cuatro líneas al pie del hero, numeradas como una ficha técnica.
               Cada una lleva a su página. */}
           <nav aria-label="Líneas de producto" className="border-t border-white/20">
-            <ul className="grid grid-cols-2 lg:grid-cols-4">
-              {servicios.map((servicio, i) => (
-                <li key={servicio.slug}>
-                  <Link
-                    href={`/${servicio.slug}`}
-                    className="group flex items-baseline gap-3 py-5 text-white/85 transition-colors duration-150 hover:text-white"
-                  >
-                    <span className="text-label-sm font-mono text-accent">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-body-md font-semibold">{servicio.titulo}</span>
-                    <span
-                      aria-hidden="true"
-                      className="text-white/50 transition-transform duration-150 group-hover:translate-x-0.5"
+            <ResaltadoLista fondo="bg-white/8" barra="bg-accent" atenuar>
+              <ul className="grid grid-cols-2 lg:grid-cols-4">
+                {servicios.map((servicio, i) => (
+                  <li key={servicio.slug} data-resaltable>
+                    <Link
+                      href={`/${servicio.slug}`}
+                      className="group flex items-baseline gap-3 py-5 text-white/85 transition-colors duration-150 hover:text-white"
                     >
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      <span className="text-label-sm font-mono text-accent">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-body-md font-semibold">
+                        {servicio.titulo}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-white/50 transition-transform duration-150 group-hover:translate-x-0.5"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </ResaltadoLista>
           </nav>
         </div>
       </section>
@@ -212,26 +226,36 @@ export default async function Home() {
             </h2>
           </Reveal>
         </div>
-        <ul className="border-t border-outline-variant">
-          {RAZONES.map((razon) => (
-            <li key={razon.titulo} className="border-b border-outline-variant">
-              <Reveal>
-                {/* Título e ícono a un lado, texto al otro desde md; en móvil
+        {/* Las razones no son enlaces: el resaltado va más tenue (gris y barra
+            azul suave) para no sugerir que se pueden clicar. */}
+        <ResaltadoLista fondo="bg-surface-container" barra="bg-primary/50" atenuar>
+          <ul className="border-t border-outline-variant">
+            {RAZONES.map((razon) => (
+              <li
+                key={razon.titulo}
+                data-resaltable
+                className="group/fila border-b border-outline-variant"
+              >
+                <Reveal>
+                  {/* Título e ícono a un lado, texto al otro desde md; en móvil
                     el título va sobre el texto. */}
-                <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
-                  <h3 className="text-body-md flex items-center gap-3 font-semibold text-on-surface">
-                    <razon.Icono
-                      aria-hidden="true"
-                      className="h-5 w-5 shrink-0 text-primary"
-                    />
-                    {razon.titulo}
-                  </h3>
-                  <p className="text-body-md text-on-surface-variant">{razon.texto}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+                  <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
+                    <h3 className="text-body-md flex items-center gap-3 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
+                      <razon.Icono
+                        aria-hidden="true"
+                        className="h-5 w-5 shrink-0 text-primary"
+                      />
+                      {razon.titulo}
+                    </h3>
+                    <p className="text-body-md text-on-surface-variant transition-colors duration-200 group-data-[actual]/fila:text-on-surface">
+                      {razon.texto}
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </ResaltadoLista>
       </section>
 
       <section className="bg-surface-container">
@@ -332,16 +356,26 @@ export default async function Home() {
                       >
                         Familias de producto
                       </p>
-                      <ul className={`mt-3 border-t ${tono.regla}`}>
-                        {servicio.familias.map((familia) => (
-                          <li
-                            key={familia.nombre}
-                            className={`text-body-md border-b py-3 ${tono.regla} ${tono.titulo}`}
-                          >
-                            {familia.nombre}
-                          </li>
-                        ))}
-                      </ul>
+                      <ResaltadoLista
+                        fondo={tono.resaltado}
+                        barra={tono.barra}
+                        atenuar
+                        className="mt-3"
+                      >
+                        <ul className={`border-t ${tono.regla}`}>
+                          {servicio.familias.map((familia) => (
+                            <li
+                              key={familia.nombre}
+                              data-resaltable
+                              className={`group/fila text-body-md border-b py-3 ${tono.regla} ${tono.titulo}`}
+                            >
+                              <span className="inline-block transition-transform duration-200 group-data-[actual]/fila:translate-x-1 motion-reduce:transition-none">
+                                {familia.nombre}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </ResaltadoLista>
                       {/* Enlace de texto y no botón: cuatro botones sólidos seguidos
                           pesaban como publicidad. Es un span porque la banda entera
                           ya es el <Link> (un enlace dentro de otro es HTML inválido);

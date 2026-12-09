@@ -292,6 +292,17 @@ body {
     width: 70%;
   }
 
+  /* ─── Resaltado de listas (componente ResaltadoLista) ───
+     Mientras una fila está resaltada, las demás se atenúan para que se lea
+     dónde está el cursor. */
+  .resaltado-lista [data-resaltable] {
+    transition: opacity 0.2s ease-out;
+  }
+
+  .resaltado-lista[data-resaltando] [data-resaltable]:not([data-actual]) {
+    opacity: 0.6;
+  }
+
   /* ─── Respeto por prefers-reduced-motion ─── */
   @media (prefers-reduced-motion: reduce) {
     .al-ver,
