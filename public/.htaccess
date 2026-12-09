@@ -22,6 +22,17 @@ ErrorDocument 404 /404.html
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
+# Headers de seguridad. El export estático no puede fijarlos (headers() no existe
+# con output: 'export'), así que van aquí. frame-ancestors va sola y no como CSP
+# completa: una CSP entera tendría que listar fuentes y scripts, y mal hecha
+# rompe el sitio. Sin mod_headers el bloque se ignora en vez de dar un 500.
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/xml text/plain
 </IfModule>
