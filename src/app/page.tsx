@@ -37,15 +37,16 @@ const RAZONES = [
 
 // Una línea, un color del manual. Alternan claro y oscuro para que ninguna banda
 // quede pegada a otra del mismo peso; en las bandas azules el naranja es solo el
-// bullet, que es su papel del 10%. En las bandas claras el bullet va en
-// verde petróleo: sobre azul ese verde no alcanza contraste.
+// número de la línea, que es su papel del 10%. En las bandas claras el número va
+// en verde petróleo: sobre azul ese verde no alcanza contraste. `enlace` es el
+// color del subrayado de "Ver línea…".
 const TONOS_LINEA = [
   {
     fondo: 'bg-background',
     titulo: 'text-on-surface',
     texto: 'text-on-surface-variant',
     acento: 'text-tertiary',
-    boton: 'bg-primary text-on-primary group-hover:bg-primary/90',
+    enlace: 'decoration-primary',
     regla: 'border-outline-variant',
   },
   {
@@ -53,7 +54,7 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/80',
     acento: 'text-accent',
-    boton: 'bg-white text-primary group-hover:bg-white/90',
+    enlace: 'decoration-accent',
     regla: 'border-white/25',
   },
   {
@@ -64,7 +65,7 @@ const TONOS_LINEA = [
     titulo: 'text-on-signal',
     texto: 'text-on-signal',
     acento: 'text-primary',
-    boton: 'bg-primary text-on-primary group-hover:bg-primary/90',
+    enlace: 'decoration-primary',
     regla: 'border-on-signal/20',
   },
   {
@@ -72,23 +73,23 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/75',
     acento: 'text-accent',
-    boton: 'bg-white text-primary group-hover:bg-white/90',
+    enlace: 'decoration-accent',
     regla: 'border-white/25',
   },
 ]
 
-// Foto de ejemplo a tamaño moderado y texto con características al lado. La foto
-// cambia de lado en cada línea (izquierda, derecha, izquierda…) para que las
-// cuatro bandas no se lean como una lista. En móvil se apilan siempre con la foto
-// arriba. El marco lleva fondo blanco propio porque las fotos de catálogo vienen
-// sobre blanco y algunas bandas son de color, y recorta el zoom del hover para que
-// la foto no se salga.
-const GRILLA_LINEA = 'grid gap-8 lg:items-center lg:gap-16'
-const COLUMNAS_FOTO_IZQUIERDA = 'lg:grid-cols-[24rem_1fr]'
-const COLUMNAS_FOTO_DERECHA = 'lg:grid-cols-[1fr_24rem]'
+// Banda editorial: foto grande (casi media banda) y al lado una ficha con título,
+// resumen, familias en filas y la acción al final. La foto cambia de lado en cada
+// línea (izquierda, derecha, izquierda…) para que las cuatro bandas no se lean
+// como una lista. En móvil se apilan siempre con la foto arriba. El marco lleva
+// fondo blanco propio porque las fotos de catálogo vienen sobre blanco y algunas
+// bandas son de color, y recorta el zoom del hover para que la foto no se salga.
+const GRILLA_LINEA = 'grid gap-10 lg:items-center lg:gap-16'
+const COLUMNAS_FOTO_IZQUIERDA = 'lg:grid-cols-[6fr_5fr]'
+const COLUMNAS_FOTO_DERECHA = 'lg:grid-cols-[5fr_6fr]'
 
 const MARCO_FOTO =
-  'aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg border border-outline-variant bg-white'
+  'aspect-[4/3] w-full overflow-hidden rounded-md border border-outline-variant bg-white'
 
 // Sombra del texto del hero: la foto es clara a la izquierda (casco, fondo
 // iluminado) y el blanco se perdía encima. Teñida del azul de marca, como el resto
@@ -286,7 +287,7 @@ export default async function Home() {
                       // La foto va primero en el HTML para quedar arriba en móvil; en
                       // escritorio la fila fija la pone a la derecha cuando toca.
                       <div
-                        className={`${MARCO_FOTO} ${fotoDerecha ? 'lg:col-start-2 lg:row-start-1 lg:justify-self-end' : ''}`}
+                        className={`${MARCO_FOTO} ${fotoDerecha ? 'lg:col-start-2 lg:row-start-1' : ''}`}
                       >
                         <Image
                           src={servicio.imagen}
@@ -302,41 +303,52 @@ export default async function Home() {
                         fotoDerecha ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-start-2'
                       }
                     >
-                      <h3 className={`text-display md:text-display-md ${tono.titulo}`}>
+                      <p className={`text-label-sm font-mono uppercase ${tono.texto}`}>
+                        <span className={tono.acento}>
+                          {String(i + 1).padStart(2, '0')}
+                        </span>{' '}
+                        — Línea
+                      </p>
+                      <h3
+                        className={`text-display md:text-display-md lg:text-display-lg mt-3 ${tono.titulo}`}
+                      >
                         {servicio.titulo}
                       </h3>
                       <p className={`text-body-md mt-4 max-w-xl ${tono.texto}`}>
                         {servicio.resumen}
                       </p>
-                      {/* Pinta un botón pero es un span: la banda entera ya es el
-                          <Link>, y un enlace dentro de otro es HTML inválido. Por
-                          eso reacciona al hover de la banda (group-hover). */}
+                      {/* Familias como ficha técnica: filas separadas por una regla
+                          fina, en vez de viñetas. */}
+                      <p
+                        className={`text-label-sm mt-8 font-mono uppercase ${tono.texto}`}
+                      >
+                        Familias de producto
+                      </p>
+                      <ul className={`mt-3 border-t ${tono.regla}`}>
+                        {servicio.familias.map((familia) => (
+                          <li
+                            key={familia.nombre}
+                            className={`text-body-md border-b py-3 ${tono.regla} ${tono.titulo}`}
+                          >
+                            {familia.nombre}
+                          </li>
+                        ))}
+                      </ul>
+                      {/* Enlace de texto y no botón: cuatro botones sólidos seguidos
+                          pesaban como publicidad. Es un span porque la banda entera
+                          ya es el <Link> (un enlace dentro de otro es HTML inválido);
+                          por eso reacciona al hover de la banda (group-hover). */}
                       <span
-                        className={`mt-6 inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-150 ${tono.boton}`}
+                        className={`mt-8 inline-flex items-center text-base font-semibold underline decoration-2 underline-offset-[6px] ${tono.titulo} ${tono.enlace}`}
                       >
                         Ver línea {servicio.titulo}
                         <span
                           aria-hidden="true"
-                          className="ml-2 inline-block transition-transform duration-200 group-hover:translate-x-1"
+                          className="ml-2 inline-block transition-transform duration-150 group-hover:translate-x-1"
                         >
                           →
                         </span>
                       </span>
-                      <ul
-                        className={`mt-8 grid gap-2 border-t pt-6 sm:grid-cols-2 ${tono.regla}`}
-                      >
-                        {servicio.familias.map((familia) => (
-                          <li
-                            key={familia.nombre}
-                            className={`text-body-md flex gap-2 ${tono.texto}`}
-                          >
-                            <span aria-hidden="true" className={tono.acento}>
-                              +
-                            </span>
-                            <span>{familia.nombre}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
                 </Reveal>
