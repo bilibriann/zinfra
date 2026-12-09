@@ -8,7 +8,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-jetbrains-mono);
 
   /* Zinfra — paleta oficial de marca.

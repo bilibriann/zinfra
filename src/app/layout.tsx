@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Poppins, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SmoothScroll } from '@/components/SmoothScroll'
@@ -8,10 +8,13 @@ import { siteConfig, esPendiente } from '@/config'
 import { getAllServicios } from '@/lib/servicios'
 import './globals.css'
 
-const poppins = Poppins({
-  variable: '--font-poppins',
+// IBM Plex Sans: sans de origen técnico, sobria y legible en fichas y tablas.
+// Reemplaza a Poppins, que se leía demasiado amistosa para un proveedor
+// industrial.
+const plexSans = IBM_Plex_Sans({
+  variable: '--font-plex-sans',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -65,9 +68,7 @@ function datosEstructurados() {
       addressCountry: 'CL',
     },
     areaServed: { '@type': 'Country', name: 'Chile' },
-    brand: [
-      { '@type': 'Brand', name: 'DE WIT' },
-    ],
+    brand: [{ '@type': 'Brand', name: 'DE WIT' }],
     sameAs: redes.length > 0 ? redes : undefined,
   }
 }
@@ -88,7 +89,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         </noscript>
       </head>
       <body
-        className={`${poppins.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-background font-sans text-on-background antialiased`}
+        className={`${plexSans.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-background font-sans text-on-background antialiased`}
       >
         <SmoothScroll />
         <Header servicios={enlacesServicios} />
