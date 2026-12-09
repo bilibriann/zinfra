@@ -89,6 +89,12 @@
   --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 700;
 
+  /* Solo para el h1 del hero del home en escritorio. */
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-xl--font-weight: 700;
+
   --text-headline-xl: 38px;
   --text-headline-xl--line-height: 1.15;
   --text-headline-xl--letter-spacing: -0.02em;

@@ -130,34 +130,73 @@ export default async function Home() {
             rubro. Las tres opacidades (from/via/to) son los valores a ajustar. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-primary/60 lg:bg-transparent lg:bg-linear-to-r lg:from-primary/90 lg:via-primary/55 lg:to-primary/15"
+          className="absolute inset-0 -z-10 bg-primary/70 lg:bg-transparent lg:bg-linear-to-r lg:from-primary/95 lg:via-primary/70 lg:to-primary/20"
         />
-        <div className="mx-auto max-w-7xl px-4 py-20 md:px-12 lg:py-28">
-          <Reveal>
-            <p
-              className={`text-label-sm font-mono uppercase text-white/60 ${SOMBRA_HERO}`}
-            >
-              Instrumentación · Neumática · Vapor · Válvulas
-            </p>
-            <h1
-              className={`text-display md:text-display-md lg:text-display-lg mt-4 max-w-4xl lg:max-w-3xl ${SOMBRA_HERO}`}
-            >
-              Equipos de medición, control y conducción para la industria
-            </h1>
-            <p className={`text-body-md mt-6 max-w-2xl text-white/80 ${SOMBRA_HERO}`}>
-              En ZINFRA Solutions entregamos soluciones y equipos para medición, control y
-              conducción de procesos industriales. Trabajamos con empresas de todo Chile,
-              con una atención orientada a las necesidades específicas de cada proceso.
-            </p>
-            <div className="mt-8">
-              <Buscador indice={indiceBusqueda(servicios)} />
-            </div>
-            <div className="mt-6">
-              <ButtonLink href="/contacto" variant="primary">
-                Solicitar cotización
-              </ButtonLink>
-            </div>
-          </Reveal>
+        {/* Desde lg el hero ocupa la pantalla bajo el header (h-14 = 3.5rem): el
+            bloque de texto queda centrado en vertical y la franja de líneas se
+            apoya al pie. */}
+        <div className="mx-auto flex max-w-7xl flex-col px-4 md:px-12 lg:min-h-[calc(100svh-3.5rem)]">
+          <div className="flex flex-1 flex-col justify-center py-20 lg:py-24">
+            <Reveal>
+              <p
+                className={`text-label-sm flex items-center gap-3 font-mono uppercase text-white/75 ${SOMBRA_HERO}`}
+              >
+                <span aria-hidden="true" className="h-0.5 w-8 bg-accent" />
+                Proveedor industrial · Todo Chile
+              </p>
+              <h1
+                className={`text-display md:text-display-md lg:text-display-xl mt-5 max-w-4xl lg:max-w-3xl ${SOMBRA_HERO}`}
+              >
+                Equipos de medición, control y conducción para la industria
+              </h1>
+              <p className={`text-body-md mt-6 max-w-2xl text-white/85 ${SOMBRA_HERO}`}>
+                En ZINFRA Solutions entregamos soluciones y equipos para medición, control
+                y conducción de procesos industriales. Trabajamos con empresas de todo
+                Chile, con una atención orientada a las necesidades específicas de cada
+                proceso.
+              </p>
+              {/* Buscador y CTA en una sola fila desde md, a la misma altura (h-14,
+                  la del input): se leen como una sola herramienta. */}
+              <div className="mt-10 flex max-w-3xl flex-col gap-4 md:flex-row md:items-start">
+                <div className="flex-1">
+                  <Buscador indice={indiceBusqueda(servicios)} />
+                </div>
+                <ButtonLink
+                  href="/contacto"
+                  variant="primary"
+                  className="h-14 shrink-0 self-start"
+                >
+                  Solicitar cotización
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Las cuatro líneas al pie del hero, numeradas como una ficha técnica.
+              Cada una lleva a su página. */}
+          <nav aria-label="Líneas de producto" className="border-t border-white/20">
+            <ul className="grid grid-cols-2 lg:grid-cols-4">
+              {servicios.map((servicio, i) => (
+                <li key={servicio.slug}>
+                  <Link
+                    href={`/${servicio.slug}`}
+                    className="group flex items-baseline gap-3 py-5 text-white/85 transition-colors duration-150 hover:text-white"
+                  >
+                    <span className="text-label-sm font-mono text-accent">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-body-md font-semibold">{servicio.titulo}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-white/50 transition-transform duration-150 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
