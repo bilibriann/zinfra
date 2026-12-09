@@ -36,23 +36,28 @@ const RAZONES = [
   },
 ]
 
-// Una línea, un color del manual. Alternan claro y oscuro para que ninguna banda
-// quede pegada a otra del mismo peso; en las bandas azules el naranja es solo el
-// número de la línea, que es su papel del 10%. En las bandas claras el número va
-// en verde petróleo: sobre azul ese verde no alcanza contraste. `enlace` es el
-// color del subrayado de "Ver línea…"; `resaltado` y `barra`, los del fondo que
-// sigue al cursor por las familias.
+// Una línea, un tono. Las bandas van blanco, gris claro, azul y gris claro: una
+// sola banda azul en el medio hace de ancla y el resto se lee como páginas de un
+// catálogo. En la banda azul el naranja es solo el número de la línea, el
+// subrayado y el resaltado, que es su papel del 10%; en las claras esos acentos
+// van en azul y el número en verde petróleo (sobre azul ese verde no alcanza
+// contraste). `enlace` es el color del subrayado de "Ver línea…"; `resaltado` y
+// `barra`, los del fondo que sigue al cursor por las familias.
+const TONO_CLARO = {
+  titulo: 'text-on-surface',
+  texto: 'text-on-surface-variant',
+  acento: 'text-tertiary',
+  enlace: 'decoration-primary',
+  regla: 'border-outline-variant',
+  resaltado: 'bg-primary/5',
+  barra: 'bg-primary',
+}
+
 const TONOS_LINEA = [
-  {
-    fondo: 'bg-background',
-    titulo: 'text-on-surface',
-    texto: 'text-on-surface-variant',
-    acento: 'text-tertiary',
-    enlace: 'decoration-primary',
-    regla: 'border-outline-variant',
-    resaltado: 'bg-primary/5',
-    barra: 'bg-primary',
-  },
+  { ...TONO_CLARO, fondo: 'bg-background' },
+  // Mismo gris que la sección DE WIT. El marco blanco de la foto se recorta
+  // mejor sobre él que sobre el blanco.
+  { ...TONO_CLARO, fondo: 'bg-surface-container' },
   {
     fondo: 'bg-primary',
     titulo: 'text-white',
@@ -63,29 +68,7 @@ const TONOS_LINEA = [
     resaltado: 'bg-white/8',
     barra: 'bg-accent',
   },
-  {
-    // La banda amarilla: sigue la alternancia claro/oscuro y, con la franja final,
-    // es uno de los dos bloques de color fuerte del home. Texto carbón y acentos
-    // azules, que son los que se leen sobre amarillo.
-    fondo: 'bg-signal',
-    titulo: 'text-on-signal',
-    texto: 'text-on-signal',
-    acento: 'text-primary',
-    enlace: 'decoration-primary',
-    regla: 'border-on-signal/20',
-    resaltado: 'bg-on-signal/8',
-    barra: 'bg-primary',
-  },
-  {
-    fondo: 'bg-primary',
-    titulo: 'text-white',
-    texto: 'text-white/75',
-    acento: 'text-accent',
-    enlace: 'decoration-accent',
-    regla: 'border-white/25',
-    resaltado: 'bg-white/8',
-    barra: 'bg-accent',
-  },
+  { ...TONO_CLARO, fondo: 'bg-surface-container' },
 ]
 
 // Banda editorial: foto grande (casi media banda) y al lado una ficha con título,
