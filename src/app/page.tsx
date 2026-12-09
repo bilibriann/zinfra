@@ -207,7 +207,7 @@ export default async function Home() {
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Reveal>
-            <h2 className="text-headline-lg-mobile md:text-headline-xl lg:text-display-md text-on-surface">
+            <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
               ¿Por qué ZINFRA Solutions?
             </h2>
           </Reveal>

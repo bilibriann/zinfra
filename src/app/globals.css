@@ -72,28 +72,31 @@
   --color-inverse-primary: var(--color-accent);
   --color-whatsapp: #25d366; /* color de marca, impuesto por WhatsApp */
 
+  /* Títulos grandes en peso 600: a estos tamaños el 700 se leía como afiche;
+     el 600 da un tono más sobrio. */
+
   /* Display — título de página (H1 de cada servicio). Un escalón
      por encima de headline-xl, que sigue siendo el tamaño de encabezado de sección. */
   --text-display: 32px;
   --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 600;
 
   --text-display-md: 44px;
   --text-display-md--line-height: 1.06;
   --text-display-md--letter-spacing: -0.02em;
-  --text-display-md--font-weight: 700;
+  --text-display-md--font-weight: 600;
 
   --text-display-lg: 52px;
   --text-display-lg--line-height: 1.04;
   --text-display-lg--letter-spacing: -0.02em;
-  --text-display-lg--font-weight: 700;
+  --text-display-lg--font-weight: 600;
 
   /* Solo para el h1 del hero del home en escritorio. */
   --text-display-xl: 64px;
   --text-display-xl--line-height: 1.02;
   --text-display-xl--letter-spacing: -0.025em;
-  --text-display-xl--font-weight: 700;
+  --text-display-xl--font-weight: 600;
 
   --text-headline-xl: 38px;
   --text-headline-xl--line-height: 1.15;
@@ -121,7 +124,7 @@
 
   --text-label-sm: 12px;
   --text-label-sm--line-height: 1;
-  --text-label-sm--letter-spacing: 0.05em;
+  --text-label-sm--letter-spacing: 0.08em;
   --text-label-sm--font-weight: 500;
 
   /* Micro-etiqueta mono: marcas de esquina, organismo certificador, horario. */
@@ -173,6 +176,18 @@ body {
 }
 
 @layer base {
+  /* Corte de líneas: los títulos reparten las palabras de forma pareja y los
+     párrafos evitan dejar una palabra sola en la última línea. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   /* Lenis controla el scroll; el `smooth` nativo pelea con él. */
   html.lenis,
   html.lenis body {
