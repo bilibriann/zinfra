@@ -23,7 +23,7 @@ export function WhatsAppFlotante() {
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
       title="Escríbenos por WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg shadow-primary/30 transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-95 md:bottom-8 md:right-8"
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg shadow-primary/30 transition-colors duration-150 hover:bg-whatsapp/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:translate-y-px md:bottom-8 md:right-8"
     >
       <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
     </a>

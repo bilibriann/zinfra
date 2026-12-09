@@ -180,8 +180,8 @@ export function Header({ servicios }: Props) {
             href="/contacto"
             className={
               scrolled
-                ? 'rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary/85 active:scale-95 md:px-6'
-                : 'rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-all hover:bg-white/85 active:scale-95 md:px-6'
+                ? 'rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/85 active:translate-y-px md:px-6'
+                : 'rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-white/85 active:translate-y-px md:px-6'
             }
           >
             Cotizar Ahora

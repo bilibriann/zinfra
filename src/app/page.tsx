@@ -45,8 +45,7 @@ const TONOS_LINEA = [
     titulo: 'text-on-surface',
     texto: 'text-on-surface-variant',
     acento: 'text-tertiary',
-    boton:
-      'bg-primary text-on-primary group-hover:shadow-lg group-hover:shadow-primary/30',
+    boton: 'bg-primary text-on-primary group-hover:bg-primary/90',
     regla: 'border-outline-variant',
   },
   {
@@ -54,7 +53,7 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/80',
     acento: 'text-accent',
-    boton: 'bg-white text-primary group-hover:bg-white/90 group-hover:shadow-lg',
+    boton: 'bg-white text-primary group-hover:bg-white/90',
     regla: 'border-white/25',
   },
   {
@@ -65,8 +64,7 @@ const TONOS_LINEA = [
     titulo: 'text-on-signal',
     texto: 'text-on-signal',
     acento: 'text-primary',
-    boton:
-      'bg-primary text-on-primary group-hover:shadow-lg group-hover:shadow-primary/30',
+    boton: 'bg-primary text-on-primary group-hover:bg-primary/90',
     regla: 'border-on-signal/20',
   },
   {
@@ -74,7 +72,7 @@ const TONOS_LINEA = [
     titulo: 'text-white',
     texto: 'text-white/75',
     acento: 'text-accent',
-    boton: 'bg-white text-primary group-hover:bg-white/90 group-hover:shadow-lg',
+    boton: 'bg-white text-primary group-hover:bg-white/90',
     regla: 'border-white/25',
   },
 ]
@@ -275,9 +273,9 @@ export default async function Home() {
                           <Link>, y un enlace dentro de otro es HTML inválido. Por
                           eso reacciona al hover de la banda (group-hover). */}
                       <span
-                        className={`mt-6 inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-all duration-200 group-hover:-translate-y-0.5 ${tono.boton}`}
+                        className={`mt-6 inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-150 ${tono.boton}`}
                       >
-                        Ver {servicio.titulo.toLowerCase()}
+                        Ver línea {servicio.titulo}
                         <span
                           aria-hidden="true"
                           className="ml-2 inline-block transition-transform duration-200 group-hover:translate-x-1"

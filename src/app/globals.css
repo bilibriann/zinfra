@@ -195,39 +195,28 @@ body {
 }
 
 @layer utilities {
-  /* ─── Sombras teñidas con el azul del hero (nunca negro puro) ─── */
-  .sombra-suave {
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--marca-cuerpo) 8%, transparent);
-  }
-
-  .sombra-media {
-    box-shadow: 0 4px 20px color-mix(in srgb, var(--marca-cuerpo) 12%, transparent);
-  }
-
-  .sombra-fuerte {
-    box-shadow: 0 8px 40px color-mix(in srgb, var(--marca-cuerpo) 18%, transparent);
-  }
-
-  /* ─── Scroll reveal (lo activa el componente Reveal) ─── */
+  /* ─── Scroll reveal (lo activa el componente Reveal) ───
+     Corto y sin rebote: el bloque aparece, no se desliza. El tono del sitio es
+     serio y el movimiento solo acompaña la lectura. */
   .al-ver,
   .al-ver-izq,
   .al-ver-der {
     opacity: 0;
     transition:
-      opacity 0.65s ease,
-      transform 0.65s ease;
+      opacity 0.45s ease-out,
+      transform 0.45s ease-out;
   }
 
   .al-ver {
-    transform: translateY(36px);
+    transform: translateY(12px);
   }
 
   .al-ver-izq {
-    transform: translateX(-36px);
+    transform: translateX(-12px);
   }
 
   .al-ver-der {
-    transform: translateX(36px);
+    transform: translateX(12px);
   }
 
   .al-ver.visible,
@@ -238,64 +227,24 @@ body {
   }
 
   /* En pantallas angostas los bloques ocupan todo el ancho: un desplazamiento
-     lateral de 36px asomaría fuera del viewport y crearía scroll horizontal.
-     Ahí las tres variantes entran desde abajo. */
+     lateral asomaría fuera del viewport y crearía scroll horizontal. Ahí las
+     tres variantes entran desde abajo. */
   @media (max-width: 1023px) {
     .al-ver-izq,
     .al-ver-der {
-      transform: translateY(36px);
+      transform: translateY(12px);
     }
   }
 
-  /* ─── Hover de tarjeta: levantar + sombra + borde de marca ─── */
-  .tarjeta-interactiva {
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  @media (hover: hover) {
-    .tarjeta-interactiva:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px color-mix(in srgb, var(--marca-cuerpo) 14%, transparent);
-      border-color: color-mix(in srgb, var(--marca-cuerpo) 45%, transparent);
-    }
-
-    /* Sobre fondo azul el borde tiene que aclararse, no oscurecerse. */
-    .tarjeta-interactiva-oscura:hover {
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-  }
-
-  /* ─── Zoom de foto al pasar el cursor. El marco padre recorta con overflow ─── */
+  /* ─── Zoom de foto al pasar el cursor. El marco padre recorta con overflow.
+     Apenas perceptible: confirma que la banda es clicable sin espectáculo. ─── */
   .foto-zoom {
     transition: transform 0.5s ease-out;
   }
 
   @media (hover: hover) {
     .foto-zoom:hover {
-      transform: scale(1.08);
-    }
-  }
-
-  /* ─── Hover de fila/item, sobre fondo claro y sobre fondo oscuro ─── */
-  .item-interactivo,
-  .item-interactivo-oscuro {
-    transition:
-      background-color 0.15s ease,
-      transform 0.15s ease;
-  }
-
-  @media (hover: hover) {
-    .item-interactivo:hover {
-      background-color: var(--color-surface-container-highest);
-      transform: translateX(3px);
-    }
-
-    .item-interactivo-oscuro:hover {
-      background-color: rgba(255, 255, 255, 0.06);
-      transform: translateX(3px);
+      transform: scale(1.03);
     }
   }
 
@@ -322,97 +271,6 @@ body {
     width: 70%;
   }
 
-  /* ─── Línea decorativa bajo los títulos de sección ─── */
-  .linea-decorativa::after,
-  .linea-decorativa-centrada::after {
-    content: '';
-    display: block;
-    width: 3.5rem;
-    height: 3px;
-    background: currentColor;
-    margin-top: 0.75rem;
-    border-radius: 9999px;
-  }
-
-  .linea-decorativa-centrada::after {
-    margin-inline: auto;
-  }
-
-  /* ─── Hero: fondo con zoom-out cinematográfico ─── */
-  @keyframes heroFondo {
-    from {
-      opacity: 0;
-      transform: scale(1.06) translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  .hero-fondo {
-    animation: heroFondo 2.2s ease-out both;
-  }
-
-  /* ─── Entrada escalonada de elementos (se escalona con animationDelay) ─── */
-  @keyframes elementoEntrada {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .elemento-entrada {
-    animation: elementoEntrada 1s ease-out both;
-  }
-
-  /* Variante sin desplazamiento, para lo que no debe moverse al entrar. */
-  @keyframes elementoAparece {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .elemento-aparece {
-    animation: elementoAparece 1s ease-out both;
-  }
-
-  /* ─── Indicador de scroll ─── */
-  @keyframes scrollFlecha {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(10px);
-    }
-  }
-
-  .scroll-flecha {
-    animation: scrollFlecha 1.8s ease-in-out infinite;
-  }
-
-  /* ─── Ancla resaltada al llegar por enlace (#seccion) ─── */
-  @keyframes pulsoDestino {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--marca-cuerpo) 45%, transparent);
-    }
-    100% {
-      box-shadow: 0 0 0 18px color-mix(in srgb, var(--marca-cuerpo) 0%, transparent);
-    }
-  }
-
-  .destino-ancla:target {
-    animation: pulsoDestino 1.6s ease-out 1;
-  }
-
   /* ─── Respeto por prefers-reduced-motion ─── */
   @media (prefers-reduced-motion: reduce) {
     .al-ver,
@@ -423,23 +281,7 @@ body {
       transition: none;
     }
 
-    .hero-fondo,
-    .elemento-entrada,
-    .elemento-aparece {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-
-    .scroll-flecha,
-    .destino-ancla:target {
-      animation: none;
-    }
-
-    .tarjeta-interactiva:hover,
-    .foto-zoom:hover,
-    .item-interactivo:hover,
-    .item-interactivo-oscuro:hover {
+    .foto-zoom:hover {
       transform: none;
     }
   }

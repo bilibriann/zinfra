@@ -3,21 +3,19 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 
 type Variant = 'primary' | 'white' | 'azul'
 
-// El levantar-y-asentar es el gesto compartido de todos los CTA: sube medio
-// paso en hover con una sombra teñida de azul de marca (nunca negra) y vuelve
-// a apoyarse al presionar. `active:translate-y-0` es necesario: sin él el
-// botón se queda flotando mientras se hunde por el scale.
+// Gesto sobrio, común a todos los CTA del sitio: en hover solo cambia el tono
+// (sin elevarse ni proyectar brillo) y al presionar se hunde 1px. El tono del
+// sitio es industrial y serio; el botón confirma la acción sin llamar la
+// atención sobre sí mismo.
 const base =
-  'inline-flex items-center justify-center rounded-md px-8 py-3.5 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95'
+  'inline-flex items-center justify-center rounded-md px-8 py-3.5 text-base font-bold transition-colors duration-150 active:translate-y-px'
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-accent text-on-accent hover:bg-accent-container hover:shadow-lg hover:shadow-accent/30',
-  white:
-    'bg-white text-primary hover:bg-white/85 hover:shadow-lg hover:shadow-primary/30',
+  primary: 'bg-accent text-on-accent hover:bg-accent-container',
+  white: 'bg-white text-primary hover:bg-white/85',
   // Para las franjas amarillas: el naranja sobre amarillo casi no se distingue
   // (luminancias parecidas), el azul contrasta fuerte.
-  azul: 'bg-primary text-on-primary hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30',
+  azul: 'bg-primary text-on-primary hover:bg-primary/90',
 }
 
 function buttonClass(variant: Variant, className: string) {

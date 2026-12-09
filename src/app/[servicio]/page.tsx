@@ -236,7 +236,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                               pathname: '/contacto',
                               query: { linea: servicio.titulo, modelo: familia.nombre },
                             }}
-                            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0 active:scale-95"
+                            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-primary/90 active:translate-y-px"
                           >
                             Solicitar cotización <span aria-hidden="true">→</span>
                           </Link>
@@ -245,7 +245,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                               href={`${assetPath(familia.catalogo || servicio.catalogo)}#page=${familia.paginaCatalogo}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-tint hover:shadow-lg hover:shadow-primary/20 active:translate-y-0 active:scale-95"
+                              className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary-tint active:translate-y-px"
                             >
                               Ver más modelos
                               <span className="sr-only">
@@ -258,7 +258,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                             href={assetPath(servicio.catalogo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-tint hover:shadow-lg hover:shadow-primary/20 active:translate-y-0 active:scale-95"
+                            className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary-tint active:translate-y-px"
                           >
                             <DownloadIcon className="h-4 w-4" aria-hidden="true" />
                             Descargar catálogo

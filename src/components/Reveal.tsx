@@ -20,7 +20,7 @@ interface Props {
 
 /**
  * Envuelve contenido y lo revela cuando entra en viewport: opacidad 0 -> 1 más
- * un desplazamiento de 36px (hacia arriba, o desde la izquierda/derecha). El
+ * un desplazamiento de 12px (hacia arriba, o desde la izquierda/derecha). El
  * estado inicial y la transición viven en `.al-ver*` (globals.css); aquí solo
  * se añade la clase `visible` la primera vez que el elemento se cruza.
  *
