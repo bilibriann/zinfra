@@ -201,29 +201,37 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:px-12 lg:py-24">
-        <Reveal>
-          <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
-            ¿Por qué ZINFRA Solutions?
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {RAZONES.map((razon) => (
-            <Reveal key={razon.titulo}>
-              <div className="h-full border-t-2 border-tertiary pt-5">
-                {/* El ícono mide lo mismo que el título (1em del h3) y va en su línea. */}
-                <h3 className="text-headline-lg-mobile flex items-center gap-3 text-on-surface">
-                  <razon.Icono
-                    aria-hidden="true"
-                    className="h-[1.1em] w-[1.1em] shrink-0 text-primary"
-                  />
-                  {razon.titulo}
-                </h3>
-                <p className="text-body-md mt-3 text-on-surface-variant">{razon.texto}</p>
-              </div>
-            </Reveal>
-          ))}
+      {/* Dos columnas desde lg: el título queda fijo a la izquierda (sticky bajo
+          el header) mientras las razones corren a la derecha como filas de un
+          documento, separadas por reglas finas en vez de tarjetas. */}
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal>
+            <h2 className="text-headline-lg-mobile md:text-headline-xl lg:text-display-md text-on-surface">
+              ¿Por qué ZINFRA Solutions?
+            </h2>
+          </Reveal>
         </div>
+        <ul className="border-t border-outline-variant">
+          {RAZONES.map((razon) => (
+            <li key={razon.titulo} className="border-b border-outline-variant">
+              <Reveal>
+                {/* Título e ícono a un lado, texto al otro desde md; en móvil
+                    el título va sobre el texto. */}
+                <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
+                  <h3 className="text-body-md flex items-center gap-3 font-semibold text-on-surface">
+                    <razon.Icono
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 text-primary"
+                    />
+                    {razon.titulo}
+                  </h3>
+                  <p className="text-body-md text-on-surface-variant">{razon.texto}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="bg-surface-container">
