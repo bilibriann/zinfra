@@ -206,7 +206,7 @@ export default function CotizacionForm() {
           disabled={estado === 'enviando'}
           className="w-full sm:w-auto"
         >
-          {estado === 'enviando' ? 'Enviando…' : 'Enviar cotización'}
+          {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}
         </Button>
 
         <div role="status" aria-live="polite" className="sm:flex-1">

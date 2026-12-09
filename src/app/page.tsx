@@ -154,7 +154,7 @@ export default async function Home() {
             </div>
             <div className="mt-6">
               <ButtonLink href="/contacto" variant="primary">
-                Solicita una cotización
+                Solicitar cotización
               </ButtonLink>
             </div>
           </Reveal>
@@ -209,7 +209,7 @@ export default async function Home() {
                   rel="noopener noreferrer"
                   className="text-body-md rounded-md border border-outline-variant bg-background px-4 py-2 font-semibold text-primary transition-colors duration-200 hover:bg-surface-container-high"
                 >
-                  Catálogo {servicio.titulo} ↓
+                  Catálogo {servicio.titulo} (PDF)
                 </a>
               ))}
             </div>
@@ -322,7 +322,7 @@ export default async function Home() {
               </p>
               <div className="mt-6">
                 <ButtonLink href="/contacto" variant="azul">
-                  Solicita tu cotización
+                  Solicitar cotización
                 </ButtonLink>
               </div>
             </div>
@@ -338,9 +338,8 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="text-body-md mt-6">
-                WhatsApp {siteConfig.contacto.whatsapp} · {siteConfig.contacto.direccion}
-              </p>
+              <p className="text-body-md mt-6">WhatsApp {siteConfig.contacto.whatsapp}</p>
+              <p className="text-body-md mt-1">{siteConfig.contacto.direccion}</p>
             </div>
           </div>
         </div>

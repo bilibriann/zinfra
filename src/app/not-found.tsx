@@ -44,7 +44,7 @@ export default async function NotFound() {
         </ul>
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/contacto" variant="primary">
-            Solicita una cotización
+            Solicitar cotización
           </ButtonLink>
           <ButtonLink href="/" variant="white">
             Volver al inicio

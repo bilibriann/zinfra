@@ -289,7 +289,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
           </div>
           <div className="shrink-0">
             <ButtonLink href="/contacto" variant="azul">
-              Solicita tu cotización
+              Solicitar cotización
             </ButtonLink>
           </div>
         </div>
