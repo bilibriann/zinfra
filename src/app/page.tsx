@@ -93,11 +93,12 @@ const MARCO_FOTO =
   'aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg border border-outline-variant bg-white'
 
 // Sombra del texto del hero: la foto es clara a la izquierda (casco, fondo
-// iluminado) y el blanco se perdía encima. Difusa y teñida del azul de marca, como
-// el resto de las sombras del sitio; va en cada texto y no en el contenedor porque
-// text-shadow se hereda y ensuciaría el botón.
+// iluminado) y el blanco se perdía encima. Teñida del azul de marca, como el resto
+// de las sombras del sitio; va en cada texto y no en el contenedor porque
+// text-shadow se hereda y ensuciaría el botón. Desde lg el degradado ya oscurece
+// la columna del texto, así que queda solo la sombra corta que limpia los bordes.
 const SOMBRA_HERO =
-  '[text-shadow:0_2px_16px_color-mix(in_srgb,var(--marca-cuerpo)_75%,transparent),0_1px_3px_color-mix(in_srgb,var(--marca-cuerpo)_60%,transparent)]'
+  '[text-shadow:0_2px_16px_color-mix(in_srgb,var(--marca-cuerpo)_75%,transparent),0_1px_3px_color-mix(in_srgb,var(--marca-cuerpo)_60%,transparent)] lg:[text-shadow:0_1px_3px_color-mix(in_srgb,var(--marca-cuerpo)_60%,transparent)]'
 
 const DATOS_COTIZACION = [
   'Producto requerido',
@@ -124,10 +125,15 @@ export default async function Home() {
           sizes="100vw"
           className="-z-10 object-cover object-right"
         />
-        {/* Velo del azul de marca sobre la foto, a prueba: unifica el hero con el
-            header y le da fondo parejo al texto blanco. La opacidad es el único
-            valor a ajustar. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary/60" />
+        {/* Velo del azul de marca sobre la foto: unifica el hero con el header y le
+            da fondo al texto blanco. En móvil el texto cubre todo el ancho, así que
+            va parejo. Desde lg es un degradado: intenso bajo el texto y casi
+            transparente a la derecha, donde la válvula y el manómetro muestran el
+            rubro. Las tres opacidades (from/via/to) son los valores a ajustar. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-primary/60 lg:bg-transparent lg:bg-linear-to-r lg:from-primary/90 lg:via-primary/55 lg:to-primary/15"
+        />
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-12 lg:py-28">
           <Reveal>
             <p
@@ -136,7 +142,7 @@ export default async function Home() {
               Instrumentación · Neumática · Vapor · Válvulas
             </p>
             <h1
-              className={`text-display md:text-display-md lg:text-display-lg mt-4 max-w-4xl ${SOMBRA_HERO}`}
+              className={`text-display md:text-display-md lg:text-display-lg mt-4 max-w-4xl lg:max-w-3xl ${SOMBRA_HERO}`}
             >
               Equipos de medición, control y conducción para la industria
             </h1>
