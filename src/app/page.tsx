@@ -8,36 +8,26 @@ import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
 import { ResaltadoLista } from '@/components/ResaltadoLista'
 import { siteConfig } from '@/config'
-import {
-  BoltIcon,
-  DownloadIcon,
-  GearIcon,
-  UbicacionIcon,
-  WrenchIcon,
-} from '@/components/icons'
+import { DownloadIcon } from '@/components/icons'
 
 const RAZONES = [
   {
     titulo: 'Atención técnica',
-    Icono: WrenchIcon,
     texto:
       'Te ayudamos a identificar el producto adecuado según tu aplicación y requerimientos.',
   },
   {
     titulo: 'Cobertura en todo Chile',
-    Icono: UbicacionIcon,
     texto:
       'Atendemos requerimientos industriales de empresas ubicadas a lo largo del territorio nacional.',
   },
   {
     titulo: 'Soluciones industriales',
-    Icono: GearIcon,
     texto:
       'No se trata solamente de vender un producto: buscamos la alternativa adecuada para cada necesidad.',
   },
   {
     titulo: 'Respuesta directa',
-    Icono: BoltIcon,
     texto: 'Atendemos tus requerimientos de manera rápida y orientada a resolver.',
   },
 ]
@@ -219,14 +209,10 @@ export default async function Home() {
                 className="group/fila border-b border-outline-variant"
               >
                 <Reveal>
-                  {/* Título e ícono a un lado, texto al otro desde md; en móvil
+                  {/* Título a un lado, texto al otro desde md; en móvil
                     el título va sobre el texto. */}
                   <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
-                    <h3 className="text-body-md flex items-center gap-3 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
-                      <razon.Icono
-                        aria-hidden="true"
-                        className="h-5 w-5 shrink-0 text-primary"
-                      />
+                    <h3 className="text-body-md font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
                       {razon.titulo}
                     </h3>
                     <p className="text-body-md text-on-surface-variant transition-colors duration-200 group-data-[actual]/fila:text-on-surface">
