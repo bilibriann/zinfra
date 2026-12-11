@@ -21,9 +21,11 @@ export function Footer() {
     .filter((red): red is { nombre: string; url: string } => !esPendiente(red.url))
 
   return (
-    <footer className="border-t-4 border-accent bg-primary py-20 text-white">
+    // En celular el aire va a la mitad (py-14, mt-12, pt-8): con los 80px de
+    // escritorio el footer ocupaba más de una pantalla de puro espacio.
+    <footer className="border-t-4 border-accent bg-primary py-14 text-white md:py-20">
       <div
-        className={`mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 md:px-12 ${redes.length > 0 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
+        className={`mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:gap-6 md:px-12 ${redes.length > 0 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
       >
         <div className="space-y-8">
           <Link href="/" className="inline-block shrink-0">
@@ -62,24 +64,48 @@ export function Footer() {
           </h4>
           <div className="space-y-4">
             {correo && (
-              <p className="flex items-center gap-2 text-sm text-white/70">
-                <MailIcon className="h-4 w-4 text-inverse-on-surface" />{' '}
+              <p className="text-sm text-white/70">
+                {/* El enlace ocupa toda la fila (py-1 suma área para el dedo). */}
                 <a
                   href={`mailto:${correo}`}
-                  className="transition-colors hover:text-white"
+                  className="flex items-center gap-2 py-1 transition-colors hover:text-white"
                 >
+                  <MailIcon
+                    aria-hidden="true"
+                    className="h-4 w-4 text-inverse-on-surface"
+                  />
                   {correo}
                 </a>
               </p>
             )}
-            <p className="flex items-center gap-2 text-sm text-white/70">
-              <CallIcon className="h-4 w-4 text-inverse-on-surface" />{' '}
-              {siteConfig.contacto.telefono}
+            {/* tel: para que en el celular se llame con un toque. */}
+            <p className="text-sm text-white/70">
+              <a
+                href={`tel:${siteConfig.contacto.telefono.replace(/[^\d+]/g, '')}`}
+                className="flex items-center gap-2 py-1 transition-colors hover:text-white"
+              >
+                <CallIcon
+                  aria-hidden="true"
+                  className="h-4 w-4 text-inverse-on-surface"
+                />
+                {siteConfig.contacto.telefono}
+              </a>
             </p>
             {direccion && (
-              <p className="flex items-start gap-2 text-sm text-white/70">
-                <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-inverse-on-surface" />{' '}
-                {direccion}
+              <p className="text-sm text-white/70">
+                {/* A Maps, igual que en contacto: en el celular abre la app. */}
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 py-1 transition-colors hover:text-white"
+                >
+                  <PinIcon
+                    aria-hidden="true"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-inverse-on-surface"
+                  />
+                  {direccion}
+                </a>
               </p>
             )}
           </div>
@@ -106,7 +132,7 @@ export function Footer() {
           </div>
         )}
       </div>
-      <div className="mx-auto mt-20 max-w-7xl border-t border-white/10 px-4 pt-10 text-center text-sm text-white/40 md:px-12">
+      <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 px-4 pt-8 text-center text-sm text-white/40 md:mt-20 md:px-12 md:pt-10">
         © {new Date().getFullYear()} {siteConfig.name}
       </div>
     </footer>

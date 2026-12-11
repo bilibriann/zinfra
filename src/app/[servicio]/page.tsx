@@ -63,7 +63,9 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
             <p className="text-body-md mt-5 max-w-2xl text-white/80">
               {servicio.descripcion}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* En celular los dos botones van apilados y a todo el ancho; desde sm,
+                en fila con su ancho natural. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/contacto" variant="primary">
                 Solicitar cotización
               </ButtonLink>
@@ -293,8 +295,8 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
               alternativa adecuada para tu proceso.
             </p>
           </div>
-          <div className="shrink-0">
-            <ButtonLink href="/contacto" variant="azul">
+          <div className="w-full shrink-0 md:w-auto">
+            <ButtonLink href="/contacto" variant="azul" className="w-full md:w-auto">
               Solicitar cotización
             </ButtonLink>
           </div>

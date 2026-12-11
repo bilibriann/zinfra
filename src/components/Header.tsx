@@ -96,7 +96,9 @@ export function Header({ servicios }: Props) {
             width={1400}
             height={372}
             priority
-            className="h-11 w-auto object-contain transition-all duration-300"
+            // 36px de alto en celular (134px de ancho): a 44px el logo, "Cotizar
+            // Ahora" y el menú no cabían en una pantalla de 360px.
+            className="h-9 w-auto object-contain transition-all duration-300 md:h-11"
           />
         </Link>
         <ul
@@ -196,8 +198,8 @@ export function Header({ servicios }: Props) {
             onClick={() => setOpen((value) => !value)}
             className={
               scrolled
-                ? 'flex h-10 w-10 items-center justify-center border border-outline-variant text-on-background transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden'
-                : 'flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:border-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden'
+                ? 'flex h-11 w-11 items-center justify-center border border-outline-variant text-on-background transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden'
+                : 'flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors hover:border-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden'
             }
           >
             {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}

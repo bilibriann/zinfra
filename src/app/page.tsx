@@ -159,10 +159,11 @@ export default async function Home() {
                 <div className="flex-1">
                   <Buscador indice={indiceBusqueda(servicios)} />
                 </div>
+                {/* A todo el ancho en celular, como el buscador de arriba. */}
                 <ButtonLink
                   href="/contacto"
                   variant="primary"
-                  className="h-14 shrink-0 self-start"
+                  className="h-14 w-full shrink-0 md:w-auto md:self-start"
                 >
                   Solicitar cotización
                 </ButtonLink>
@@ -439,7 +440,7 @@ export default async function Home() {
       })}
 
       {/* Franja final en blanco, por pedido del cliente: queda entre la última
-          banda azul y el footer azul. Acentos y CTA en azul de marca. */}
+          banda (gris claro) y el footer azul. Acentos y CTA en azul de marca. */}
       <section className="bg-background text-on-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
@@ -452,7 +453,7 @@ export default async function Home() {
                 adecuada para tu aplicación.
               </p>
               <div className="mt-6">
-                <ButtonLink href="/contacto" variant="azul">
+                <ButtonLink href="/contacto" variant="azul" className="w-full sm:w-auto">
                   Solicitar cotización
                 </ButtonLink>
               </div>
