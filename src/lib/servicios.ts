@@ -47,7 +47,7 @@ export interface FamiliaProducto {
   items: Especificacion[]
   /** Foto de la familia en /public. Vacío o inexistente: la ficha va sin foto. */
   imagen: string
-  /** Pie de foto, y también el texto del placeholder mientras la foto no llega. */
+  /** Pie de foto y texto alternativo. Sin foto disponible no se muestra. */
   pieDeFoto: string
   imagenDisponible: boolean
   /**
