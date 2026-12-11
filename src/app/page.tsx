@@ -32,14 +32,12 @@ const RAZONES = [
   },
 ]
 
-// Una línea, un tono. Las bandas van gris claro, blanco, azul y blanco: una sola
-// banda azul hace de ancla y el resto se lee como páginas de un catálogo. La
-// primera es gris porque la intro "Nuestros productos" (del mismo gris) la separa
-// de "¿Por qué ZINFRA?", que es blanca; la última es blanca porque después viene
-// DE WIT en gris. En la banda azul el naranja es solo el subrayado y el
-// resaltado, que es su papel del 10%; en las claras esos acentos van en azul.
-// `enlace` es el color del subrayado de "Ver línea…"; `resaltado` y `barra`, los
-// del fondo que sigue al cursor por las familias.
+// Una línea, un tono. Las bandas van blanco, gris claro, azul y gris claro: una
+// sola banda azul en el medio hace de ancla y el resto se lee como páginas de un
+// catálogo. En la banda azul el naranja es solo el subrayado y el resaltado, que
+// es su papel del 10%; en las claras esos acentos van en azul. `enlace` es el
+// color del subrayado de "Ver línea…"; `resaltado` y `barra`, los del fondo que
+// sigue al cursor por las familias.
 const TONO_CLARO = {
   titulo: 'text-on-surface',
   texto: 'text-on-surface-variant',
@@ -50,10 +48,10 @@ const TONO_CLARO = {
 }
 
 const TONOS_LINEA = [
-  // Mismo gris que la intro y la sección DE WIT. El marco blanco de la foto se
-  // recorta mejor sobre él que sobre el blanco.
-  { ...TONO_CLARO, fondo: 'bg-surface-container' },
   { ...TONO_CLARO, fondo: 'bg-background' },
+  // Mismo gris que la sección DE WIT. El marco blanco de la foto se recorta
+  // mejor sobre él que sobre el blanco.
+  { ...TONO_CLARO, fondo: 'bg-surface-container' },
   {
     fondo: 'bg-primary',
     titulo: 'text-white',
@@ -63,7 +61,7 @@ const TONOS_LINEA = [
     resaltado: 'bg-white/8',
     barra: 'bg-accent',
   },
-  { ...TONO_CLARO, fondo: 'bg-background' },
+  { ...TONO_CLARO, fondo: 'bg-surface-container' },
 ]
 
 // Banda editorial: foto grande (casi media banda) y al lado una ficha con título,
@@ -237,20 +235,79 @@ export default async function Home() {
         </ResaltadoLista>
       </section>
 
-      {/* Mismo gris que la primera banda: la intro y esa banda se leen como un
-          solo bloque, separado de las razones (blancas) de arriba. */}
+      {/* Misma estructura que "¿Por qué ZINFRA?": texto a la izquierda y, a la
+          derecha, los catálogos como filas de ficha técnica (línea y "PDF" con
+          su ícono), en vez de botones-pastilla. Aquí las filas sí son
+          enlaces, así que el resaltado va en azul de marca como en las familias. */}
       <section className="bg-surface-container">
-        <div className="mx-auto max-w-7xl px-4 pt-16 md:px-12 lg:pt-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
           <Reveal>
-            <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
-              Nuestros productos
+            <p className="text-label-sm font-mono uppercase text-on-surface-variant">
+              Marcas
+            </p>
+            <h2 className="text-headline-lg-mobile md:text-headline-xl mt-3 text-on-surface">
+              DE WIT
             </h2>
-            <p className="text-body-md mt-3 max-w-2xl text-on-surface-variant">
-              Seleccionamos equipos y componentes pensando en las exigencias reales de la
-              industria: precisión, continuidad operacional, seguridad y eficiencia.
+            <p className="text-body-md mt-4 max-w-xl text-on-surface-variant">
+              Trabajamos con productos DE WIT, incorporando soluciones orientadas a
+              aplicaciones industriales de medición, control, vapor y manejo de procesos.
+              Cada línea tiene su catálogo disponible para descarga.
             </p>
           </Reveal>
+          <div>
+            <p className="text-label-sm font-mono uppercase text-on-surface-variant">
+              Catálogos
+            </p>
+            <ResaltadoLista
+              fondo="bg-primary/5"
+              barra="bg-primary"
+              atenuar
+              className="mt-3"
+            >
+              <ul className="border-t border-outline-variant">
+                {servicios.map((servicio, i) => (
+                  <li
+                    key={servicio.slug}
+                    data-resaltable
+                    className="group/fila border-b border-outline-variant"
+                  >
+                    <Reveal retraso={i * 80}>
+                      <a
+                        href={assetPath(servicio.catalogo)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
+                          Catálogo {servicio.titulo}
+                        </span>
+                        <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
+                          PDF
+                          <DownloadIcon
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
+                          />
+                        </span>
+                      </a>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </ResaltadoLista>
+          </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pt-16 md:px-12 lg:pt-24">
+        <Reveal>
+          <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
+            Nuestros productos
+          </h2>
+          <p className="text-body-md mt-3 max-w-2xl text-on-surface-variant">
+            Seleccionamos equipos y componentes pensando en las exigencias reales de la
+            industria: precisión, continuidad operacional, seguridad y eficiencia.
+          </p>
+        </Reveal>
       </section>
 
       {servicios.map((servicio, i) => {
@@ -356,73 +413,8 @@ export default async function Home() {
         )
       })}
 
-      {/* Después de las bandas: primero se presentan las líneas y luego se ofrecen
-          sus catálogos. Misma estructura que "¿Por qué ZINFRA?": texto a la
-          izquierda y, a la derecha, los catálogos como filas de ficha técnica
-          (línea y "PDF" con su ícono), en vez de botones-pastilla. Aquí las filas
-          sí son enlaces, así que el resaltado va en azul de marca como en las
-          familias. */}
-      <section className="bg-surface-container">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
-          <Reveal>
-            <p className="text-label-sm font-mono uppercase text-on-surface-variant">
-              Marcas
-            </p>
-            <h2 className="text-headline-lg-mobile md:text-headline-xl mt-3 text-on-surface">
-              DE WIT
-            </h2>
-            <p className="text-body-md mt-4 max-w-xl text-on-surface-variant">
-              Trabajamos con productos DE WIT, incorporando soluciones orientadas a
-              aplicaciones industriales de medición, control, vapor y manejo de procesos.
-              Cada línea tiene su catálogo disponible para descarga.
-            </p>
-          </Reveal>
-          <div>
-            <p className="text-label-sm font-mono uppercase text-on-surface-variant">
-              Catálogos
-            </p>
-            <ResaltadoLista
-              fondo="bg-primary/5"
-              barra="bg-primary"
-              atenuar
-              className="mt-3"
-            >
-              <ul className="border-t border-outline-variant">
-                {servicios.map((servicio, i) => (
-                  <li
-                    key={servicio.slug}
-                    data-resaltable
-                    className="group/fila border-b border-outline-variant"
-                  >
-                    <Reveal retraso={i * 80}>
-                      <a
-                        href={assetPath(servicio.catalogo)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                      >
-                        <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
-                          Catálogo {servicio.titulo}
-                        </span>
-                        <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
-                          PDF
-                          <DownloadIcon
-                            aria-hidden="true"
-                            className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
-                          />
-                        </span>
-                      </a>
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
-            </ResaltadoLista>
-          </div>
-        </div>
-      </section>
-
-      {/* Franja final en blanco, por pedido del cliente: queda entre DE WIT (gris)
-          y el footer azul. Acentos y CTA en azul de marca. */}
+      {/* Franja final en blanco, por pedido del cliente: queda entre la última
+          banda azul y el footer azul. Acentos y CTA en azul de marca. */}
       <section className="bg-background text-on-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
