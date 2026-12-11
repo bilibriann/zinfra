@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { siteConfig } from '@/config'
 import { CloseIcon, MenuIcon, ArrowRightIcon } from '@/components/icons'
+import { BarraProgreso } from '@/components/BarraProgreso'
 
 export interface EnlaceServicio {
   slug: string
@@ -81,6 +82,7 @@ export function Header({ servicios }: Props) {
             'bg-primary fixed top-0 z-50 w-full border-b border-white/10 transition-colors duration-300'
       }
     >
+      <BarraProgreso />
       <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:px-12">
         <Link href="/" className="shrink-0">
           {/* Dos archivos, no un filtro: el original es opaco y `invert` lo volvía un

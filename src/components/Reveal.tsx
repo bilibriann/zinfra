@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
 
-type Variante = 'arriba' | 'izquierda' | 'derecha'
+type Variante = 'arriba' | 'izquierda' | 'derecha' | 'escala' | 'enfoque'
 
 const CLASE: Record<Variante, string> = {
   arriba: 'al-ver',
   izquierda: 'al-ver-izq',
   derecha: 'al-ver-der',
+  escala: 'al-ver-escala',
+  enfoque: 'al-ver-enfoque',
 }
 
 interface Props {
@@ -20,11 +22,14 @@ interface Props {
 
 /**
  * Envuelve contenido y lo revela cuando entra en viewport: opacidad 0 -> 1 más
- * un desplazamiento de 12px (hacia arriba, o desde la izquierda/derecha). El
+ * un desplazamiento de 12px (hacia arriba, o desde la izquierda/derecha). Dos
+ * variantes más, adaptadas de br-design: `escala` crece desde 96% (fotos) y
+ * `enfoque` pasa de desenfocado a nítido (el título del hero). El
  * estado inicial y la transición viven en `.al-ver*` (globals.css); aquí solo
  * se añade la clase `visible` la primera vez que el elemento se cruza.
  *
- * `retraso` (ms) escalona varios hijos: pásalo como `indice * 120`.
+ * `retraso` (ms) escalona varios hijos: pásalo como `indice * 80`, que es lo
+ * que usan las filas de las listas del home.
  */
 export function Reveal({
   children,

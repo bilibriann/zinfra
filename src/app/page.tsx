@@ -124,7 +124,9 @@ export default async function Home() {
             apoya al pie. */}
         <div className="mx-auto flex max-w-7xl flex-col px-4 md:px-12 lg:min-h-[calc(100svh-3.5rem)]">
           <div className="flex flex-1 flex-col justify-center py-20 lg:py-24">
-            <Reveal>
+            {/* Entra de desenfocado a nítido: es lo primero que se ve y el cambio
+                fino se lee mejor que un desplazamiento sobre la foto. */}
+            <Reveal variante="enfoque">
               <p
                 className={`text-label-sm flex items-center gap-3 font-mono uppercase text-white/75 ${SOMBRA_HERO}`}
               >
@@ -202,13 +204,15 @@ export default async function Home() {
             azul suave) para no sugerir que se pueden clicar. */}
         <ResaltadoLista fondo="bg-surface-container" barra="bg-primary/50" atenuar>
           <ul className="border-t border-outline-variant">
-            {RAZONES.map((razon) => (
+            {RAZONES.map((razon, i) => (
               <li
                 key={razon.titulo}
                 data-resaltable
                 className="group/fila border-b border-outline-variant"
               >
-                <Reveal>
+                {/* Escalonadas: en escritorio entran juntas y así se leen de
+                    arriba abajo. */}
+                <Reveal retraso={i * 80}>
                   {/* Título a un lado, texto al otro desde md; en móvil
                     el título va sobre el texto. */}
                   <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
@@ -256,29 +260,31 @@ export default async function Home() {
               className="mt-3"
             >
               <ul className="border-t border-outline-variant">
-                {servicios.map((servicio) => (
+                {servicios.map((servicio, i) => (
                   <li
                     key={servicio.slug}
                     data-resaltable
                     className="group/fila border-b border-outline-variant"
                   >
-                    <a
-                      href={assetPath(servicio.catalogo)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
-                        Catálogo {servicio.titulo}
-                      </span>
-                      <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
-                        PDF
-                        <DownloadIcon
-                          aria-hidden="true"
-                          className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
-                        />
-                      </span>
-                    </a>
+                    <Reveal retraso={i * 80}>
+                      <a
+                        href={assetPath(servicio.catalogo)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
+                          Catálogo {servicio.titulo}
+                        </span>
+                        <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
+                          PDF
+                          <DownloadIcon
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
+                          />
+                        </span>
+                      </a>
+                    </Reveal>
                   </li>
                 ))}
               </ul>
@@ -317,7 +323,8 @@ export default async function Home() {
                     {servicio.imagenDisponible && (
                       // La foto va primero en el HTML para quedar arriba en móvil; en
                       // escritorio la fila fija la pone a la derecha cuando toca.
-                      <div
+                      <Reveal
+                        variante="escala"
                         className={`${MARCO_FOTO} ${fotoDerecha ? 'lg:col-start-2 lg:row-start-1' : ''}`}
                       >
                         <Image
@@ -327,7 +334,7 @@ export default async function Home() {
                           height={900}
                           className="foto-zoom h-full w-full object-contain"
                         />
-                      </div>
+                      </Reveal>
                     )}
                     <div
                       className={
@@ -359,15 +366,20 @@ export default async function Home() {
                         className="mt-3"
                       >
                         <ul className={`border-t ${tono.regla}`}>
-                          {servicio.familias.map((familia) => (
+                          {servicio.familias.map((familia, j) => (
                             <li
                               key={familia.nombre}
                               data-resaltable
                               className={`group/fila text-body-md border-b py-3 ${tono.regla} ${tono.titulo}`}
                             >
-                              <span className="inline-block transition-transform duration-200 group-data-[actual]/fila:translate-x-1 motion-reduce:transition-none">
-                                {familia.nombre}
-                              </span>
+                              {/* Reveal aparte del span: los dos mueven transform
+                                  (entrada y corrimiento del hover) y en un mismo
+                                  elemento se pisarían. */}
+                              <Reveal as="span" retraso={j * 80} className="inline-block">
+                                <span className="inline-block transition-transform duration-200 group-data-[actual]/fila:translate-x-1 motion-reduce:transition-none">
+                                  {familia.nombre}
+                                </span>
+                              </Reveal>
                             </li>
                           ))}
                         </ul>

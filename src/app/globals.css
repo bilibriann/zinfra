@@ -221,11 +221,33 @@ body {
      serio y el movimiento solo acompaña la lectura. */
   .al-ver,
   .al-ver-izq,
-  .al-ver-der {
+  .al-ver-der,
+  .al-ver-escala,
+  .al-ver-enfoque {
     opacity: 0;
     transition:
       opacity 0.45s ease-out,
       transform 0.45s ease-out;
+  }
+
+  /* Escala y enfoque, adaptadas de br-design: algo más largas (0.7s, con la
+     curva de salida suave de allá) porque el cambio es más fino que un
+     desplazamiento y en 0.45s no alcanza a leerse. */
+  .al-ver-escala,
+  .al-ver-enfoque {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .al-ver-escala {
+    transform: scale(0.96);
+  }
+
+  .al-ver-enfoque {
+    transform: translateY(8px);
+    filter: blur(8px);
   }
 
   .al-ver {
@@ -242,9 +264,12 @@ body {
 
   .al-ver.visible,
   .al-ver-izq.visible,
-  .al-ver-der.visible {
+  .al-ver-der.visible,
+  .al-ver-escala.visible,
+  .al-ver-enfoque.visible {
     opacity: 1;
-    transform: translate(0, 0);
+    transform: none;
+    filter: none;
   }
 
   /* En pantallas angostas los bloques ocupan todo el ancho: un desplazamiento
@@ -341,9 +366,12 @@ body {
   @media (prefers-reduced-motion: reduce) {
     .al-ver,
     .al-ver-izq,
-    .al-ver-der {
+    .al-ver-der,
+    .al-ver-escala,
+    .al-ver-enfoque {
       opacity: 1;
       transform: none;
+      filter: none;
       transition: none;
     }
 
