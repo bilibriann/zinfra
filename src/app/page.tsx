@@ -107,9 +107,9 @@ export default async function Home() {
         data-foco
         className="foco-cursor relative isolate z-10 bg-primary text-on-primary"
       >
-        {/* La foto entra desenfocada y se asienta (Reveal "foto"); el contenedor
-            la recorta para que el 110% del inicio no se salga del hero. */}
-        <Reveal variante="foto" className="absolute inset-0 -z-10 overflow-hidden">
+        {/* La foto se acerca lento al cargar (Reveal "foto-fondo"); el
+            contenedor la recorta para que el 108% no se salga del hero. */}
+        <Reveal variante="foto-fondo" className="absolute inset-0 -z-10 overflow-hidden">
           <Image
             src="/images/hero/zinfra-home3.webp"
             alt=""

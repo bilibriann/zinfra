@@ -265,23 +265,31 @@ body {
     filter: none;
   }
 
-  /* Fotos: enfoque al aparecer. La imagen entra al 110% y desenfocada y se
-     asienta nítida dentro de su marco, que la recorta. Sin fundido de opacidad:
-     la foto del hero es el LCP y no debe quedar invisible hasta que corra el JS.
+  /* Fotos: acercamiento al aparecer. La foto de producto entra al 90% y crece
+     hasta llenar su marco, como si la cámara se acercara; el marco blanco la
+     rodea mientras tanto. La del hero (`foto-fondo`) cubre toda la sección y no
+     puede achicarse sin dejar ver el borde: ahí el acercamiento es de 100% a
+     108%, más lento, y se queda en ese encuadre. Sin fundido de opacidad: la
+     foto del hero es el LCP y no debe quedar invisible hasta que corra el JS.
      Usa la propiedad `scale` y no `transform` para no pisar el zoom de hover de
      .foto-zoom, que sí usa transform; por eso esta transición repite la de él. */
   .al-ver-foto img {
-    scale: 1.1;
-    filter: blur(10px);
+    scale: 0.9;
     transition:
       scale 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 1.1s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .al-ver-foto.visible img {
     scale: 1;
-    filter: none;
+  }
+
+  .al-ver-foto-fondo img {
+    transition: scale 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .al-ver-foto-fondo.visible img {
+    scale: 1.08;
   }
 
   /* En pantallas angostas los bloques ocupan todo el ancho: un desplazamiento
@@ -424,9 +432,9 @@ body {
       transition: none;
     }
 
-    .al-ver-foto img {
+    .al-ver-foto img,
+    .al-ver-foto-fondo.visible img {
       scale: none;
-      filter: none;
       transition: none;
     }
 

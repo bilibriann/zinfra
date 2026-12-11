@@ -137,8 +137,8 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                             // `contain` y no `cover`: la foto de catálogo ya viene
                             // encuadrada a 4:3 sobre blanco y recortarla le cortaría
                             // la brida o el volante al producto.
-                            // El marco va en el Reveal y no en la imagen: recorta
-                            // el 110% con que la foto entra a enfocarse.
+                            // El marco va en el Reveal y no en la imagen: así el
+                            // borde queda quieto mientras la foto crece adentro.
                             <Reveal
                               variante="foto"
                               className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-outline-variant bg-background"
