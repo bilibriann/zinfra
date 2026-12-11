@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         {/* Sin JS el IntersectionObserver nunca corre y los bloques envueltos en
             <Reveal> se quedarían en opacidad 0. Esto los deja visibles y quietos. */}
         <noscript>
-          <style>{`.al-ver,.al-ver-izq,.al-ver-der,.al-ver-escala,.al-ver-enfoque{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`.al-ver,.al-ver-izq,.al-ver-der,.al-ver-enfoque{opacity:1!important;transform:none!important;filter:none!important}.al-ver-foto img{scale:none!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body

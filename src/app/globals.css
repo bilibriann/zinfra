@@ -222,7 +222,6 @@ body {
   .al-ver,
   .al-ver-izq,
   .al-ver-der,
-  .al-ver-escala,
   .al-ver-enfoque {
     opacity: 0;
     transition:
@@ -230,19 +229,14 @@ body {
       transform 0.45s ease-out;
   }
 
-  /* Escala y enfoque, adaptadas de br-design: algo más largas (0.7s, con la
-     curva de salida suave de allá) porque el cambio es más fino que un
-     desplazamiento y en 0.45s no alcanza a leerse. */
-  .al-ver-escala,
+  /* Enfoque, adaptada de br-design: algo más larga (0.7s, con la curva de
+     salida suave de allá) porque el cambio es más fino que un desplazamiento y
+     en 0.45s no alcanza a leerse. */
   .al-ver-enfoque {
     transition:
       opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
       filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .al-ver-escala {
-    transform: scale(0.96);
   }
 
   .al-ver-enfoque {
@@ -265,10 +259,28 @@ body {
   .al-ver.visible,
   .al-ver-izq.visible,
   .al-ver-der.visible,
-  .al-ver-escala.visible,
   .al-ver-enfoque.visible {
     opacity: 1;
     transform: none;
+    filter: none;
+  }
+
+  /* Fotos: enfoque al aparecer. La imagen entra al 110% y desenfocada y se
+     asienta nítida dentro de su marco, que la recorta. Sin fundido de opacidad:
+     la foto del hero es el LCP y no debe quedar invisible hasta que corra el JS.
+     Usa la propiedad `scale` y no `transform` para no pisar el zoom de hover de
+     .foto-zoom, que sí usa transform; por eso esta transición repite la de él. */
+  .al-ver-foto img {
+    scale: 1.1;
+    filter: blur(10px);
+    transition:
+      scale 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .al-ver-foto.visible img {
+    scale: 1;
     filter: none;
   }
 
@@ -405,10 +417,15 @@ body {
     .al-ver,
     .al-ver-izq,
     .al-ver-der,
-    .al-ver-escala,
     .al-ver-enfoque {
       opacity: 1;
       transform: none;
+      filter: none;
+      transition: none;
+    }
+
+    .al-ver-foto img {
+      scale: none;
       filter: none;
       transition: none;
     }

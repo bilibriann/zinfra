@@ -81,7 +81,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
               va bajo los botones, topada en ancho para no ocupar toda la pantalla. El
               marco blanco es porque las fotos de catálogo vienen sobre blanco. */}
           {servicio.imagenDisponible && (
-            <Reveal>
+            <Reveal variante="foto">
               <div className="aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg bg-white lg:max-w-none">
                 <Image
                   src={servicio.imagen}
@@ -137,13 +137,20 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                             // `contain` y no `cover`: la foto de catálogo ya viene
                             // encuadrada a 4:3 sobre blanco y recortarla le cortaría
                             // la brida o el volante al producto.
-                            <Image
-                              src={familia.imagen}
-                              alt={familia.pieDeFoto}
-                              width={704}
-                              height={528}
-                              className="aspect-[4/3] w-full rounded-lg border border-outline-variant bg-background object-contain"
-                            />
+                            // El marco va en el Reveal y no en la imagen: recorta
+                            // el 110% con que la foto entra a enfocarse.
+                            <Reveal
+                              variante="foto"
+                              className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-outline-variant bg-background"
+                            >
+                              <Image
+                                src={familia.imagen}
+                                alt={familia.pieDeFoto}
+                                width={704}
+                                height={528}
+                                className="h-full w-full object-contain"
+                              />
+                            </Reveal>
                           ) : (
                             // La foto la manda el cliente. Hasta entonces el hueco se
                             // muestra rotulado: un vacío marcado es preferible a una

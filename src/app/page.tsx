@@ -107,14 +107,18 @@ export default async function Home() {
         data-foco
         className="foco-cursor relative isolate z-10 bg-primary text-on-primary"
       >
-        <Image
-          src="/images/hero/zinfra-home3.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-right"
-        />
+        {/* La foto entra desenfocada y se asienta (Reveal "foto"); el contenedor
+            la recorta para que el 110% del inicio no se salga del hero. */}
+        <Reveal variante="foto" className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/images/hero/zinfra-home3.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+        </Reveal>
         {/* Velo del azul de marca sobre la foto: unifica el hero con el header y le
             da fondo al texto blanco. En móvil el texto cubre todo el ancho, así que
             va parejo. Desde lg es un degradado: intenso bajo el texto y casi
@@ -329,7 +333,7 @@ export default async function Home() {
                       // La foto va primero en el HTML para quedar arriba en móvil; en
                       // escritorio la fila fija la pone a la derecha cuando toca.
                       <Reveal
-                        variante="escala"
+                        variante="foto"
                         className={`${MARCO_FOTO} ${fotoDerecha ? 'lg:col-start-2 lg:row-start-1' : ''}`}
                       >
                         <Image

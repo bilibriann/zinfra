@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
 
-type Variante = 'arriba' | 'izquierda' | 'derecha' | 'escala' | 'enfoque'
+type Variante = 'arriba' | 'izquierda' | 'derecha' | 'enfoque' | 'foto'
 
 const CLASE: Record<Variante, string> = {
   arriba: 'al-ver',
   izquierda: 'al-ver-izq',
   derecha: 'al-ver-der',
-  escala: 'al-ver-escala',
   enfoque: 'al-ver-enfoque',
+  foto: 'al-ver-foto',
 }
 
 interface Props {
@@ -22,9 +22,11 @@ interface Props {
 
 /**
  * Envuelve contenido y lo revela cuando entra en viewport: opacidad 0 -> 1 más
- * un desplazamiento de 12px (hacia arriba, o desde la izquierda/derecha). Dos
- * variantes más, adaptadas de br-design: `escala` crece desde 96% (fotos) y
- * `enfoque` pasa de desenfocado a nítido (el título del hero). El
+ * un desplazamiento de 12px (hacia arriba, o desde la izquierda/derecha).
+ * `enfoque` (adaptada de br-design) pasa además de desenfocado a nítido: la usa
+ * el texto del hero. `foto` no mueve el contenedor sino la imagen de adentro, que
+ * se asienta desde 110% y desenfocada; el contenedor debe recortar (overflow
+ * hidden). El
  * estado inicial y la transición viven en `.al-ver*` (globals.css); aquí solo
  * se añade la clase `visible` la primera vez que el elemento se cruza.
  *
