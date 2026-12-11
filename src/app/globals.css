@@ -282,15 +282,53 @@ body {
     }
   }
 
-  /* ─── Zoom de foto al pasar el cursor. El marco padre recorta con overflow.
-     Apenas perceptible: confirma que la banda es clicable sin espectáculo. ─── */
+  /* ─── Zoom de foto al pasar el cursor (adaptado de br-design). El marco
+     padre recorta con overflow. Lento (0.7s) y corto (5%): confirma que la
+     banda es clicable sin espectáculo. Se activa con el hover de la foto o de
+     todo el bloque [data-hover-grupo] que la contiene, y con su foco. ─── */
   .foto-zoom {
-    transition: transform 0.5s ease-out;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-hover-grupo]:focus-visible .foto-zoom {
+    transform: scale(1.05);
   }
 
   @media (hover: hover) {
-    .foto-zoom:hover {
-      transform: scale(1.03);
+    .foto-zoom:hover,
+    [data-hover-grupo]:hover .foto-zoom {
+      transform: scale(1.05);
+    }
+  }
+
+  /* ─── Brillo que sigue al cursor (adaptado del spotlight de br-design) ───
+     Posición en --mx / --my, que escribe components/FocoCursor.tsx en el
+     [data-foco] más cercano. Va en z-index -1: dentro de un contenedor con
+     `isolate` queda sobre la foto y el velo (-z-10) pero bajo el texto, así que
+     no lo aclara. Color en --foco, por defecto blanco tenue. */
+  .foco-cursor {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .foco-cursor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      var(--foco, rgb(255 255 255 / 0.1)),
+      transparent 60%
+    );
+    transition: opacity 0.4s ease-out;
+  }
+
+  @media (hover: hover) {
+    .foco-cursor:hover::after {
+      opacity: 1;
     }
   }
 
@@ -321,7 +359,7 @@ body {
      En reposo queda una regla tenue que ya avisa que es un enlace; en hover o
      foco el trazo pleno la recorre. Color en --subrayado (por defecto el del
      texto) y grosor en --subrayado-grosor. Si el enlace es un bloque más grande
-     (la banda de producto entera), ese bloque lleva [data-subrayado-grupo] y el
+     (la banda de producto entera), ese bloque lleva [data-hover-grupo] y el
      trazo crece al pasar por cualquier parte de él. */
   .subrayado-crece {
     --_color: var(--subrayado, currentColor);
@@ -344,8 +382,8 @@ body {
 
   .subrayado-crece:hover,
   .subrayado-crece:focus-visible,
-  [data-subrayado-grupo]:hover .subrayado-crece,
-  [data-subrayado-grupo]:focus-visible .subrayado-crece {
+  [data-hover-grupo]:hover .subrayado-crece,
+  [data-hover-grupo]:focus-visible .subrayado-crece {
     background-size:
       100% var(--_grosor),
       100% var(--_grosor);
@@ -375,8 +413,14 @@ body {
       transition: none;
     }
 
-    .foto-zoom:hover {
+    .foto-zoom:hover,
+    [data-hover-grupo]:hover .foto-zoom,
+    [data-hover-grupo]:focus-visible .foto-zoom {
       transform: none;
+    }
+
+    .foco-cursor::after {
+      display: none;
     }
 
     .subrayado-crece {

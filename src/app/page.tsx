@@ -101,7 +101,12 @@ export default async function Home() {
       {/* Sin overflow-hidden y con z-10: el desplegable del buscador cae por debajo
           del hero y no debe quedar recortado ni tapado por la sección siguiente. La
           foto y el velo ya van en inset-0, así que no hay nada que recortar. */}
-      <section className="relative isolate z-10 bg-primary text-on-primary">
+      {/* data-foco + foco-cursor: brillo blanco tenue que sigue al mouse sobre la
+          foto (ver FocoCursor). */}
+      <section
+        data-foco
+        className="foco-cursor relative isolate z-10 bg-primary text-on-primary"
+      >
         <Image
           src="/images/hero/zinfra-home3.webp"
           alt=""
@@ -312,7 +317,7 @@ export default async function Home() {
           <section key={servicio.slug} className={tono.fondo}>
             <Link
               href={`/${servicio.slug}`}
-              data-subrayado-grupo
+              data-hover-grupo
               className="group block focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
             >
               <div className="mx-auto max-w-7xl px-4 py-14 md:px-12 lg:py-20">

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { FocoCursor } from '@/components/FocoCursor'
 import { WhatsAppFlotante } from '@/components/WhatsAppFlotante'
 import { siteConfig, esPendiente } from '@/config'
 import { getAllServicios } from '@/lib/servicios'
@@ -92,6 +93,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         className={`${plexSans.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-background font-sans text-on-background antialiased`}
       >
         <SmoothScroll />
+        <FocoCursor />
         <Header servicios={enlacesServicios} />
         <main className="flex-1 pt-14">{children}</main>
         <Footer />
