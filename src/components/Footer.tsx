@@ -107,7 +107,7 @@ export function Footer() {
         )}
       </div>
       <div className="mx-auto mt-20 max-w-7xl border-t border-white/10 px-4 pt-10 text-center text-sm text-white/40 md:px-12">
-        © {new Date().getFullYear()} {siteConfig.name}. Todos los derechos reservados.
+        © {new Date().getFullYear()} {siteConfig.name}
       </div>
     </footer>
   )
