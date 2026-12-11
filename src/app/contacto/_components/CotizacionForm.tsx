@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { sendCotizacion } from '@/lib/forms'
+import { motivoBot, registrarEnvio, superaLimiteEnvios } from '@/lib/antibot'
 import { siteConfig, esPendiente } from '@/config'
 import { Button } from '@/components/Button'
 import CampoTexto from '@/components/CampoTexto'
@@ -48,12 +49,17 @@ export default function CotizacionForm() {
   const [estado, setEstado] = useState<Estado>('idle')
   const [mensajeError, setMensajeError] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
+  // Cuándo quedó listo el formulario (hidratado): base del filtro de tiempo
+  // mínimo. Se fija en el efecto y no en el render para no leer la hora en el
+  // servidor.
+  const listoEnRef = useRef(0)
 
   // Las fichas de familia enlazan aquí con ?linea=…&modelo=… para que el
   // formulario llegue con la línea elegida y la familia escrita. Se lee en el
   // navegador y no con searchParams porque el sitio es export estático: el HTML
   // se genera una vez, sin query. Una línea que no está en LINEAS se ignora.
   useEffect(() => {
+    listoEnRef.current = Date.now()
     const form = formRef.current
     if (!form) return
     const params = new URLSearchParams(window.location.search)
@@ -80,8 +86,31 @@ export default function CotizacionForm() {
     const form = evento.currentTarget
     const datos = Object.fromEntries(new FormData(form)) as Record<string, string>
 
-    // Honeypot: sólo un bot rellena un campo que no se ve.
-    if (datos.botcheck) return
+    // Filtros antibot (src/lib/antibot.ts): campos trampa, envío en menos de 3
+    // segundos, más de dos enlaces o texto en alfabetos ajenos. Al bot se le
+    // finge el éxito, con la misma pausa de un envío real, para que no
+    // reintente ni aprenda qué lo delató. Una persona no cae en ninguno.
+    const ahora = Date.now()
+    const motivo = motivoBot({
+      datos,
+      textos: [
+        datos.nombre,
+        datos.empresa,
+        datos.marcaModelo,
+        datos.aplicacion,
+        datos.mensaje,
+      ].filter((t): t is string => typeof t === 'string'),
+      listoEn: listoEnRef.current,
+      ahora,
+    })
+    if (motivo) {
+      setErrores({})
+      setEstado('enviando')
+      await new Promise((resolver) => setTimeout(resolver, 900))
+      setEstado('ok')
+      form.reset()
+      return
+    }
 
     const validado = esquema.safeParse(datos)
     if (!validado.success) {
@@ -95,6 +124,18 @@ export default function CotizacionForm() {
     }
 
     setErrores({})
+
+    // Límite por navegador: 3 envíos cada 10 minutos. Este no se finge: una
+    // persona que manda varias cotizaciones seguidas debe saber que la última no
+    // salió y por dónde seguir.
+    if (superaLimiteEnvios(ahora)) {
+      setMensajeError(
+        `Ya enviaste varias solicitudes hace poco. Espera unos minutos o escríbenos por WhatsApp al ${siteConfig.contacto.whatsapp}.`
+      )
+      setEstado('error')
+      return
+    }
+
     setEstado('enviando')
     const resultado = await sendCotizacion({
       nombre: validado.data.nombre,
@@ -106,9 +147,11 @@ export default function CotizacionForm() {
       cantidad: validado.data.cantidad ?? '',
       aplicacion: validado.data.aplicacion ?? '',
       mensaje: validado.data.mensaje,
+      botcheck: datos.botcheck ?? '',
     })
 
     if (resultado.ok) {
+      registrarEnvio(Date.now())
       setEstado('ok')
       form.reset()
       return
@@ -125,13 +168,28 @@ export default function CotizacionForm() {
     // Los campos van a 40px en vertical: el rótulo flotante sube a ocupar ese
     // aire. Entre grupos hay 64px.
     <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-16">
+      {/* Campos trampa (CAMPOS_TRAMPA en src/lib/antibot.ts): una persona no
+          los ve ni llega a ellos con el teclado; un bot que rellena todo, sí.
+          botcheck es el checkbox que Web3Forms reconoce como trampa y además
+          viaja en el envío. url_empresa tiene un nombre tentador para un bot y
+          va fuera de la pantalla (no sr-only, que un bot puede saltarse por
+          clase). Ninguno tiene un nombre que el autocompletado del navegador
+          reconozca, para que no los rellene por una persona. */}
       <input
-        type="text"
+        type="checkbox"
         name="botcheck"
         tabIndex={-1}
         aria-hidden="true"
         autoComplete="off"
         className="sr-only"
+      />
+      <input
+        type="text"
+        name="url_empresa"
+        tabIndex={-1}
+        aria-hidden="true"
+        autoComplete="off"
+        className="absolute -left-[9999px] h-px w-px overflow-hidden"
       />
 
       {/* Dos grupos con encabezado en mono, como las secciones de una ficha:

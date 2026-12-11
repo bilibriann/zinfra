@@ -67,6 +67,8 @@ export interface CotizacionFormData {
   cantidad: string
   aplicacion: string
   mensaje: string
+  /** Campo trampa de Web3Forms: vacío para personas. Ver CotizacionForm. */
+  botcheck?: string
 }
 
 /**
@@ -86,6 +88,9 @@ export async function sendCotizacion(data: CotizacionFormData): Promise<FormResu
       cantidad: data.cantidad,
       aplicacion: data.aplicacion,
       mensaje: data.mensaje,
+      // Web3Forms marca como spam el envío que trae botcheck. Vacío no viaja
+      // (postForm omite los valores vacíos), que es lo mismo que desmarcado.
+      botcheck: data.botcheck ?? '',
     },
     `Cotización web — ${data.producto || 'sin producto'} — ${data.nombre}`
   )
