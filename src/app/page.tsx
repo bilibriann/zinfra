@@ -198,16 +198,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Dos columnas desde lg: el título queda fijo a la izquierda (sticky bajo
-          el header) mientras las razones corren a la derecha como filas de un
-          documento, separadas por reglas finas en vez de tarjetas. */}
+      {/* Dos columnas desde lg: las razones corren a la derecha como filas de un
+          documento, separadas por reglas finas en vez de tarjetas, y el título
+          queda a la izquierda centrado en vertical. La columna se estira al alto
+          de la lista y centra el título (flex); el título es sticky con su
+          centro en el medio del área visible bajo el header: 50svh + 28px (la
+          mitad del header de 56px) menos ~44px (la mitad de sus dos líneas). */}
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <Reveal>
-            <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
-              ¿Por qué ZINFRA Solutions?
-            </h2>
-          </Reveal>
+        <div className="lg:flex lg:items-center">
+          <div className="lg:sticky lg:top-[calc(50svh-1rem)]">
+            <Reveal>
+              <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
+                ¿Por qué ZINFRA Solutions?
+              </h2>
+            </Reveal>
+          </div>
         </div>
         {/* Las razones no son enlaces: el resaltado va más tenue (gris y barra
             azul suave) para no sugerir que se pueden clicar. */}
