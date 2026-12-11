@@ -6,7 +6,7 @@ import { sendCotizacion } from '@/lib/forms'
 import { siteConfig, esPendiente } from '@/config'
 import { Button } from '@/components/Button'
 import CampoTexto from '@/components/CampoTexto'
-import CampoSelect from '@/components/CampoSelect'
+import CampoLineas from '@/components/CampoLineas'
 import CampoTextarea from '@/components/CampoTextarea'
 
 const esquema = z.object({
@@ -19,7 +19,9 @@ const esquema = z.object({
     .regex(/^[\d\s+()-]{8,20}$/, 'Revisa el teléfono')
     .optional()
     .or(z.literal('')),
-  producto: z.string().trim().min(1, 'Elige una línea'),
+  // Sin línea marcada el radio no viaja en el FormData: llega undefined y no
+  // vacío, así que el mensaje va también en el error de tipo.
+  producto: z.string({ error: 'Elige una línea' }).trim().min(1, 'Elige una línea'),
   marcaModelo: z.string().trim().max(120).optional(),
   cantidad: z.string().trim().max(60).optional(),
   aplicacion: z.string().trim().max(200).optional(),
@@ -28,6 +30,10 @@ const esquema = z.object({
 
 type Errores = Partial<Record<keyof z.infer<typeof esquema>, string>>
 type Estado = 'idle' | 'enviando' | 'ok' | 'error'
+
+// Encabezado de grupo: mono como los rótulos, en azul, sobre una regla fina.
+const LEYENDA =
+  'text-label-sm w-full border-b border-outline-variant pb-3 font-mono uppercase text-primary'
 
 const LINEAS = [
   { valor: 'Instrumentación', etiqueta: 'Instrumentación' },
@@ -55,9 +61,11 @@ export default function CotizacionForm() {
     const modelo = params.get('modelo')
     const producto = form.elements.namedItem('producto')
     const marcaModelo = form.elements.namedItem('marcaModelo')
+    // Los radios de un mismo name llegan como RadioNodeList: asignarle value
+    // marca el que coincide.
     if (
       linea &&
-      producto instanceof HTMLSelectElement &&
+      producto instanceof RadioNodeList &&
       LINEAS.some((l) => l.valor === linea)
     ) {
       producto.value = linea
@@ -115,9 +123,8 @@ export default function CotizacionForm() {
 
   return (
     // Los campos van a 40px en vertical: el rótulo flotante sube a ocupar ese
-    // aire. El paso entre bloques (48px) es algo mayor y separa los datos de
-    // contacto de los del requerimiento.
-    <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-12 pt-4">
+    // aire. Entre grupos hay 64px.
+    <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-16">
       <input
         type="text"
         name="botcheck"
@@ -127,81 +134,90 @@ export default function CotizacionForm() {
         className="sr-only"
       />
 
-      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2">
-        <CampoTexto
-          id="nombre"
-          name="nombre"
-          label="Nombre"
-          requerido
-          autoComplete="name"
-          error={errores.nombre}
-        />
-        <CampoTexto
-          id="empresa"
-          name="empresa"
-          label="Empresa"
-          autoComplete="organization"
-          error={errores.empresa}
-        />
-        <CampoTexto
-          id="email"
-          name="email"
-          type="email"
-          label="Correo electrónico"
-          requerido
-          autoComplete="email"
-          error={errores.email}
-        />
-        <CampoTexto
-          id="telefono"
-          name="telefono"
-          type="tel"
-          label="Teléfono"
-          autoComplete="tel"
-          error={errores.telefono}
-        />
-      </div>
+      {/* Dos grupos con encabezado en mono, como las secciones de una ficha:
+          primero quién escribe y después qué necesita. El legend lleva la regla
+          que separa los grupos. */}
+      <fieldset>
+        <legend className={LEYENDA}>Tus datos</legend>
+        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2">
+          <CampoTexto
+            id="nombre"
+            name="nombre"
+            label="Nombre"
+            requerido
+            autoComplete="name"
+            error={errores.nombre}
+          />
+          <CampoTexto
+            id="empresa"
+            name="empresa"
+            label="Empresa"
+            autoComplete="organization"
+            error={errores.empresa}
+          />
+          <CampoTexto
+            id="email"
+            name="email"
+            type="email"
+            label="Correo electrónico"
+            requerido
+            autoComplete="email"
+            error={errores.email}
+          />
+          <CampoTexto
+            id="telefono"
+            name="telefono"
+            type="tel"
+            label="Teléfono"
+            autoComplete="tel"
+            error={errores.telefono}
+          />
+        </div>
+      </fieldset>
 
-      {/* Tres columnas para que el ancho de cada campo diga cuánto se espera
-          escribir en él: una cantidad no merece lo mismo que una aplicación. */}
-      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-3">
-        <CampoSelect
-          id="producto"
+      <fieldset>
+        <legend className={LEYENDA}>Tu requerimiento</legend>
+        <CampoLineas
           name="producto"
           label="Producto requerido"
           requerido
           opciones={LINEAS}
           error={errores.producto}
-          className="sm:col-span-2"
+          className="mt-8"
         />
-        <CampoTexto
-          id="cantidad"
-          name="cantidad"
-          label="Cantidad"
-          error={errores.cantidad}
-        />
-        <CampoTexto
-          id="marcaModelo"
-          name="marcaModelo"
-          label="Marca o modelo"
-          error={errores.marcaModelo}
-        />
-        <CampoTexto
-          id="aplicacion"
-          name="aplicacion"
-          label="Aplicación"
-          error={errores.aplicacion}
-          className="sm:col-span-2"
-        />
-        <CampoTextarea
-          id="mensaje"
-          name="mensaje"
-          label="Requerimiento"
-          requerido
-          error={errores.mensaje}
-          className="sm:col-span-3"
-        />
-      </div>
+        {/* Tres columnas para que el ancho de cada campo diga cuánto se espera
+            escribir en él: una cantidad no merece lo mismo que una aplicación. */}
+        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+          <CampoTexto
+            id="marcaModelo"
+            name="marcaModelo"
+            label="Marca o modelo"
+            error={errores.marcaModelo}
+            className="sm:col-span-2"
+          />
+          <CampoTexto
+            id="cantidad"
+            name="cantidad"
+            label="Cantidad"
+            error={errores.cantidad}
+          />
+          <CampoTexto
+            id="aplicacion"
+            name="aplicacion"
+            label="Aplicación"
+            error={errores.aplicacion}
+            className="sm:col-span-3"
+          />
+          <CampoTextarea
+            id="mensaje"
+            name="mensaje"
+            label="Requerimiento"
+            requerido
+            error={errores.mensaje}
+            className="sm:col-span-3"
+          />
+        </div>
+      </fieldset>
 
       <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">
         <Button

@@ -122,9 +122,9 @@ export default function ContactoPage() {
             </dl>
           </div>
 
-          {/* El panel va un tono por debajo del blanco para que los campos, que
-              sí son blancos, se lean como huecos donde se escribe. */}
-          <div className="rounded-md border border-outline-variant bg-surface-container p-8 md:p-10">
+          {/* Sin panel: el formulario es una ficha de filas sobre el blanco, como
+              las listas del home. Sus grupos ya traen regla y encabezado. */}
+          <div>
             <CotizacionForm />
           </div>
         </div>

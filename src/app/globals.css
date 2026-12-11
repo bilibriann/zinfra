@@ -426,9 +426,10 @@ body {
 
   .campo-rotulo {
     position: absolute;
-    /* Centrado en el alto del input (48px) para un texto de 12px. */
+    /* Centrado en el alto del input (48px) para un texto de 12px. Sin sangría:
+       el campo no tiene caja y el texto arranca en el borde izquierdo. */
     top: 1.125rem;
-    left: 1rem;
+    left: 0;
     color: var(--color-on-surface-variant);
     pointer-events: none;
     transform-origin: left top;
@@ -441,11 +442,24 @@ body {
   .campo-control:not(:placeholder-shown) + .campo-rotulo,
   .campo-rotulo[data-fijo] {
     /* Sube 38px: 8px de aire entre el rótulo y el borde superior del campo. */
-    transform: translate(-1rem, -2.375rem);
+    transform: translateY(-2.375rem);
   }
 
   .campo-control:focus + .campo-rotulo {
     color: var(--color-primary);
+  }
+
+  /* Línea de foco que crece de izquierda a derecha sobre la regla inferior. */
+  .campo-linea {
+    background-image: linear-gradient(var(--color-primary), var(--color-primary));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 0.35s ease-out;
+  }
+
+  .campo-linea:focus {
+    background-size: 100% 2px;
   }
 
   .campo-requerido {
@@ -500,7 +514,8 @@ body {
 
     .subrayado-crece,
     .campo-rotulo,
-    .campo-requerido {
+    .campo-requerido,
+    .campo-linea {
       transition: none;
     }
   }

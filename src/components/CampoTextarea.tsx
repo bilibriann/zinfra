@@ -33,7 +33,9 @@ export default function CampoTextarea({
         placeholder=" "
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? idError : undefined}
-        className={`${CONTROL} ${bordeCampo(Boolean(error))} min-h-[160px] py-3`}
+        // Crece con el texto (field-sizing) en vez de abrir una caja alta vacía, que
+        // sin borde alrededor no se leería como campo.
+        className={`${CONTROL} ${bordeCampo(Boolean(error))} min-h-24 resize-none py-3 [field-sizing:content]`}
         {...props}
       />
       <CampoLabel htmlFor={id} requerido={requerido}>

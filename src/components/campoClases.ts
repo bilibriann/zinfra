@@ -1,12 +1,12 @@
-// Foco sin ring ni glow: el indicador visible es el borde, que pasa de outline a
-// primary y se engrosa. El engrosamiento va por sombra interior y no por
-// border-width, porque cambiar el grosor correría el contenido del campo un
-// píxel en cada foco. `campo-control` engancha el rótulo flotante (globals.css).
+// Campos de ficha técnica: sin caja, solo una regla inferior, como las filas de
+// familias y catálogos del home. Al enfocar, una línea azul de 2px crece de
+// izquierda a derecha sobre la regla (`campo-linea` en globals.css, el mismo
+// gesto que el subrayado de los enlaces); sin ring ni glow. `campo-control`
+// engancha el rótulo flotante.
 export const CONTROL =
-  'campo-control w-full rounded-md border bg-surface px-4 text-body-md text-on-surface transition-colors duration-300 focus:border-primary focus:shadow-[inset_0_0_0_1px_var(--color-primary)] focus:outline-none'
+  'campo-control campo-linea block w-full rounded-none border-0 border-b bg-transparent px-0 text-body-md text-on-surface focus:outline-none'
 
-// Alto común de input y select. 48px es el mínimo cómodo para un control de
-// 16px: por debajo, el texto queda pegado al borde.
+// Alto común de los inputs. 48px es el mínimo cómodo para un control de 16px.
 export const ALTO_CONTROL = 'h-12'
 
 export function bordeCampo(hayError: boolean) {

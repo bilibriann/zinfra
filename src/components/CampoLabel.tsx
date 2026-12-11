@@ -3,9 +3,10 @@
  * después del control en el HTML, y sube sobre el campo al enfocarlo o cuando ya
  * tiene texto. Es el mismo objeto tipográfico que los `dt` de la columna de
  * contacto (mono, 12px, mayúsculas), así formulario y aside se leen como una
- * sola pieza. `fijo` lo deja siempre arriba (select). `requerido` agrega un
+ * sola pieza. `fijo` lo deja siempre arriba. `requerido` agrega un
  * asterisco naranja; para lectores de pantalla el dato va en el aria-required
- * del control, así que el asterisco queda oculto.
+ * del control, así que el asterisco queda oculto. El selector de línea no usa
+ * este rótulo sino el legend de su fieldset (CampoLineas).
  */
 export default function CampoLabel({
   htmlFor,
