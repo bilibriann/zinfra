@@ -26,7 +26,7 @@ const ALTO = 900
 
 // destino <- origen. El destino cuelga de public/images y es el que declara
 // familias[].imagen en src/content/servicios/*.md; si no coincide, la página deja
-// el hueco rotulado en vez de romperse.
+// la ficha sin foto en vez de romperse.
 const MAPA = [
   ['valvulas/bola.webp', `${ORIGENES}/WATSON MCDANIEL/Válvula de bola.jpg`],
   ['valvulas/globo.webp', `${ORIGENES}/WATSON MCDANIEL/ANSI 150LB-foto 1.jpg`],

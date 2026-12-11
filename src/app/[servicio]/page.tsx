@@ -113,6 +113,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
 
           <div className="mt-12">
             {servicio.familias.map((familia, i) => {
+              const conFoto = Boolean(familia.pieDeFoto && familia.imagenDisponible)
               return (
                 <Reveal key={familia.nombre}>
                   {/* La primera familia va sin línea arriba. Se decide por índice y no
@@ -127,55 +128,39 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                     }
                   >
                     <div className="grid items-start gap-8 md:grid-cols-12 md:gap-10 lg:gap-12">
-                      {familia.pieDeFoto && (
-                        // El tope de ancho es para el móvil, donde la franja se apila:
-                        // sin él la foto pasa a ancho completo y queda más grande que
-                        // en la fila de al lado, que es lo contrario de lo que busca
-                        // una franja de catálogo.
+                      {/* Las familias cuya foto todavía no manda el cliente van sin
+                          foto: la ficha toma todo el ancho, sin hueco rotulado. Al
+                          llegar la foto (campo `imagen` del .md) aparece sola. El
+                          tope de ancho es para el móvil, donde la franja se apila:
+                          sin él la foto pasa a ancho completo y queda más grande que
+                          en la fila de al lado, que es lo contrario de lo que busca
+                          una franja de catálogo. */}
+                      {conFoto && (
                         <figure className="w-full max-w-[22rem] md:col-span-4 md:max-w-none">
-                          {familia.imagenDisponible ? (
-                            // `contain` y no `cover`: la foto de catálogo ya viene
-                            // encuadrada a 4:3 sobre blanco y recortarla le cortaría
-                            // la brida o el volante al producto.
-                            // El marco va en el Reveal y no en la imagen: así el
-                            // borde queda quieto mientras la foto crece adentro.
-                            <Reveal
-                              variante="foto"
-                              className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-outline-variant bg-background"
-                            >
-                              <Image
-                                src={familia.imagen}
-                                alt={familia.pieDeFoto}
-                                width={704}
-                                height={528}
-                                className="h-full w-full object-contain"
-                              />
-                            </Reveal>
-                          ) : (
-                            // La foto la manda el cliente. Hasta entonces el hueco se
-                            // muestra rotulado: un vacío marcado es preferible a una
-                            // ficha que finge estar completa. Acá el pie va dentro del
-                            // marco y no debajo, porque es el propio rótulo del hueco.
-                            <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-outline-variant bg-surface-container px-6 text-center">
-                              <span className="text-label-xs font-mono uppercase text-primary">
-                                Foto pendiente
-                              </span>
-                              <span className="text-body-sm text-on-surface-variant">
-                                {familia.pieDeFoto}
-                              </span>
-                            </div>
-                          )}
-                          {familia.imagenDisponible && (
-                            <figcaption className="text-body-sm mt-3 text-on-surface-variant">
-                              {familia.pieDeFoto}
-                            </figcaption>
-                          )}
+                          {/* `contain` y no `cover`: la foto de catálogo ya viene
+                              encuadrada a 4:3 sobre blanco y recortarla le cortaría
+                              la brida o el volante al producto. El marco va en el
+                              Reveal y no en la imagen: así el borde queda quieto
+                              mientras la foto crece adentro. */}
+                          <Reveal
+                            variante="foto"
+                            className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-outline-variant bg-background"
+                          >
+                            <Image
+                              src={familia.imagen}
+                              alt={familia.pieDeFoto}
+                              width={704}
+                              height={528}
+                              className="h-full w-full object-contain"
+                            />
+                          </Reveal>
+                          <figcaption className="text-body-sm mt-3 text-on-surface-variant">
+                            {familia.pieDeFoto}
+                          </figcaption>
                         </figure>
                       )}
 
-                      <div
-                        className={familia.pieDeFoto ? 'md:col-span-8' : 'md:col-span-12'}
-                      >
+                      <div className={conFoto ? 'md:col-span-8' : 'md:col-span-12'}>
                         <header>
                           <h3 className="text-headline-lg-mobile md:text-headline-lg text-on-surface">
                             {familia.nombre}

@@ -45,7 +45,7 @@ export interface FamiliaProducto {
   /** Badges de la esquina superior: 2 o 3 datos de cabecera, cortos. */
   destacados: string[]
   items: Especificacion[]
-  /** Foto de la familia en /public. Vacío o inexistente deja el hueco marcado. */
+  /** Foto de la familia en /public. Vacío o inexistente: la ficha va sin foto. */
   imagen: string
   /** Pie de foto, y también el texto del placeholder mientras la foto no llega. */
   pieDeFoto: string
