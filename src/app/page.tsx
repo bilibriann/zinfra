@@ -44,15 +44,13 @@ const RAZONES = [
 
 // Una línea, un tono. Las bandas van blanco, gris claro, azul y gris claro: una
 // sola banda azul en el medio hace de ancla y el resto se lee como páginas de un
-// catálogo. En la banda azul el naranja es solo el número de la línea, el
-// subrayado y el resaltado, que es su papel del 10%; en las claras esos acentos
-// van en azul y el número en verde petróleo (sobre azul ese verde no alcanza
-// contraste). `enlace` es el color del subrayado de "Ver línea…"; `resaltado` y
-// `barra`, los del fondo que sigue al cursor por las familias.
+// catálogo. En la banda azul el naranja es solo el subrayado y el resaltado, que
+// es su papel del 10%; en las claras esos acentos van en azul. `enlace` es el
+// color del subrayado de "Ver línea…"; `resaltado` y `barra`, los del fondo que
+// sigue al cursor por las familias.
 const TONO_CLARO = {
   titulo: 'text-on-surface',
   texto: 'text-on-surface-variant',
-  acento: 'text-tertiary',
   enlace: 'decoration-primary',
   regla: 'border-outline-variant',
   resaltado: 'bg-primary/5',
@@ -68,7 +66,6 @@ const TONOS_LINEA = [
     fondo: 'bg-primary',
     titulo: 'text-white',
     texto: 'text-white/80',
-    acento: 'text-accent',
     enlace: 'decoration-accent',
     regla: 'border-white/25',
     resaltado: 'bg-white/8',
@@ -172,20 +169,16 @@ export default async function Home() {
             </Reveal>
           </div>
 
-          {/* Las cuatro líneas al pie del hero, numeradas como una ficha técnica.
-              Cada una lleva a su página. */}
+          {/* Las cuatro líneas al pie del hero; cada una lleva a su página. */}
           <nav aria-label="Líneas de producto" className="border-t border-white/20">
             <ResaltadoLista fondo="bg-white/8" barra="bg-accent" atenuar>
               <ul className="grid grid-cols-2 lg:grid-cols-4">
-                {servicios.map((servicio, i) => (
+                {servicios.map((servicio) => (
                   <li key={servicio.slug} data-resaltable>
                     <Link
                       href={`/${servicio.slug}`}
                       className="group flex items-baseline gap-3 py-5 text-white/85 transition-colors duration-150 hover:text-white"
                     >
-                      <span className="text-label-sm font-mono text-accent">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
                       <span className="text-body-md font-semibold">
                         {servicio.titulo}
                       </span>
@@ -248,8 +241,8 @@ export default async function Home() {
       </section>
 
       {/* Misma estructura que "¿Por qué ZINFRA?": texto a la izquierda y, a la
-          derecha, los catálogos como filas de ficha técnica (número, línea y
-          "PDF" con su ícono), en vez de botones-pastilla. Aquí las filas sí son
+          derecha, los catálogos como filas de ficha técnica (línea y "PDF" con
+          su ícono), en vez de botones-pastilla. Aquí las filas sí son
           enlaces, así que el resaltado va en azul de marca como en las familias. */}
       <section className="bg-surface-container">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
@@ -277,7 +270,7 @@ export default async function Home() {
               className="mt-3"
             >
               <ul className="border-t border-outline-variant">
-                {servicios.map((servicio, i) => (
+                {servicios.map((servicio) => (
                   <li
                     key={servicio.slug}
                     data-resaltable
@@ -289,9 +282,6 @@ export default async function Home() {
                       rel="noopener noreferrer"
                       className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
-                      <span className="text-label-sm font-mono text-tertiary">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
                       <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
                         Catálogo {servicio.titulo}
                       </span>
@@ -358,10 +348,7 @@ export default async function Home() {
                       }
                     >
                       <p className={`text-label-sm font-mono uppercase ${tono.texto}`}>
-                        <span className={tono.acento}>
-                          {String(i + 1).padStart(2, '0')}
-                        </span>{' '}
-                        — Línea
+                        Línea
                       </p>
                       <h3
                         className={`text-display md:text-display-md lg:text-display-lg mt-3 ${tono.titulo}`}
