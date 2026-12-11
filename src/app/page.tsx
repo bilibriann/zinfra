@@ -8,7 +8,13 @@ import { ButtonLink } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
 import { ResaltadoLista } from '@/components/ResaltadoLista'
 import { siteConfig } from '@/config'
-import { BoltIcon, GearIcon, UbicacionIcon, WrenchIcon } from '@/components/icons'
+import {
+  BoltIcon,
+  DownloadIcon,
+  GearIcon,
+  UbicacionIcon,
+  WrenchIcon,
+} from '@/components/icons'
 
 const RAZONES = [
   {
@@ -241,8 +247,12 @@ export default async function Home() {
         </ResaltadoLista>
       </section>
 
+      {/* Misma estructura que "¿Por qué ZINFRA?": texto a la izquierda y, a la
+          derecha, los catálogos como filas de ficha técnica (número, línea y
+          "PDF" con su ícono), en vez de botones-pastilla. Aquí las filas sí son
+          enlaces, así que el resaltado va en azul de marca como en las familias. */}
       <section className="bg-surface-container">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:px-12">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
           <Reveal>
             <p className="text-label-sm font-mono uppercase text-on-surface-variant">
               Marcas
@@ -250,25 +260,54 @@ export default async function Home() {
             <h2 className="text-headline-lg-mobile md:text-headline-xl mt-3 text-on-surface">
               DE WIT
             </h2>
-            <p className="text-body-md mt-4 max-w-2xl text-on-surface-variant">
+            <p className="text-body-md mt-4 max-w-xl text-on-surface-variant">
               Trabajamos con productos DE WIT, incorporando soluciones orientadas a
               aplicaciones industriales de medición, control, vapor y manejo de procesos.
               Cada línea tiene su catálogo disponible para descarga.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {servicios.map((servicio) => (
-                <a
-                  key={servicio.slug}
-                  href={assetPath(servicio.catalogo)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-body-md rounded-md border border-outline-variant bg-background px-4 py-2 font-semibold text-primary transition-colors duration-200 hover:bg-surface-container-high"
-                >
-                  Catálogo {servicio.titulo} (PDF)
-                </a>
-              ))}
-            </div>
           </Reveal>
+          <div>
+            <p className="text-label-sm font-mono uppercase text-on-surface-variant">
+              Catálogos
+            </p>
+            <ResaltadoLista
+              fondo="bg-primary/5"
+              barra="bg-primary"
+              atenuar
+              className="mt-3"
+            >
+              <ul className="border-t border-outline-variant">
+                {servicios.map((servicio, i) => (
+                  <li
+                    key={servicio.slug}
+                    data-resaltable
+                    className="group/fila border-b border-outline-variant"
+                  >
+                    <a
+                      href={assetPath(servicio.catalogo)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <span className="text-label-sm font-mono text-tertiary">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
+                        Catálogo {servicio.titulo}
+                      </span>
+                      <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
+                        PDF
+                        <DownloadIcon
+                          aria-hidden="true"
+                          className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
+                        />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </ResaltadoLista>
+          </div>
         </div>
       </section>
 
