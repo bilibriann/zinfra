@@ -12,7 +12,9 @@ export const siteConfig: SiteConfig = {
   name: 'ZINFRA Solutions',
   description:
     'Instrumentación, neumática, vapor y válvulas para la industria. Distribuidor DE WIT en Chile.',
-  url: 'https://TODO.cl',
+  // Dominio definitivo, con www: la redirección de public/.htaccess (variante B)
+  // lleva http y el dominio sin www a esta forma.
+  url: 'https://www.zinfrasolutions.com',
   nav: [
     { label: 'Inicio', href: '/' },
     // El desplegable lo arma el Header desde src/content/servicios.

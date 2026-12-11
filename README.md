@@ -7,7 +7,8 @@ cotización por formulario y WhatsApp.
 
 - **Demo provisoria:** <https://bilibriann.github.io/zinfra/> (GitHub Pages, se
   actualiza con cada push a `main`).
-- **Hosting definitivo:** HostGator, como sitio estático. Guía paso a paso en
+- **Sitio definitivo:** <https://www.zinfrasolutions.com>, en HostGator como
+  sitio estático. Guía paso a paso en
   [`docs/despliegue-hostgator.md`](docs/despliegue-hostgator.md).
 
 ## Contenido
@@ -33,9 +34,7 @@ cliente:
 
 | Pendiente                                    | Dónde va                                     | Bloquea la publicación                |
 | -------------------------------------------- | -------------------------------------------- | ------------------------------------- |
-| Dominio                                      | `siteConfig.url` en `src/config.ts`          | Sí                                    |
 | Correo corporativo y access key de Web3Forms | `.env` (ver [Configuración](#configuración)) | Sí (sin ellos el formulario no envía) |
-| Acceso a HostGator                           | —                                            | Sí                                    |
 | Horario de atención                          | `siteConfig.contacto.horario`                | No (se oculta)                        |
 | 6 fotos de familia de producto               | `public/images/` + frontmatter               | No (las fichas van sin foto)          |
 
