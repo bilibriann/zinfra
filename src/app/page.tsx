@@ -202,9 +202,28 @@ export default async function Home() {
           documento, separadas por reglas finas en vez de tarjetas, y el título
           queda a la izquierda centrado en vertical: la columna se estira al alto
           de la lista y lo centra (flex). No es sticky: se desplaza junto con la
-          sección, sin quedarse fijo al hacer scroll. */}
+          sección, sin quedarse fijo al hacer scroll. Detrás del título va una
+          foto de producto como marca de agua (ver abajo). */}
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
-        <div className="lg:flex lg:items-center">
+        {/* Marca de agua: la válvula de bola de la línea Válvulas, en gris y al
+            10%, detrás del título. Decorativa (alt vacío). La foto viene sobre
+            blanco y el multiply hace que ese blanco desaparezca en la sección,
+            que también es blanca. En móvil la columna toma un alto mínimo para
+            que la foto alcance a verse. Entra con el mismo acercamiento que el
+            resto de las fotos (Reveal "foto"). */}
+        <div className="relative isolate flex min-h-40 items-center lg:min-h-0">
+          <Reveal
+            variante="foto"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          >
+            <Image
+              src="/images/servicios/valvulas.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-contain opacity-10 mix-blend-multiply grayscale"
+            />
+          </Reveal>
           <Reveal>
             <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
               ¿Por qué ZINFRA Solutions?
