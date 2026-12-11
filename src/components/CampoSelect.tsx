@@ -35,9 +35,7 @@ export default function CampoSelect({
         aria-required={requerido || undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? idError : undefined}
-        // color-scheme oscuro: la lista nativa de opciones hereda el texto blanco
-        // y sin esto quedaría blanco sobre blanco.
-        className={`${CONTROL} ${bordeCampo(Boolean(error))} ${ALTO_CONTROL} [color-scheme:dark]`}
+        className={`${CONTROL} ${bordeCampo(Boolean(error))} ${ALTO_CONTROL}`}
         {...props}
       >
         <option value="" disabled>

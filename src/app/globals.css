@@ -410,23 +410,26 @@ body {
   }
 
   /* ─── Campos con rótulo flotante (formulario de contacto) ───
-     Adaptado de codepen.io/ehermanson/pen/KwKWEv, sin jQuery: el rótulo vive
-     dentro del campo y, al enfocarlo o cuando ya tiene texto, sube por encima
-     del borde y se achica. Se decide solo con CSS: el control va antes que el
+     Idea tomada de codepen.io/ehermanson/pen/KwKWEv, sin jQuery y con el estilo
+     del sitio: el rótulo (mono, 12px) vive dentro del campo y, al enfocarlo o
+     cuando ya tiene texto, sube a quedar sobre él. Mismo tamaño en los dos
+     estados: solo se mueve, así el cambio no salta. Se decide solo con CSS: el control va antes que el
      rótulo y lleva placeholder=" ", así que :placeholder-shown dice si está
      vacío (también con autocompletado, form.reset() o un valor puesto por JS).
      El select lleva [data-fijo]: siempre muestra una opción, así que su rótulo
-     queda arriba. Mientras el campo tiene el foco el rótulo va en blanco pleno
-     ("highlight" del original); el asterisco de obligatorio se apaga al subir. */
+     queda arriba. Mientras el campo tiene el foco el rótulo pasa al azul de
+     marca ("highlight" del original); el asterisco de obligatorio se apaga al
+     subir. */
   .campo {
     position: relative;
   }
 
   .campo-rotulo {
     position: absolute;
-    top: 0.75rem;
+    /* Centrado en el alto del input (48px) para un texto de 12px. */
+    top: 1.125rem;
     left: 1rem;
-    color: rgb(255 255 255 / 0.6);
+    color: var(--color-on-surface-variant);
     pointer-events: none;
     transform-origin: left top;
     transition:
@@ -437,11 +440,12 @@ body {
   .campo-control:focus + .campo-rotulo,
   .campo-control:not(:placeholder-shown) + .campo-rotulo,
   .campo-rotulo[data-fijo] {
-    transform: translate(-1rem, -2.25rem) scale(0.8);
+    /* Sube 38px: 8px de aire entre el rótulo y el borde superior del campo. */
+    transform: translate(-1rem, -2.375rem);
   }
 
   .campo-control:focus + .campo-rotulo {
-    color: #ffffff;
+    color: var(--color-primary);
   }
 
   .campo-requerido {

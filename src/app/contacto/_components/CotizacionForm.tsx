@@ -114,11 +114,9 @@ export default function CotizacionForm() {
     : siteConfig.contacto.email
 
   return (
-    // Estilo de codepen.io/ehermanson/pen/KwKWEv: rótulos flotantes, campos sin
-    // relleno sobre el panel azul y botón de bloque. Los campos van a 40px en
-    // vertical, como en el original: el rótulo sube a ocupar ese aire. El paso
-    // entre bloques (48px) es algo mayor y separa los datos de contacto de los
-    // del requerimiento.
+    // Los campos van a 40px en vertical: el rótulo flotante sube a ocupar ese
+    // aire. El paso entre bloques (48px) es algo mayor y separa los datos de
+    // contacto de los del requerimiento.
     <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-12 pt-4">
       <input
         type="text"
@@ -205,27 +203,24 @@ export default function CotizacionForm() {
         />
       </div>
 
-      {/* Botón de bloque, en mayúsculas y espaciado, como el del original. Va en
-          naranja con texto carbón: blanco sobre naranja no pasa AA. Esquinas
-          rectas, iguales a las de los campos. */}
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">
         <Button
           type="submit"
           variant="primary"
           disabled={estado === 'enviando'}
-          className="w-full rounded-none py-4 text-lg uppercase tracking-[0.1em] disabled:opacity-70"
+          className="w-full sm:w-auto"
         >
           {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}
         </Button>
 
-        <div role="status" aria-live="polite">
+        <div role="status" aria-live="polite" className="sm:flex-1">
           {estado === 'ok' && (
-            <p className="text-body-sm font-semibold text-white">
+            <p className="text-body-sm font-semibold text-primary">
               Recibimos tu requerimiento. Te respondemos a la brevedad.
             </p>
           )}
           {estado === 'error' && (
-            <p className="text-body-sm text-error-container">
+            <p className="text-body-sm text-error">
               {mensajeError}
               {correoVisible && <> Escríbenos directo a {correoVisible}.</>}
             </p>

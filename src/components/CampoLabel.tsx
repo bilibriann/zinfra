@@ -1,9 +1,11 @@
 /**
  * Rótulo flotante (clases `campo-*` de globals.css): va dentro del campo,
- * después del control en el HTML, y sube por encima del borde al enfocarlo o
- * cuando ya tiene texto. `fijo` lo deja siempre arriba (select). `requerido`
- * agrega el asterisco naranja del original; para lectores de pantalla el dato va
- * en el aria-required del control, así que el asterisco queda oculto.
+ * después del control en el HTML, y sube sobre el campo al enfocarlo o cuando ya
+ * tiene texto. Es el mismo objeto tipográfico que los `dt` de la columna de
+ * contacto (mono, 12px, mayúsculas), así formulario y aside se leen como una
+ * sola pieza. `fijo` lo deja siempre arriba (select). `requerido` agrega un
+ * asterisco naranja; para lectores de pantalla el dato va en el aria-required
+ * del control, así que el asterisco queda oculto.
  */
 export default function CampoLabel({
   htmlFor,
@@ -20,7 +22,7 @@ export default function CampoLabel({
     <label
       htmlFor={htmlFor}
       data-fijo={fijo || undefined}
-      className="campo-rotulo text-body-md"
+      className="campo-rotulo text-label-sm font-mono uppercase"
     >
       {children}
       {requerido && (
