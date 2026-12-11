@@ -163,7 +163,7 @@ export function Buscador({ indice }: Props) {
                 cotizamos igual.
               </p>
               <div className="text-body-md mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold text-primary">
-                <Link href="/contacto" className="hover:underline">
+                <Link href="/contacto" className="subrayado-crece">
                   Solicitar cotización →
                 </Link>
                 {urlWhatsapp && (
@@ -171,7 +171,7 @@ export function Buscador({ indice }: Props) {
                     href={urlWhatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline"
+                    className="subrayado-crece"
                   >
                     Preguntar por WhatsApp →
                   </a>

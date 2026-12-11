@@ -46,7 +46,7 @@ export default async function NotFound() {
           <ButtonLink href="/contacto" variant="primary">
             Solicitar cotización
           </ButtonLink>
-          <ButtonLink href="/" variant="white">
+          <ButtonLink href="/" variant="white" flecha={false}>
             Volver al inicio
           </ButtonLink>
         </div>

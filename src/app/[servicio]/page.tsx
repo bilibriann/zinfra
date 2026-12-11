@@ -223,7 +223,7 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
 
                         {/* Botones compactos en azul, no el naranja del CTA fuerte del
                             hero y la banda final: se ven sin competir con él. Mismo
-                            levantar-y-asentar que <Button>. La cotización llega con
+                            gesto que <Button>: la flecha avanza y al presionar se encoge. La cotización llega con
                             línea y familia rellenas; el catálogo es el del servicio,
                             no hay uno por familia. "Ver más modelos" abre el PDF
                             en la hoja de la familia (#page=N, que respetan los
@@ -236,31 +236,45 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                               pathname: '/contacto',
                               query: { linea: servicio.titulo, modelo: familia.nombre },
                             }}
-                            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-primary/90 active:translate-y-px"
+                            className="group/btn inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-[color,background-color,scale] duration-150 hover:bg-primary/90 active:scale-[0.97] motion-reduce:active:scale-100"
                           >
-                            Solicitar cotización <span aria-hidden="true">→</span>
+                            Solicitar cotización{' '}
+                            <span
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-hover/btn:translate-x-1 motion-reduce:transition-none"
+                            >
+                              →
+                            </span>
                           </Link>
                           {familia.paginaCatalogo && (
                             <a
                               href={`${assetPath(familia.catalogo || servicio.catalogo)}#page=${familia.paginaCatalogo}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary-tint active:translate-y-px"
+                              className="group/btn inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-[color,background-color,scale] duration-150 hover:bg-primary-tint active:scale-[0.97] motion-reduce:active:scale-100"
                             >
                               Ver más modelos
                               <span className="sr-only">
                                 de {familia.nombre} en el catálogo PDF
                               </span>
-                              <span aria-hidden="true">↗</span>
+                              <span
+                                aria-hidden="true"
+                                className="transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transition-none"
+                              >
+                                ↗
+                              </span>
                             </a>
                           )}
                           <a
                             href={assetPath(servicio.catalogo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary-tint active:translate-y-px"
+                            className="group/btn inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-[color,background-color,scale] duration-150 hover:bg-primary-tint active:scale-[0.97] motion-reduce:active:scale-100"
                           >
-                            <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+                            <DownloadIcon
+                              className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5 motion-reduce:transition-none"
+                              aria-hidden="true"
+                            />
                             Descargar catálogo
                           </a>
                         </div>

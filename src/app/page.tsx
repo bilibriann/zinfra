@@ -41,7 +41,7 @@ const RAZONES = [
 const TONO_CLARO = {
   titulo: 'text-on-surface',
   texto: 'text-on-surface-variant',
-  enlace: 'decoration-primary',
+  enlace: '[--subrayado:var(--color-primary)]',
   regla: 'border-outline-variant',
   resaltado: 'bg-primary/5',
   barra: 'bg-primary',
@@ -56,7 +56,7 @@ const TONOS_LINEA = [
     fondo: 'bg-primary',
     titulo: 'text-white',
     texto: 'text-white/80',
-    enlace: 'decoration-accent',
+    enlace: '[--subrayado:var(--color-accent)]',
     regla: 'border-white/25',
     resaltado: 'bg-white/8',
     barra: 'bg-accent',
@@ -306,6 +306,7 @@ export default async function Home() {
           <section key={servicio.slug} className={tono.fondo}>
             <Link
               href={`/${servicio.slug}`}
+              data-subrayado-grupo
               className="group block focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
             >
               <div className="mx-auto max-w-7xl px-4 py-14 md:px-12 lg:py-20">
@@ -376,7 +377,7 @@ export default async function Home() {
                           ya es el <Link> (un enlace dentro de otro es HTML inválido);
                           por eso reacciona al hover de la banda (group-hover). */}
                       <span
-                        className={`mt-8 inline-flex items-center text-base font-semibold underline decoration-2 underline-offset-[6px] ${tono.titulo} ${tono.enlace}`}
+                        className={`mt-8 subrayado-crece inline-flex items-center pb-1.5 text-base font-semibold [--subrayado-grosor:2px] ${tono.titulo} ${tono.enlace}`}
                       >
                         Ver línea {servicio.titulo}
                         <span

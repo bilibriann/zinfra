@@ -292,6 +292,40 @@ body {
     width: 70%;
   }
 
+  /* ─── Subrayado que crece de izquierda a derecha (enlaces de texto) ───
+     En reposo queda una regla tenue que ya avisa que es un enlace; en hover o
+     foco el trazo pleno la recorre. Color en --subrayado (por defecto el del
+     texto) y grosor en --subrayado-grosor. Si el enlace es un bloque más grande
+     (la banda de producto entera), ese bloque lleva [data-subrayado-grupo] y el
+     trazo crece al pasar por cualquier parte de él. */
+  .subrayado-crece {
+    --_color: var(--subrayado, currentColor);
+    --_grosor: var(--subrayado-grosor, 1.5px);
+    background-image:
+      linear-gradient(var(--_color), var(--_color)),
+      linear-gradient(
+        color-mix(in srgb, var(--_color) 30%, transparent),
+        color-mix(in srgb, var(--_color) 30%, transparent)
+      );
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    background-size:
+      0% var(--_grosor),
+      100% var(--_grosor);
+    transition: background-size 0.35s ease-out;
+  }
+
+  .subrayado-crece:hover,
+  .subrayado-crece:focus-visible,
+  [data-subrayado-grupo]:hover .subrayado-crece,
+  [data-subrayado-grupo]:focus-visible .subrayado-crece {
+    background-size:
+      100% var(--_grosor),
+      100% var(--_grosor);
+  }
+
   /* ─── Resaltado de listas (componente ResaltadoLista) ───
      Mientras una fila está resaltada, las demás se atenúan para que se lea
      dónde está el cursor. */
@@ -315,6 +349,10 @@ body {
 
     .foto-zoom:hover {
       transform: none;
+    }
+
+    .subrayado-crece {
+      transition: none;
     }
   }
 }

@@ -1,14 +1,15 @@
 import Link from 'next/link'
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { ArrowRightIcon } from '@/components/icons'
 
 type Variant = 'primary' | 'white' | 'azul'
 
-// Gesto sobrio, común a todos los CTA del sitio: en hover solo cambia el tono
-// (sin elevarse ni proyectar brillo) y al presionar se hunde 1px. El tono del
-// sitio es industrial y serio; el botón confirma la acción sin llamar la
-// atención sobre sí mismo.
+// Gesto sobrio, común a todos los CTA del sitio: en hover cambia el tono (sin
+// elevarse ni proyectar brillo) y la flecha avanza 4px; al presionar el botón se
+// encoge apenas (scale 0.97). El tono del sitio es industrial y serio; el botón
+// confirma la acción sin llamar la atención sobre sí mismo.
 const base =
-  'inline-flex items-center justify-center rounded-md px-8 py-3.5 text-base font-bold transition-colors duration-150 active:translate-y-px'
+  'group/btn inline-flex items-center justify-center gap-2 rounded-md px-8 py-3.5 text-base font-bold transition-[color,background-color,scale] duration-150 active:scale-[0.97] motion-reduce:active:scale-100'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-on-accent hover:bg-accent-container',
@@ -22,17 +23,43 @@ function buttonClass(variant: Variant, className: string) {
   return `${base} ${variants[variant]} ${className}`
 }
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: Variant
+/** Flecha que avanza cuando el cursor pasa por el botón. */
+function Flecha() {
+  return (
+    <ArrowRightIcon
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1 motion-reduce:transition-none"
+    />
+  )
 }
 
-export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
-  return <button className={buttonClass(variant, className)} {...props} />
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: Variant
+  /** Flecha a la derecha del texto. Por defecto no: un submit no navega. */
+  flecha?: boolean
+}
+
+export function Button({
+  variant = 'primary',
+  flecha = false,
+  className = '',
+  children,
+  ...props
+}: ButtonProps) {
+  return (
+    <button className={buttonClass(variant, className)} {...props}>
+      {children}
+      {flecha && <Flecha />}
+    </button>
+  )
 }
 
 interface ButtonLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   href: string
   variant?: Variant
+  /** Flecha a la derecha del texto. Por defecto sí: el botón lleva a otra página. */
+  flecha?: boolean
+  children?: ReactNode
 }
 
 /**
@@ -43,8 +70,15 @@ interface ButtonLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 
 export function ButtonLink({
   href,
   variant = 'primary',
+  flecha = true,
   className = '',
+  children,
   ...props
 }: ButtonLinkProps) {
-  return <Link href={href} className={buttonClass(variant, className)} {...props} />
+  return (
+    <Link href={href} className={buttonClass(variant, className)} {...props}>
+      {children}
+      {flecha && <Flecha />}
+    </Link>
+  )
 }

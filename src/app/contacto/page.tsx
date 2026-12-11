@@ -61,7 +61,7 @@ export default function ContactoPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-primary hover:underline"
+                    className="subrayado-crece font-semibold text-primary"
                   >
                     {whatsapp}
                   </a>
@@ -83,7 +83,7 @@ export default function ContactoPage() {
                   <dd className="text-body-md mt-1">
                     <a
                       href={`mailto:${correo}`}
-                      className="font-semibold text-primary hover:underline"
+                      className="subrayado-crece font-semibold text-primary"
                     >
                       {correo}
                     </a>
@@ -103,7 +103,7 @@ export default function ContactoPage() {
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-primary hover:underline"
+                      className="subrayado-crece font-semibold text-primary"
                     >
                       {direccion}
                     </a>
