@@ -21,6 +21,9 @@ export function Footer() {
     .filter((red): red is { nombre: string; url: string } => !esPendiente(red.url))
 
   return (
+    // Los rótulos de columna ("Enlaces Rápidos", "Contacto"…) son <p> y no <h4>:
+    // como títulos saltaban de h2 a h4 y desordenaban la navegación por
+    // encabezados de los lectores de pantalla.
     // En celular el aire va a la mitad (py-14, mt-12, pt-8): con los 80px de
     // escritorio el footer ocupaba más de una pantalla de puro espacio.
     <footer className="border-t-4 border-accent bg-primary py-14 text-white md:py-20">
@@ -40,9 +43,9 @@ export function Footer() {
           <p className="leading-relaxed text-white/60">{siteConfig.description}</p>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
+          <p className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
             Enlaces Rápidos
-          </h4>
+          </p>
           <ul className="space-y-4">
             {siteConfig.nav
               .filter((item) => !item.menu)
@@ -59,9 +62,9 @@ export function Footer() {
           </ul>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
+          <p className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
             Contacto
-          </h4>
+          </p>
           <div className="space-y-4">
             {correo && (
               <p className="text-sm text-white/70">
@@ -112,9 +115,9 @@ export function Footer() {
         </div>
         {redes.length > 0 && (
           <div className="space-y-6">
-            <h4 className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
+            <p className="text-sm font-bold uppercase tracking-widest text-inverse-on-surface">
               Síguenos
-            </h4>
+            </p>
             <ul className="space-y-4">
               {redes.map((red) => (
                 <li key={red.nombre}>
@@ -132,7 +135,9 @@ export function Footer() {
           </div>
         )}
       </div>
-      <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 px-4 pt-8 text-center text-sm text-white/40 md:mt-20 md:px-12 md:pt-10">
+      {/* Blanco al 60% y no al 40%: al 40% el © daba ~3.5:1 sobre el azul y
+          reprobaba AA (4.5:1) para texto chico. */}
+      <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 px-4 pt-8 text-center text-sm text-white/60 md:mt-20 md:px-12 md:pt-10">
         © {new Date().getFullYear()} {siteConfig.name}
       </div>
     </footer>

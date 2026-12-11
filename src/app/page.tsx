@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
@@ -92,6 +93,12 @@ const DATOS_COTIZACION = [
   'Aplicación',
   'Ficha técnica o fotografía del equipo, si la tienes',
 ]
+
+// Título y descripción salen del layout; aquí solo la canónica, que las demás
+// páginas ya declaran y el home no tenía.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default async function Home() {
   const servicios = await getAllServicios()
