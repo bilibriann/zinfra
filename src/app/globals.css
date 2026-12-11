@@ -409,6 +409,52 @@ body {
       100% var(--_grosor);
   }
 
+  /* ─── Campos con rótulo flotante (formulario de contacto) ───
+     Adaptado de codepen.io/ehermanson/pen/KwKWEv, sin jQuery: el rótulo vive
+     dentro del campo y, al enfocarlo o cuando ya tiene texto, sube por encima
+     del borde y se achica. Se decide solo con CSS: el control va antes que el
+     rótulo y lleva placeholder=" ", así que :placeholder-shown dice si está
+     vacío (también con autocompletado, form.reset() o un valor puesto por JS).
+     El select lleva [data-fijo]: siempre muestra una opción, así que su rótulo
+     queda arriba. Mientras el campo tiene el foco el rótulo va en blanco pleno
+     ("highlight" del original); el asterisco de obligatorio se apaga al subir. */
+  .campo {
+    position: relative;
+  }
+
+  .campo-rotulo {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    color: rgb(255 255 255 / 0.6);
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .campo-control:focus + .campo-rotulo,
+  .campo-control:not(:placeholder-shown) + .campo-rotulo,
+  .campo-rotulo[data-fijo] {
+    transform: translate(-1rem, -2.25rem) scale(0.8);
+  }
+
+  .campo-control:focus + .campo-rotulo {
+    color: #ffffff;
+  }
+
+  .campo-requerido {
+    margin-left: 0.125rem;
+    color: var(--color-accent);
+    transition: opacity 0.25s ease;
+  }
+
+  .campo-control:focus + .campo-rotulo .campo-requerido,
+  .campo-control:not(:placeholder-shown) + .campo-rotulo .campo-requerido {
+    opacity: 0;
+  }
+
   /* ─── Resaltado de listas (componente ResaltadoLista) ───
      Mientras una fila está resaltada, las demás se atenúan para que se lea
      dónde está el cursor. */
@@ -448,7 +494,9 @@ body {
       display: none;
     }
 
-    .subrayado-crece {
+    .subrayado-crece,
+    .campo-rotulo,
+    .campo-requerido {
       transition: none;
     }
   }

@@ -1,22 +1,33 @@
 /**
- * El rótulo es el mismo objeto tipográfico que los `dt` de la columna de
- * contacto: mono, 12px, uppercase. Así el formulario y el aside se leen como una
- * sola pieza, y el label deja de competir en tamaño con lo que se escribe dentro
- * del campo.
+ * Rótulo flotante (clases `campo-*` de globals.css): va dentro del campo,
+ * después del control en el HTML, y sube por encima del borde al enfocarlo o
+ * cuando ya tiene texto. `fijo` lo deja siempre arriba (select). `requerido`
+ * agrega el asterisco naranja del original; para lectores de pantalla el dato va
+ * en el aria-required del control, así que el asterisco queda oculto.
  */
 export default function CampoLabel({
   htmlFor,
+  fijo = false,
+  requerido = false,
   children,
 }: {
   htmlFor: string
+  fijo?: boolean
+  requerido?: boolean
   children: React.ReactNode
 }) {
   return (
     <label
       htmlFor={htmlFor}
-      className="text-label-sm mb-2 block font-mono uppercase text-on-surface-variant"
+      data-fijo={fijo || undefined}
+      className="campo-rotulo text-body-md"
     >
       {children}
+      {requerido && (
+        <span aria-hidden="true" className="campo-requerido">
+          *
+        </span>
+      )}
     </label>
   )
 }

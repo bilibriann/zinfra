@@ -6,6 +6,8 @@ type CampoTextoProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'classN
   id: string
   label: string
   error?: string
+  /** Campo obligatorio: asterisco en el rótulo y aria-required. */
+  requerido?: boolean
   /** Va al contenedor, no al input: es donde el formulario declara cuántas columnas ocupa el campo. */
   className?: string
 }
@@ -14,21 +16,26 @@ export default function CampoTexto({
   id,
   label,
   error,
+  requerido = false,
   className = '',
   ...props
 }: CampoTextoProps) {
   const idError = `${id}-error`
 
   return (
-    <div className={className}>
-      <CampoLabel htmlFor={id}>{label}</CampoLabel>
+    <div className={`campo ${className}`}>
       <input
         id={id}
+        aria-required={requerido || undefined}
+        placeholder=" "
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? idError : undefined}
         className={`${CONTROL} ${bordeCampo(Boolean(error))} ${ALTO_CONTROL}`}
         {...props}
       />
+      <CampoLabel htmlFor={id} requerido={requerido}>
+        {label}
+      </CampoLabel>
       {error && <CampoError id={idError}>{error}</CampoError>}
     </div>
   )

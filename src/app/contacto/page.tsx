@@ -122,9 +122,10 @@ export default function ContactoPage() {
             </dl>
           </div>
 
-          {/* El panel va un tono por debajo del blanco para que los campos, que
-              sí son blancos, se lean como huecos donde se escribe. */}
-          <div className="rounded-md border border-outline-variant bg-surface-container p-8 md:p-10">
+          {/* Panel azul de marca, el fondo oscuro del formulario de
+              codepen.io/ehermanson/pen/KwKWEv (allí #13232f), con su sombra
+              teñida del mismo azul y radio de 4px. */}
+          <div className="rounded-sm bg-primary p-6 shadow-[0_4px_10px_4px_color-mix(in_srgb,var(--marca-cuerpo)_30%,transparent)] sm:p-10">
             <CotizacionForm />
           </div>
         </div>

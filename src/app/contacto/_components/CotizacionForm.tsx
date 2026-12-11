@@ -114,10 +114,12 @@ export default function CotizacionForm() {
     : siteConfig.contacto.email
 
   return (
-    // El paso entre bloques (32px) es mayor que el paso entre campos (20px): sin
-    // rótulos, ese salto es lo único que separa los datos de contacto de los del
-    // requerimiento.
-    <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-8">
+    // Estilo de codepen.io/ehermanson/pen/KwKWEv: rótulos flotantes, campos sin
+    // relleno sobre el panel azul y botón de bloque. Los campos van a 40px en
+    // vertical, como en el original: el rótulo sube a ocupar ese aire. El paso
+    // entre bloques (48px) es algo mayor y separa los datos de contacto de los
+    // del requerimiento.
+    <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-12 pt-4">
       <input
         type="text"
         name="botcheck"
@@ -127,11 +129,12 @@ export default function CotizacionForm() {
         className="sr-only"
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2">
         <CampoTexto
           id="nombre"
           name="nombre"
           label="Nombre"
+          requerido
           autoComplete="name"
           error={errores.nombre}
         />
@@ -147,6 +150,7 @@ export default function CotizacionForm() {
           name="email"
           type="email"
           label="Correo electrónico"
+          requerido
           autoComplete="email"
           error={errores.email}
         />
@@ -162,11 +166,12 @@ export default function CotizacionForm() {
 
       {/* Tres columnas para que el ancho de cada campo diga cuánto se espera
           escribir en él: una cantidad no merece lo mismo que una aplicación. */}
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-3">
         <CampoSelect
           id="producto"
           name="producto"
           label="Producto requerido"
+          requerido
           opciones={LINEAS}
           error={errores.producto}
           className="sm:col-span-2"
@@ -194,29 +199,33 @@ export default function CotizacionForm() {
           id="mensaje"
           name="mensaje"
           label="Requerimiento"
+          requerido
           error={errores.mensaje}
           className="sm:col-span-3"
         />
       </div>
 
-      <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">
+      {/* Botón de bloque, en mayúsculas y espaciado, como el del original. Va en
+          naranja con texto carbón: blanco sobre naranja no pasa AA. Esquinas
+          rectas, iguales a las de los campos. */}
+      <div className="space-y-4">
         <Button
           type="submit"
           variant="primary"
           disabled={estado === 'enviando'}
-          className="w-full sm:w-auto"
+          className="w-full rounded-none py-4 text-lg uppercase tracking-[0.1em] disabled:opacity-70"
         >
           {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}
         </Button>
 
-        <div role="status" aria-live="polite" className="sm:flex-1">
+        <div role="status" aria-live="polite">
           {estado === 'ok' && (
-            <p className="text-body-sm font-semibold text-primary">
+            <p className="text-body-sm font-semibold text-white">
               Recibimos tu requerimiento. Te respondemos a la brevedad.
             </p>
           )}
           {estado === 'error' && (
-            <p className="text-body-sm text-error">
+            <p className="text-body-sm text-error-container">
               {mensajeError}
               {correoVisible && <> Escríbenos directo a {correoVisible}.</>}
             </p>
