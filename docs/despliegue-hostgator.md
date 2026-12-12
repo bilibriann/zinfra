@@ -4,10 +4,6 @@ El sitio es un export estático (`output: 'export'`): `npm run build` genera la
 carpeta `out/` con HTML, CSS, JS, imágenes y PDF, y eso es lo único que se sube.
 HostGator no corre Node; no hay nada que instalar en el servidor.
 
-La demo de GitHub Pages (`bilibriann.github.io/zinfra/`) es otro build, con
-`basePath` `/zinfra`. **No sirve para HostGator**: se construye siempre aparte,
-como se indica abajo.
-
 ## 1. Datos que tienen que estar antes del build
 
 Todo se hornea en el build: si algo cambia, hay que reconstruir y volver a subir.
@@ -53,10 +49,10 @@ npm run build
 npm run check:export
 ```
 
-- `NEXT_PUBLIC_BASE_PATH` **no** debe estar definida en la terminal: es la de la
-  demo de Pages y colgaría todo de `/zinfra/`.
+- `NEXT_PUBLIC_BASE_PATH` **no** debe estar definida en la terminal: colgaría todo
+  el sitio de una subcarpeta que en el servidor no existe.
 - `check:export` revisa los fallos que no se ven en local: falta el
-  `.htaccess`, el build trae `/zinfra`, el formulario quedó sin endpoint o con
+  `.htaccess`, el build trae un prefijo de subcarpeta, el formulario quedó sin endpoint o con
   la key vacía, incompleta o de ejemplo, el dominio sigue en TODO, o faltan sitemap, robots o 404.
   **Si marca un problema (✗), no subas ese build.** Un aviso (⚠) es algo
   pendiente que no rompe el sitio.
@@ -131,19 +127,13 @@ nombre en cada build y los viejos se acumulan.
 El HTML va sin caché (`.htaccess`), así que los cambios se ven al recargar; los
 assets de `_next/` tienen caché larga porque su nombre cambia con cada build.
 
-## 9. La demo de GitHub Pages
-
-Se actualiza sola con cada push a `main` (`.github/workflows/deploy-pages.yml`).
-Una vez publicado el sitio en HostGator conviene desactivarla (Settings → Pages
-del repo), para que no haya dos copias públicas del mismo sitio.
-
 ## Problemas comunes
 
 | Síntoma                                               | Causa                                      | Solución                                            |
 | ----------------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
 | Error 403 en el inicio y 404 en lo demás              | los archivos quedaron en otra carpeta      | subirlos a `/public_html/zinfrasolutions.com`       |
 | Una dirección inexistente muestra la 404 de HostGator | no se subió `.htaccess`                    | mostrar archivos ocultos y subirlo                  |
-| La página carga sin estilos ni imágenes               | build con `/zinfra` (el de Pages)          | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
+| La página carga sin estilos ni imágenes               | build con `NEXT_PUBLIC_BASE_PATH` definida | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
 | El formulario dice «aún no está configurado»          | build sin `.env`                           | crear `.env` (paso 2) y reconstruir                 |
 | Las cotizaciones no llegan                            | key creada con otro correo, o caen en spam | revisar el correo dueño de la key y la carpeta spam |
 | Bucle de redirecciones al activar https               | SSL aún no activo, o variante www distinta | volver a comentar el bloque y revisar el paso 5     |

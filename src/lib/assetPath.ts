@@ -7,7 +7,7 @@
  * <Image src> duplicaría el prefijo — de ahí la guarda de abajo.
  *
  * El valor se hornea en build: vacío para HostGator (sitio en la raíz del
- * dominio), '/zinfra' para la demo en GitHub Pages.
+ * dominio); con prefijo solo si se publica en una subcarpeta.
  */
 export function assetPath(src: string): string {
   if (/^https?:\/\//.test(src)) return src
