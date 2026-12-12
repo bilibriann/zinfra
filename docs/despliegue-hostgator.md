@@ -139,12 +139,12 @@ del repo), para que no haya dos copias públicas del mismo sitio.
 
 ## Problemas comunes
 
-| Síntoma                                         | Causa                                      | Solución                                            |
-| ----------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
-| Error 403 en el inicio y 404 en lo demás        | los archivos quedaron en otra carpeta      | subirlos a `/public_html/zinfrasolutions.com`       |
-| Solo carga el inicio; las demás páginas dan 404 | no se subió `.htaccess`                    | mostrar archivos ocultos y subirlo                  |
-| La página carga sin estilos ni imágenes         | build con `/zinfra` (el de Pages)          | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
-| El formulario dice «aún no está configurado»    | build sin `.env`                           | crear `.env` (paso 2) y reconstruir                 |
-| Las cotizaciones no llegan                      | key creada con otro correo, o caen en spam | revisar el correo dueño de la key y la carpeta spam |
-| Bucle de redirecciones al activar https         | SSL aún no activo, o variante www distinta | volver a comentar el bloque y revisar el paso 5     |
-| Un cambio no se ve                              | caché del navegador                        | recarga forzada (Ctrl+F5)                           |
+| Síntoma                                               | Causa                                      | Solución                                            |
+| ----------------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| Error 403 en el inicio y 404 en lo demás              | los archivos quedaron en otra carpeta      | subirlos a `/public_html/zinfrasolutions.com`       |
+| Una dirección inexistente muestra la 404 de HostGator | no se subió `.htaccess`                    | mostrar archivos ocultos y subirlo                  |
+| La página carga sin estilos ni imágenes               | build con `/zinfra` (el de Pages)          | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
+| El formulario dice «aún no está configurado»          | build sin `.env`                           | crear `.env` (paso 2) y reconstruir                 |
+| Las cotizaciones no llegan                            | key creada con otro correo, o caen en spam | revisar el correo dueño de la key y la carpeta spam |
+| Bucle de redirecciones al activar https               | SSL aún no activo, o variante www distinta | volver a comentar el bloque y revisar el paso 5     |
+| Un cambio no se ve                                    | caché del navegador                        | recarga forzada (Ctrl+F5)                           |
