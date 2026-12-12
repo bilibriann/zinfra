@@ -611,8 +611,9 @@ npm run check:export
 Si marca un problema (✗), **no subir ese build**. Un aviso (⚠) es algo pendiente que
 no rompe el sitio.
 
-El comando detecta el texto de ejemplo en la access key, pero **no detecta una key
-vacía ni una incorrecta**. Por eso la cotización de prueba del paso 5 es obligatoria.
+El comando bloquea el paquete si la access key falta, está incompleta o es el texto
+de ejemplo, pero **no puede saber si es la key correcta**. Por eso la cotización de
+prueba del paso 5 es obligatoria.
 
 ### 3. Comprimir
 

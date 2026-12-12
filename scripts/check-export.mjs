@@ -62,10 +62,22 @@ if (!js.includes('api.web3forms.com')) {
   fallos.push(
     'El endpoint de formularios no quedó en el bundle: falta .env al construir. El formulario de cotización quedaría muerto.'
   )
-} else if (js.includes('PEGA_AQUI_LA_ACCESS_KEY')) {
-  fallos.push(
-    'La access key de Web3Forms sigue siendo el placeholder: pon la real en .env y reconstruye.'
-  )
+} else {
+  // Con la key puesta, el build la deja escrita en append("access_key","…"); vacía
+  // o ausente, ese texto no existe. Se busca ahí y no un UUID suelto porque otras
+  // librerías del bundle traen los suyos. Solo se revisa la forma: que la key sea
+  // la correcta lo confirma únicamente una cotización de prueba.
+  const key = js.match(/append\(\s*["'`]access_key["'`]\s*,\s*["'`]([^"'`]*)["'`]/)?.[1]
+  const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+  if (!key) {
+    fallos.push(
+      'Falta la access key de Web3Forms: pon NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY en .env y reconstruye. El formulario no enviaría nada.'
+    )
+  } else if (!UUID.test(key)) {
+    fallos.push(
+      'La access key de Web3Forms no tiene el formato esperado (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx): está incompleta o es el texto de ejemplo. Corrígela en .env y reconstruye.'
+    )
+  }
 }
 
 // 4. Dominio — mientras siteConfig.url siga en TODO, los canonical, el sitemap y

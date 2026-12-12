@@ -57,7 +57,7 @@ npm run check:export
   demo de Pages y colgaría todo de `/zinfra/`.
 - `check:export` revisa los fallos que no se ven en local: falta el
   `.htaccess`, el build trae `/zinfra`, el formulario quedó sin endpoint o con
-  la key de ejemplo, el dominio sigue en TODO, o faltan sitemap, robots o 404.
+  la key vacía, incompleta o de ejemplo, el dominio sigue en TODO, o faltan sitemap, robots o 404.
   **Si marca un problema (✗), no subas ese build.** Un aviso (⚠) es algo
   pendiente que no rompe el sitio.
 
