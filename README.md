@@ -212,12 +212,13 @@ compartir (`src/app/opengraph-image.jpg`). Los resultados se versionan.
 
 **Antibot** (`src/lib/antibot.ts`), invisible para una persona y sin captcha:
 
-- dos campos trampa (`botcheck`, que además se envía a Web3Forms, y
-  `url_empresa`);
+- un campo trampa (`botcheck`, una casilla oculta que además se envía a
+  Web3Forms);
 - tiempo mínimo de 3 segundos entre que el formulario está listo y el envío;
 - más de 2 enlaces, o más de un 30% de letras en alfabetos ajenos al español
   (cirílico, CJK…);
-- a un bot se le finge el éxito para que no reintente;
+- si un filtro detiene el envío, el formulario lo avisa y conserva lo escrito:
+  nunca finge un éxito, porque el filtro podría equivocarse con una persona;
 - límite de 3 envíos cada 10 minutos por navegador, con aviso honesto y el
   WhatsApp.
 

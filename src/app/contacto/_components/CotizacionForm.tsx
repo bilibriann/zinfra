@@ -86,10 +86,23 @@ export default function CotizacionForm() {
     const form = evento.currentTarget
     const datos = Object.fromEntries(new FormData(form)) as Record<string, string>
 
-    // Filtros antibot (src/lib/antibot.ts): campos trampa, envío en menos de 3
-    // segundos, más de dos enlaces o texto en alfabetos ajenos. Al bot se le
-    // finge el éxito, con la misma pausa de un envío real, para que no
-    // reintente ni aprenda qué lo delató. Una persona no cae en ninguno.
+    const validado = esquema.safeParse(datos)
+    if (!validado.success) {
+      const nuevos: Errores = {}
+      for (const issue of validado.error.issues) {
+        const campo = issue.path[0] as keyof Errores
+        if (!nuevos[campo]) nuevos[campo] = issue.message
+      }
+      setErrores(nuevos)
+      setEstado('idle')
+      return
+    }
+
+    setErrores({})
+
+    // Filtros antibot (src/lib/antibot.ts). Nunca se finge el éxito: si un filtro
+    // se equivoca con una persona, debe saber que su cotización no salió. Lo
+    // escrito se conserva para que pueda reintentar.
     const ahora = Date.now()
     const motivo = motivoBot({
       datos,
@@ -104,30 +117,18 @@ export default function CotizacionForm() {
       ahora,
     })
     if (motivo) {
-      setErrores({})
-      setEstado('enviando')
-      await new Promise((resolver) => setTimeout(resolver, 900))
-      setEstado('ok')
-      form.reset()
+      setMensajeError(
+        motivo === 'enlaces'
+          ? `Tu solicitud no se envió porque lleva demasiados enlaces. Quita algunos e intenta nuevamente, o escríbenos por WhatsApp al ${siteConfig.contacto.whatsapp}.`
+          : `Tu solicitud no se envió. Espera unos segundos e intenta nuevamente, o escríbenos por WhatsApp al ${siteConfig.contacto.whatsapp}.`
+      )
+      setEstado('error')
       return
     }
 
-    const validado = esquema.safeParse(datos)
-    if (!validado.success) {
-      const nuevos: Errores = {}
-      for (const issue of validado.error.issues) {
-        const campo = issue.path[0] as keyof Errores
-        if (!nuevos[campo]) nuevos[campo] = issue.message
-      }
-      setErrores(nuevos)
-      return
-    }
-
-    setErrores({})
-
-    // Límite por navegador: 3 envíos cada 10 minutos. Este no se finge: una
-    // persona que manda varias cotizaciones seguidas debe saber que la última no
-    // salió y por dónde seguir.
+    // Límite por navegador: 3 envíos cada 10 minutos. Una persona que manda
+    // varias cotizaciones seguidas debe saber que la última no salió y por dónde
+    // seguir.
     if (superaLimiteEnvios(ahora)) {
       setMensajeError(
         `Ya enviaste varias solicitudes hace poco. Espera unos minutos o escríbenos por WhatsApp al ${siteConfig.contacto.whatsapp}.`
@@ -168,13 +169,10 @@ export default function CotizacionForm() {
     // Los campos van a 40px en vertical: el rótulo flotante sube a ocupar ese
     // aire. Entre grupos hay 64px.
     <form ref={formRef} onSubmit={alEnviar} noValidate className="space-y-16">
-      {/* Campos trampa (CAMPOS_TRAMPA en src/lib/antibot.ts): una persona no
-          los ve ni llega a ellos con el teclado; un bot que rellena todo, sí.
-          botcheck es el checkbox que Web3Forms reconoce como trampa y además
-          viaja en el envío. url_empresa tiene un nombre tentador para un bot y
-          va fuera de la pantalla (no sr-only, que un bot puede saltarse por
-          clase). Ninguno tiene un nombre que el autocompletado del navegador
-          reconozca, para que no los rellene por una persona. */}
+      {/* Campo trampa (CAMPOS_TRAMPA en src/lib/antibot.ts): una persona no lo
+          ve ni llega a él con el teclado; un bot que rellena todo, sí. botcheck
+          es la casilla que Web3Forms reconoce como trampa y además viaja en el
+          envío. */}
       <input
         type="checkbox"
         name="botcheck"
@@ -182,14 +180,6 @@ export default function CotizacionForm() {
         aria-hidden="true"
         autoComplete="off"
         className="sr-only"
-      />
-      <input
-        type="text"
-        name="url_empresa"
-        tabIndex={-1}
-        aria-hidden="true"
-        autoComplete="off"
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
       />
 
       {/* Dos grupos con encabezado en mono, como las secciones de una ficha:

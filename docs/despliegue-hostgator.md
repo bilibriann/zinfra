@@ -83,10 +83,10 @@ npm run check:export
    tiene certificado. HostGator lo emite gratis con AutoSSL; si no aparece,
    ejecuta AutoSSL y espera a que termine.
 2. Abre `https://<dominio>` y comprueba que carga sin aviso de seguridad.
-3. Recién entonces activa la redirección: en `public/.htaccess` está el bloque
-   **«Redirección a https y dominio canónico»**, comentado. Quita los `#` de la
-   variante que corresponda (sin `www` o con `www`, la misma que quedó en
-   `siteConfig.url`), reconstruye y vuelve a subir. Para un ajuste rápido se
+3. La redirección ya está activa en `public/.htaccess`, bloque **«Redirección a
+   https y dominio canónico»**, variante B (con `www`, la misma de
+   `siteConfig.url`). Si cambias a un hosting o dominio sin certificado, comenta
+   ese bloque con `#` hasta que el SSL funcione, reconstruye y vuelve a subir. Para un ajuste rápido se
    puede editar directo el `.htaccess` del servidor, pero luego hay que pasar el
    mismo cambio a `public/.htaccess`, o el próximo build lo pisa.
 4. HSTS (la línea `Strict-Transport-Security` del mismo bloque) va al final y

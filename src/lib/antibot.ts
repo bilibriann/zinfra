@@ -4,9 +4,8 @@
  * formulario como una persona; no a quien postea directo a Web3Forms (la access
  * key es pública), que es lo que solo un captcha del lado de Web3Forms detiene.
  *
- * Todos son invisibles para una persona y ninguno debería tocarla: un humano no
- * envía en menos de 3 segundos, no ve los campos trampa y no escribe un pedido
- * de cotización con más de dos enlaces o en cirílico.
+ * Ninguno debería tocar a una persona, pero puede pasar: por eso el formulario
+ * avisa siempre que el envío no salió y nunca finge un éxito.
  */
 
 /** Menos que esto entre que el formulario está listo y el envío es un bot. */
@@ -23,8 +22,12 @@ const LIMITE_ENVIOS = 3
 const VENTANA_MS = 10 * 60 * 1000
 const CLAVE_ENVIOS = 'zinfra:envios-cotizacion'
 
-/** Campos trampa: ocultos para personas, un bot los rellena. */
-export const CAMPOS_TRAMPA = ['botcheck', 'url_empresa'] as const
+/**
+ * Campos trampa: ocultos para personas, un bot los rellena. Solo una casilla, no
+ * un campo de texto: el autocompletado del navegador puede rellenar un texto
+ * oculto por una persona y descartar una cotización real.
+ */
+export const CAMPOS_TRAMPA = ['botcheck'] as const
 
 const ENLACE = /(https?:\/\/|www\.)\S+/gi
 // Cirílico, griego, árabe, hebreo, CJK (chino, japonés, coreano) y tailandés:

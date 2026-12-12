@@ -9,11 +9,11 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 # ─── Redirección a https y dominio canónico ───
-# DESACTIVADA. Se enciende recién cuando el certificado SSL del dominio esté
-# activo (docs/despliegue-hostgator.md, paso 5): sin certificado, redirigir a
-# https deja el sitio inaccesible. Quita los # de UNA sola variante, la que
-# coincida con siteConfig.url en src/config.ts. Las dos reglas van en un solo
-# salto 301: http://www.dominio → https://dominio, sin pasar por intermedios.
+# ACTIVA la variante B (con www), que coincide con siteConfig.url en
+# src/config.ts. Depende del certificado SSL del dominio: si venciera o se
+# perdiera, el sitio queda inaccesible hasta renovarlo
+# (docs/despliegue-hostgator.md, paso 5). Nunca actives las dos a la vez.
+# Cada variante resuelve https y www en un solo salto 301, sin intermedios.
 # X-Forwarded-Proto cubre el caso de que HostGator termine el SSL en un proxy y
 # Apache vea la petición como http (sin esa condición, bucle de redirecciones).
 #
@@ -29,15 +29,15 @@ ErrorDocument 404 /404.html
 # </IfModule>
 #
 # Variante B — con www (https://www.dominio.cl):
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} !=on [OR]
-#   RewriteCond %{HTTP_HOST} !^www\. [NC]
-#   RewriteCond %{HTTP:X-Forwarded-Proto} !=https [OR]
-#   RewriteCond %{HTTP_HOST} !^www\. [NC]
-#   RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
-#   RewriteRule ^ https://www.%1%{REQUEST_URI} [L,R=301,NE]
-# </IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://www.%1%{REQUEST_URI} [L,R=301,NE]
+</IfModule>
 
 # Assets con hash: cache larga. HTML: siempre revalidar.
 <IfModule mod_expires.c>
