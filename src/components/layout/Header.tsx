@@ -5,8 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { siteConfig } from '@/config'
-import { CloseIcon, MenuIcon, ArrowRightIcon } from '@/components/icons'
-import { BarraProgreso } from '@/components/BarraProgreso'
+import { CloseIcon, MenuIcon, ArrowRightIcon } from '@/components/ui/icons'
+import { BarraProgreso } from '@/components/efectos/BarraProgreso'
 
 export interface EnlaceServicio {
   slug: string

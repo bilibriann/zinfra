@@ -1,41 +1,36 @@
-import CampoError from '@/components/CampoError'
-import CampoLabel from '@/components/CampoLabel'
-import { CONTROL, bordeCampo } from '@/components/campoClases'
+import CampoError from '@/components/formulario/CampoError'
+import CampoLabel from '@/components/formulario/CampoLabel'
+import { ALTO_CONTROL, CONTROL, bordeCampo } from '@/components/formulario/campoClases'
 
-type CampoTextareaProps = Omit<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  'className'
-> & {
+type CampoTextoProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'className'> & {
   id: string
   label: string
   error?: string
   /** Campo obligatorio: asterisco en el rótulo y aria-required. */
   requerido?: boolean
-  /** Va al contenedor, no al textarea: es donde el formulario declara cuántas columnas ocupa el campo. */
+  /** Va al contenedor, no al input: es donde el formulario declara cuántas columnas ocupa el campo. */
   className?: string
 }
 
-export default function CampoTextarea({
+export default function CampoTexto({
   id,
   label,
   error,
   requerido = false,
   className = '',
   ...props
-}: CampoTextareaProps) {
+}: CampoTextoProps) {
   const idError = `${id}-error`
 
   return (
     <div className={`campo ${className}`}>
-      <textarea
+      <input
         id={id}
         aria-required={requerido || undefined}
         placeholder=" "
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? idError : undefined}
-        // Crece con el texto (field-sizing) en vez de abrir una caja alta vacía, que
-        // sin borde alrededor no se leería como campo.
-        className={`${CONTROL} ${bordeCampo(Boolean(error))} min-h-24 resize-none py-3 [field-sizing:content]`}
+        className={`${CONTROL} ${bordeCampo(Boolean(error))} ${ALTO_CONTROL}`}
         {...props}
       />
       <CampoLabel htmlFor={id} requerido={requerido}>

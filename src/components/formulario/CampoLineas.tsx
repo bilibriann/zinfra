@@ -1,4 +1,4 @@
-import CampoError from '@/components/CampoError'
+import CampoError from '@/components/formulario/CampoError'
 
 type CampoLineasProps = {
   name: string

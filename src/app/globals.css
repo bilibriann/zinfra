@@ -322,7 +322,7 @@ body {
   }
 
   /* ─── Brillo que sigue al cursor (adaptado del spotlight de br-design) ───
-     Posición en --mx / --my, que escribe components/FocoCursor.tsx en el
+     Posición en --mx / --my, que escribe components/efectos/FocoCursor.tsx en el
      [data-foco] más cercano. Va en z-index -1: dentro de un contenedor con
      `isolate` queda sobre la foto y el velo (-z-10) pero bajo el texto, así que
      no lo aclara. Color en --foco, por defecto blanco tenue. */

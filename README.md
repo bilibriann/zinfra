@@ -5,11 +5,10 @@ instrumentación, neumática, vapor y válvulas, distribuidor de **DE WIT**. Pre
 las cuatro líneas de producto con su catálogo técnico y recibe solicitudes de
 cotización por formulario y WhatsApp.
 
+- **Sitio en producción:** <https://www.zinfrasolutions.com>, en HostGator como
+  sitio estático. Se actualiza a mano: ver [Despliegue](#despliegue).
 - **Demo provisoria:** <https://bilibriann.github.io/zinfra/> (GitHub Pages, se
   actualiza con cada push a `main`).
-- **Sitio definitivo:** <https://www.zinfrasolutions.com>, en HostGator como
-  sitio estático. Guía paso a paso en
-  [`docs/despliegue-hostgator.md`](docs/despliegue-hostgator.md).
 
 ## Contenido
 
@@ -25,18 +24,21 @@ cotización por formulario y WhatsApp.
 - [Diseño](#diseño)
 - [SEO y accesibilidad](#seo-y-accesibilidad)
 - [Despliegue](#despliegue)
+- [Problemas comunes](#problemas-comunes)
 - [Convenciones](#convenciones)
 
 ## Estado
 
-El sitio está terminado y listo para publicarse. Faltan datos que entrega el
-cliente:
+Publicado en diciembre de 2026, con https, redirección a la dirección con `www` y
+el formulario entregando las cotizaciones en el correo corporativo.
 
-| Pendiente                                    | Dónde va                                     | Bloquea la publicación                |
-| -------------------------------------------- | -------------------------------------------- | ------------------------------------- |
-| Correo corporativo y access key de Web3Forms | `.env` (ver [Configuración](#configuración)) | Sí (sin ellos el formulario no envía) |
-| Horario de atención                          | `siteConfig.contacto.horario`                | No (se oculta)                        |
-| 6 fotos de familia de producto               | `public/images/` + frontmatter               | No (las fichas van sin foto)          |
+Pendiente (nada de esto impide que el sitio funcione):
+
+| Pendiente                      | Dónde va                       | Mientras tanto              |
+| ------------------------------ | ------------------------------ | --------------------------- |
+| Horario de atención            | `siteConfig.contacto.horario`  | Se oculta                   |
+| 6 fotos de familia de producto | `public/images/` + frontmatter | Las fichas van sin foto     |
+| Limpiar `public_html`          | Administrador de archivos      | Queda una copia sin uso ahí |
 
 Las fotos que faltan son: electroválvulas V70, manifold manual y sensores DS1
 (Neumática); filtro «Y» y skid de ingeniería (Vapor); guillotina HSS (Válvulas).
@@ -99,7 +101,11 @@ src/
     not-found.tsx         404
     sitemap.ts, robots.ts generados en build
     globals.css           tokens de marca, tipografía y efectos
-  components/             header, footer, botones, campos, efectos (Reveal, BarraProgreso…)
+  components/
+    layout/               lo que rodea a cada página: Header, Footer, WhatsAppFlotante
+    ui/                   piezas de uso general: Button, Buscador, icons
+    formulario/           campos: CampoTexto, CampoTextarea, CampoLineas, rótulo y error
+    efectos/              movimiento: Reveal, ResaltadoLista, BarraProgreso, FocoCursor, SmoothScroll
   content/servicios/*.md  contenido de cada línea y sus familias de producto
   lib/                    lectura del contenido, búsqueda, envío, antibot, rutas de assets
   config.ts               datos del sitio: nombre, URL, contacto, menú, redes
@@ -112,6 +118,12 @@ public/
 scripts/                  optimización de fotos, marca y verificación del export
 docs/                     guía de despliegue
 ```
+
+**Dónde va un archivo nuevo:** un componente que usa una sola página va en la
+carpeta `_components/` de esa ruta (como `CotizacionForm`); si lo usan varias, en
+la subcarpeta de `components/` que corresponda. La lógica sin interfaz va en
+`lib/`. Los imports usan el alias `@/` (`@/components/ui/Button`). Las carpetas de
+`app/` y `public/` definen direcciones públicas: renombrarlas rompe enlaces.
 
 `assets-originales/` (fotos de cámara del proveedor, 349 MB) y `PROMPT.md`
 (brief del proyecto) no se versionan.
@@ -258,19 +270,43 @@ activar el hCaptcha de Web3Forms.
 
 ## Despliegue
 
-**HostGator (definitivo):** `npm run build`, `npm run check:export` y subir el
-contenido de `out/`, incluido el `.htaccess`. Todos los pasos, el SSL, la
-redirección a https y la revisión posterior están en
-[`docs/despliegue-hostgator.md`](docs/despliegue-hostgator.md).
+**HostGator (producción).** Un push no actualiza este sitio. Para publicar:
+
+1. `npm run build` y `npm run check:export`. Si marca un problema (✗), no subir.
+2. Comprimir en un `.zip` el **contenido** de `out/`, incluido `.htaccess`.
+3. En cPanel → Administrador de archivos, abrir
+   **`/public_html/zinfrasolutions.com`**, la raíz del dominio. No es
+   `public_html` a secas.
+4. Subir el `.zip`, borrar la carpeta `_next/` anterior, extraer reemplazando lo
+   existente y borrar el `.zip`. No tocar `.well-known/`.
+5. Revisar el sitio y enviar una cotización de prueba.
+
+El detalle, el SSL y la revisión completa están en
+[`docs/despliegue-hostgator.md`](docs/despliegue-hostgator.md). El correo del
+dominio lo maneja Titan: no cambiar los registros MX.
 
 `public/.htaccess` resuelve las rutas con barra final, la 404, la caché y los
-headers de seguridad, y trae comentada la redirección a https para activarla
-cuando el certificado esté listo.
+headers de seguridad, y redirige `http://` y la dirección sin `www` a
+`https://www.zinfrasolutions.com`. Depende de que el certificado SSL esté
+vigente.
 
 **GitHub Pages (demo):** `.github/workflows/deploy-pages.yml` construye con
 `NEXT_PUBLIC_BASE_PATH=/zinfra` y publica en cada push a `main`. Ese build **no
 sirve para HostGator**. Las variables del formulario se toman de los secrets del
 repo; sin ellos la demo se publica con el formulario inerte.
+
+## Problemas comunes
+
+| Síntoma                                         | Qué revisar                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| Error 403 en el inicio y 404 en lo demás        | Los archivos no están en `/public_html/zinfrasolutions.com`.       |
+| Solo carga el inicio                            | Falta `.htaccess` (es un archivo oculto).                          |
+| La página carga sin estilos                     | Falta `_next/`, o se subió el build de la demo (`/zinfra`).        |
+| El formulario dice «aún no está configurado»    | Se construyó sin `.env`.                                           |
+| El formulario confirma, pero el correo no llega | Carpeta de spam en Titan y con qué correo se creó la access key.   |
+| Un script no puede enviar a Web3Forms (403)     | Es normal: el plan gratuito solo acepta envíos desde un navegador. |
+
+Más casos en la [guía de despliegue](docs/despliegue-hostgator.md#problemas-comunes).
 
 ## Convenciones
 

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { siteConfig, esPendiente } from '@/config'
 import { buscar, type EntradaBusqueda } from '@/lib/busqueda'
-import { SearchIcon } from '@/components/icons'
+import { SearchIcon } from '@/components/ui/icons'
 
 interface Props {
   indice: EntradaBusqueda[]

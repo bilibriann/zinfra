@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { siteConfig, esPendiente } from '@/config'
-import { CallIcon, MailIcon, PinIcon } from '@/components/icons'
+import { CallIcon, MailIcon, PinIcon } from '@/components/ui/icons'
 
 const NOMBRES_REDES: Record<keyof typeof siteConfig.redes, string> = {
   linkedin: 'LinkedIn',

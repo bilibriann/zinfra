@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllServicios } from '@/lib/servicios'
-import { ButtonLink } from '@/components/Button'
+import { ButtonLink } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
   title: 'Página no encontrada',

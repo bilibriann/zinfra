@@ -22,7 +22,7 @@ Todo se hornea en el build: si algo cambia, hay que reconstruir y volver a subir
 
 - **Dominio**: escríbelo tal como debe quedar la dirección final, con `https://`,
   sin barra al final y con o sin `www` según se elija en el paso 5. Ejemplo:
-  `https://zinfra.cl`.
+  `https://www.zinfrasolutions.com`.
 - **Web3Forms**: la access key se crea en [web3forms.com](https://web3forms.com)
   **con el correo corporativo de ZINFRA**, nunca con uno personal: en el plan
   gratuito las cotizaciones llegan al correo dueño de la key.
@@ -64,11 +64,13 @@ npm run check:export
 ## 4. Subida al hosting
 
 1. Entra al cPanel de HostGator → **Administrador de archivos**.
-2. Abre la carpeta del dominio: `public_html/` si es el dominio principal de la
-   cuenta, o la carpeta que cPanel le asignó si es un dominio adicional.
+2. Abre la raíz del dominio: **`/public_html/zinfrasolutions.com`**. No es
+   `public_html` a secas. Se confirma en cPanel → **Dominios**, columna «Raíz del
+   documento».
 3. Activa **Configuración → Mostrar archivos ocultos**: el `.htaccess` empieza
    con punto y si no se ve no se sube.
-4. Si la carpeta tiene un sitio anterior, descárgalo como respaldo y bórralo.
+4. Si la carpeta tiene un sitio anterior, descárgalo como respaldo y bórralo,
+   salvo `.well-known/` y `cgi-bin/`, que son del servidor.
 5. Sube el **contenido** de `out/`, no la carpeta `out` misma. Lo más rápido:
    comprime el contenido de `out/` en un `.zip`, súbelo y usa **Extraer**. Tras
    extraer, borra el `.zip`.
@@ -139,6 +141,7 @@ del repo), para que no haya dos copias públicas del mismo sitio.
 
 | Síntoma                                         | Causa                                      | Solución                                            |
 | ----------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| Error 403 en el inicio y 404 en lo demás        | los archivos quedaron en otra carpeta      | subirlos a `/public_html/zinfrasolutions.com`       |
 | Solo carga el inicio; las demás páginas dan 404 | no se subió `.htaccess`                    | mostrar archivos ocultos y subirlo                  |
 | La página carga sin estilos ni imágenes         | build con `/zinfra` (el de Pages)          | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
 | El formulario dice «aún no está configurado»    | build sin `.env`                           | crear `.env` (paso 2) y reconstruir                 |

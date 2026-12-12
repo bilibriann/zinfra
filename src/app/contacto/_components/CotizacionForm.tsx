@@ -5,10 +5,10 @@ import { z } from 'zod'
 import { sendCotizacion } from '@/lib/forms'
 import { motivoBot, registrarEnvio, superaLimiteEnvios } from '@/lib/antibot'
 import { siteConfig, esPendiente } from '@/config'
-import { Button } from '@/components/Button'
-import CampoTexto from '@/components/CampoTexto'
-import CampoLineas from '@/components/CampoLineas'
-import CampoTextarea from '@/components/CampoTextarea'
+import { Button } from '@/components/ui/Button'
+import CampoTexto from '@/components/formulario/CampoTexto'
+import CampoLineas from '@/components/formulario/CampoLineas'
+import CampoTextarea from '@/components/formulario/CampoTextarea'
 
 const esquema = z.object({
   nombre: z.string().trim().min(2, 'Indica tu nombre').max(80),

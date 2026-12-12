@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { siteConfig, esPendiente } from '@/config'
-import { Reveal } from '@/components/Reveal'
+import { Reveal } from '@/components/efectos/Reveal'
 import CotizacionForm from './_components/CotizacionForm'
 
 export const metadata: Metadata = {

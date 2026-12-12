@@ -5,9 +5,9 @@ import type { Metadata } from 'next'
 import { assetPath } from '@/lib/assetPath'
 import { getAllServicios, getServicio } from '@/lib/servicios'
 import { anclaFamilia } from '@/lib/busqueda'
-import { ButtonLink } from '@/components/Button'
-import { Reveal } from '@/components/Reveal'
-import { DownloadIcon } from '@/components/icons'
+import { ButtonLink } from '@/components/ui/Button'
+import { Reveal } from '@/components/efectos/Reveal'
+import { DownloadIcon } from '@/components/ui/icons'
 
 // Las 4 rutas se conocen en build: cualquier otro slug es 404, no una página vacía.
 export const dynamicParams = false

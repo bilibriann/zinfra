@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
 import { getAllServicios } from '@/lib/servicios'
 import { indiceBusqueda } from '@/lib/busqueda'
-import { Buscador } from '@/components/Buscador'
-import { ButtonLink } from '@/components/Button'
-import { Reveal } from '@/components/Reveal'
-import { ResaltadoLista } from '@/components/ResaltadoLista'
+import { Buscador } from '@/components/ui/Buscador'
+import { ButtonLink } from '@/components/ui/Button'
+import { Reveal } from '@/components/efectos/Reveal'
+import { ResaltadoLista } from '@/components/efectos/ResaltadoLista'
 import { siteConfig } from '@/config'
-import { DownloadIcon } from '@/components/icons'
+import { DownloadIcon } from '@/components/ui/icons'
 
 const RAZONES = [
   {

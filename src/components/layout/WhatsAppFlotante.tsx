@@ -1,5 +1,5 @@
 import { siteConfig, esPendiente } from '@/config'
-import { WhatsAppIcon } from '@/components/icons'
+import { WhatsAppIcon } from '@/components/ui/icons'
 
 // El mensaje llega escrito para que el cliente solo tenga que tocar enviar, y para
 // que en el chat se sepa que el contacto vino del sitio.

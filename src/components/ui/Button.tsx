@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
-import { ArrowRightIcon } from '@/components/icons'
+import { ArrowRightIcon } from '@/components/ui/icons'
 
 type Variant = 'primary' | 'white' | 'azul'
 
