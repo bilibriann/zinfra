@@ -5,13 +5,12 @@ instrumentación, neumática, vapor y válvulas, distribuidor de **DE WIT**. Pre
 las cuatro líneas de producto con su catálogo técnico y recibe solicitudes de
 cotización por formulario, WhatsApp y correo.
 
-| Entorno          | Dirección                              | Cómo se actualiza                  |
-| ---------------- | -------------------------------------- | ---------------------------------- |
-| **Producción**   | <https://www.zinfrasolutions.com>      | A mano: build y subida a HostGator |
-| Demo provisoria  | <https://bilibriann.github.io/zinfra/> | Sola, con cada push a `main`       |
-| Desarrollo local | <http://localhost:3000>                | `npm run dev`                      |
+| Entorno          | Dirección                         | Cómo se actualiza                  |
+| ---------------- | --------------------------------- | ---------------------------------- |
+| **Producción**   | <https://www.zinfrasolutions.com> | A mano: build y subida a HostGator |
+| Desarrollo local | <http://localhost:3000>           | `npm run dev`                      |
 
-> **Un push a GitHub no actualiza el sitio de producción**, solo la demo. Ver
+> **Un push a GitHub no actualiza el sitio de producción.** Ver
 > [Despliegue en producción](#despliegue-en-producción-hostgator).
 
 ## Contenido
@@ -51,7 +50,6 @@ cotización por formulario, WhatsApp y correo.
 - [Despliegue en producción (HostGator)](#despliegue-en-producción-hostgator)
 - [Qué hace `.htaccess`](#qué-hace-htaccess)
 - [Volver a una versión anterior](#volver-a-una-versión-anterior)
-- [Demo en GitHub Pages](#demo-en-github-pages)
 - [Mantenimiento](#mantenimiento)
 - [Seguridad](#seguridad)
 - [Problemas comunes](#problemas-comunes)
@@ -207,7 +205,6 @@ zinfra/
 │   └── logo/                     logos del sitio
 ├── scripts/                      fotos, marca y verificación del export
 ├── docs/                         guía de despliegue con lista de revisión
-├── .github/workflows/            publicación de la demo
 ├── next.config.ts                exportación estática y basePath
 └── .env.example                  plantilla de variables
 ```
@@ -418,7 +415,8 @@ El optimizador de imágenes de Next necesita servidor. Por eso:
 - `imageLoader.ts` reemplaza al optimizador. Se sigue usando `<Image>` por la carga
   diferida y porque reserva el espacio de la foto.
 
-`basePath` es el prefijo de la URL: vacío en producción y `/zinfra` en la demo.
+`basePath` es el prefijo de la URL. En producción va vacío; solo haría falta si el sitio
+se publicara dentro de una subcarpeta de un dominio.
 
 | Se enlaza con       | Quién agrega el prefijo           |
 | ------------------- | --------------------------------- |
@@ -456,12 +454,12 @@ no llega al HTML publicado.
 
 Se leen al construir y quedan escritas en el sitio: un cambio exige reconstruir.
 
-| Variable                           | Uso                                                            |
-| ---------------------------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_FORMS_ENDPOINT`       | Dirección de envío: `https://api.web3forms.com/submit`         |
-| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Access key, creada con el correo corporativo                   |
-| `NEXT_PUBLIC_CONTACT_EMAIL`        | Correo visible en el sitio y de respaldo si el envío falla     |
-| `NEXT_PUBLIC_BASE_PATH`            | Solo para la demo (`/zinfra`). **No definirla para HostGator** |
+| Variable                           | Uso                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_FORMS_ENDPOINT`       | Dirección de envío: `https://api.web3forms.com/submit`                    |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Access key, creada con el correo corporativo                              |
+| `NEXT_PUBLIC_CONTACT_EMAIL`        | Correo visible en el sitio y de respaldo si el envío falla                |
+| `NEXT_PUBLIC_BASE_PATH`            | Prefijo si el sitio va en una subcarpeta. **No definirla para HostGator** |
 
 La plantilla está en `.env.example`. Como `.env` no se versiona, **en un computador
 nuevo hay que volver a crearlo**.
@@ -575,7 +573,7 @@ sueltos en los componentes.
 | Certificado SSL      | Let's Encrypt              | Cubre el dominio con y sin `www`                   |
 | Correo corporativo   | Titan                      | Se lee en `app.titan.email`, no en cPanel          |
 | Envío del formulario | Web3Forms                  | Entrega en la casilla con que se creó la key       |
-| Código y demo        | GitHub y GitHub Pages      | Repositorio público                                |
+| Código               | GitHub                     | Repositorio público                                |
 
 > **No modificar los registros MX del dominio**: el correo de Titan depende de
 > ellos.
@@ -696,21 +694,6 @@ npm run check:export
 Luego, comprimir y subir como siempre. Para eliminar la carpeta al terminar, desde el
 proyecto: `git worktree remove --force ../zinfra-anterior`.
 
-## Demo en GitHub Pages
-
-`.github/workflows/deploy-pages.yml` corre con cada push a `main`, o a mano desde la
-pestaña **Actions**: instala, construye con `NEXT_PUBLIC_BASE_PATH=/zinfra` y
-publica. Si entran dos push seguidos, queda el último.
-
-- **Ese build no sirve para HostGator:** busca todo bajo `/zinfra/`.
-- Las variables del formulario salen de los _secrets_ del repositorio. Sin ellos, la
-  demo se publica con el formulario inerte.
-- GitHub Pages no usa `.htaccess`: las redirecciones y cabeceras solo se prueban en
-  producción.
-
-Con el sitio definitivo en línea conviene desactivarla (**Settings → Pages**), para
-que no haya dos copias públicas compitiendo en buscadores.
-
 ## Mantenimiento
 
 | Cuándo                          | Qué hacer                                                                          |
@@ -735,20 +718,20 @@ que no haya dos copias públicas compitiendo en buscadores.
 
 ## Problemas comunes
 
-| Síntoma                                               | Causa probable                                    | Solución                                           |
-| ----------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------- |
-| 403 en el inicio y 404 en lo demás                    | Los archivos quedaron en otra carpeta             | Subirlos a `/public_html/zinfrasolutions.com`      |
-| Una dirección inexistente muestra la 404 de HostGator | Falta `.htaccess`                                 | Mostrar archivos ocultos y subirlo                 |
-| La página carga sin estilos                           | Falta `_next/` o se subió el build de la demo     | Repetir el build y la subida                       |
-| «El formulario aún no está configurado»               | Se construyó sin `.env`                           | Completar `.env`, reconstruir y subir              |
-| El formulario confirma, pero el correo no llega       | Spam, o la key se creó con otra casilla           | Revisar ambas cosas                                |
-| «Tu solicitud no se envió»                            | Actuó un filtro antibot                           | Esperar unos segundos, quitar enlaces y reintentar |
-| 403 al probar Web3Forms con un script                 | El plan gratuito solo acepta navegadores          | Probar desde la página                             |
-| Una foto no aparece en su ficha                       | Falta `pieDeFoto` o la ruta no coincide           | Revisar el `.md`, incluidas mayúsculas             |
-| Una foto reemplazada se ve antigua                    | Caché de un año                                   | Publicarla con otro nombre                         |
-| El formulario llega sin la línea elegida              | `titulo` y `LINEAS` no coinciden                  | Igualar ambos textos                               |
-| Un cambio no se ve                                    | No se subió el build, o es la caché del navegador | Subir `out/` y recargar con Ctrl+F5                |
-| El build falla al descargar fuentes                   | Sin internet o Google Fonts bloqueado             | Revisar la conexión y reintentar                   |
+| Síntoma                                               | Causa probable                                            | Solución                                           |
+| ----------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
+| 403 en el inicio y 404 en lo demás                    | Los archivos quedaron en otra carpeta                     | Subirlos a `/public_html/zinfrasolutions.com`      |
+| Una dirección inexistente muestra la 404 de HostGator | Falta `.htaccess`                                         | Mostrar archivos ocultos y subirlo                 |
+| La página carga sin estilos                           | Falta `_next/` o se construyó con `NEXT_PUBLIC_BASE_PATH` | Repetir el build y la subida                       |
+| «El formulario aún no está configurado»               | Se construyó sin `.env`                                   | Completar `.env`, reconstruir y subir              |
+| El formulario confirma, pero el correo no llega       | Spam, o la key se creó con otra casilla                   | Revisar ambas cosas                                |
+| «Tu solicitud no se envió»                            | Actuó un filtro antibot                                   | Esperar unos segundos, quitar enlaces y reintentar |
+| 403 al probar Web3Forms con un script                 | El plan gratuito solo acepta navegadores                  | Probar desde la página                             |
+| Una foto no aparece en su ficha                       | Falta `pieDeFoto` o la ruta no coincide                   | Revisar el `.md`, incluidas mayúsculas             |
+| Una foto reemplazada se ve antigua                    | Caché de un año                                           | Publicarla con otro nombre                         |
+| El formulario llega sin la línea elegida              | `titulo` y `LINEAS` no coinciden                          | Igualar ambos textos                               |
+| Un cambio no se ve                                    | No se subió el build, o es la caché del navegador         | Subir `out/` y recargar con Ctrl+F5                |
+| El build falla al descargar fuentes                   | Sin internet o Google Fonts bloqueado                     | Revisar la conexión y reintentar                   |
 
 ## Convenciones
 
