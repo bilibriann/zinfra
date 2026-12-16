@@ -64,11 +64,14 @@ el formulario entregando las cotizaciones en el correo corporativo.
 
 Pendiente (nada de esto impide que el sitio funcione):
 
-| Pendiente                      | Dónde va                       | Mientras tanto              |
-| ------------------------------ | ------------------------------ | --------------------------- |
-| Horario de atención            | `siteConfig.contacto.horario`  | Se oculta                   |
-| 6 fotos de familia de producto | `public/images/` + frontmatter | Las fichas van sin foto     |
-| Limpiar `public_html`          | Administrador de archivos      | Queda una copia sin uso ahí |
+| Pendiente                      | Dónde va                                                          | Mientras tanto                    |
+| ------------------------------ | ----------------------------------------------------------------- | --------------------------------- |
+| Horario de atención            | `siteConfig.contacto.horario`                                     | Se oculta                         |
+| 6 fotos de familia de producto | `public/images/` + frontmatter                                    | Las fichas van sin foto           |
+| Foto de Sistemas eléctricos    | `public/images/servicios/sistemas-electricos.webp`                | La banda y la página van sin foto |
+| Confirmar servicios eléctricos | `src/content/servicios/sistemas-electricos.md`                    | Se publican tal como están        |
+| Logos de socios comerciales    | `public/logo/socios/` (`dewit.png`, `filcar.png`, `stahlpro.png`) | Va el nombre en texto             |
+| Limpiar `public_html`          | Administrador de archivos                                         | Queda una copia sin uso ahí       |
 
 Las fotos que faltan son: electroválvulas V70, manifold manual y sensores DS1
 (Neumática); filtro «Y» y skid de ingeniería (Vapor); guillotina HSS (Válvulas).
@@ -226,17 +229,18 @@ No se versionan: `.env`, `node_modules/`, `.next/`, `out/`, `assets-originales/`
 
 ## Rutas
 
-| URL                 | Archivo                       | Contenido                                         |
-| ------------------- | ----------------------------- | ------------------------------------------------- |
-| `/`                 | `src/app/page.tsx`            | Hero con buscador, razones, DE WIT y las 4 líneas |
-| `/instrumentacion/` | `src/app/[servicio]/page.tsx` | 7 familias de producto                            |
-| `/neumatica/`       | `src/app/[servicio]/page.tsx` | 8 familias                                        |
-| `/vapor/`           | `src/app/[servicio]/page.tsx` | 7 familias                                        |
-| `/valvulas/`        | `src/app/[servicio]/page.tsx` | 5 familias                                        |
-| `/contacto/`        | `src/app/contacto/page.tsx`   | Datos de contacto y formulario                    |
-| `/sitemap.xml`      | `src/app/sitemap.ts`          | Páginas para buscadores                           |
-| `/robots.txt`       | `src/app/robots.ts`           | Permisos para buscadores                          |
-| cualquier otra      | `src/app/not-found.tsx`       | 404 con acceso a las cuatro líneas                |
+| URL                     | Archivo                       | Contenido                                           |
+| ----------------------- | ----------------------------- | --------------------------------------------------- |
+| `/`                     | `src/app/page.tsx`            | Hero con buscador, razones, DE WIT y las 4 líneas   |
+| `/instrumentacion/`     | `src/app/[servicio]/page.tsx` | 7 familias de producto                              |
+| `/neumatica/`           | `src/app/[servicio]/page.tsx` | 8 familias                                          |
+| `/vapor/`               | `src/app/[servicio]/page.tsx` | 7 familias                                          |
+| `/valvulas/`            | `src/app/[servicio]/page.tsx` | 5 familias                                          |
+| `/sistemas-electricos/` | `src/app/[servicio]/page.tsx` | Línea de servicio: 2 grupos, ventajas, sin catálogo |
+| `/contacto/`            | `src/app/contacto/page.tsx`   | Datos de contacto y formulario                      |
+| `/sitemap.xml`          | `src/app/sitemap.ts`          | Páginas para buscadores                             |
+| `/robots.txt`           | `src/app/robots.ts`           | Permisos para buscadores                            |
+| cualquier otra          | `src/app/not-found.tsx`       | 404 con acceso a las cuatro líneas                  |
 
 Las cuatro líneas comparten un solo archivo. `generateStaticParams()` lee los
 `.md` y crea una página por cada uno; con `dynamicParams = false`, cualquier otro
@@ -499,6 +503,15 @@ familias:
 - Para que una foto se vea hacen falta **las dos cosas**: que el archivo exista y
   que la familia tenga `pieDeFoto`, que también es su texto alternativo.
 - El buscador, el menú y el sitemap se actualizan solos.
+
+**Línea de servicio (sin catálogo).** `sistemas-electricos.md` usa la misma página
+con campos opcionales: `catalogo: ''` oculta los botones de PDF, `tituloFamilias` e
+`introFamilias` cambian el encabezado de la lista («Servicios»), `ventajas` agrega
+filas título/texto y `marcasAsociadas` muestra las marcas si las hay.
+
+**Socios comerciales.** Los datos están en `sociosComerciales` de `src/config.ts`.
+El logo de cada uno se comprueba al construir: si el archivo no existe, va el nombre
+en texto. DE WIT muestra como categorías los catálogos PDF de las líneas.
 
 **Agregar una línea nueva**
 

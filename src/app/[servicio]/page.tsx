@@ -9,7 +9,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/efectos/Reveal'
 import { DownloadIcon } from '@/components/ui/icons'
 
-// Las 4 rutas se conocen en build: cualquier otro slug es 404, no una página vacía.
+// Las rutas se conocen en build: cualquier otro slug es 404, no una página vacía.
 export const dynamicParams = false
 
 // Cada familia es una franja de catálogo a todo el ancho: foto a un tercio con su
@@ -69,14 +69,17 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
               <ButtonLink href="/contacto" variant="primary">
                 Solicitar cotización
               </ButtonLink>
-              <a
-                href={assetPath(servicio.catalogo)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md border border-white/30 px-8 py-3.5 text-base font-bold transition-colors duration-200 hover:bg-white/10"
-              >
-                Descargar catálogo {servicio.marca}
-              </a>
+              {/* Una línea de servicio no tiene catálogo: queda solo la cotización. */}
+              {servicio.catalogo && (
+                <a
+                  href={assetPath(servicio.catalogo)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-md border border-white/30 px-8 py-3.5 text-base font-bold transition-colors duration-200 hover:bg-white/10"
+                >
+                  Descargar catálogo {servicio.marca}
+                </a>
+              )}
             </div>
           </Reveal>
           {/* Foto de ejemplo de la línea, la misma de su banda en el home. En móvil
@@ -105,11 +108,11 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
         <div className="mx-auto max-w-[70rem] px-4 py-16 md:px-12 lg:py-24">
           <Reveal>
             <h2 className="text-headline-lg-mobile md:text-headline-lg text-on-surface">
-              Familias de producto
+              {servicio.tituloFamilias}
             </h2>
             <p className="text-body-md mt-3 max-w-2xl text-on-surface-variant">
-              Lo que sigue es el contenido del catálogo {servicio.marca}. Si buscas un
-              modelo que no aparece, escríbenos: lo cotizamos igual.
+              {servicio.introFamilias ||
+                `Lo que sigue es el contenido del catálogo ${servicio.marca}. Si buscas un modelo que no aparece, escríbenos: lo cotizamos igual.`}
             </p>
           </Reveal>
 
@@ -240,37 +243,40 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                               →
                             </span>
                           </Link>
-                          {familia.paginaCatalogo && (
+                          {familia.paginaCatalogo &&
+                            (familia.catalogo || servicio.catalogo) && (
+                              <a
+                                href={`${assetPath(familia.catalogo || servicio.catalogo)}#page=${familia.paginaCatalogo}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/btn inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-[color,background-color,scale] duration-150 hover:bg-primary-tint active:scale-[0.97] motion-reduce:active:scale-100"
+                              >
+                                Ver más modelos
+                                <span className="sr-only">
+                                  de {familia.nombre} en el catálogo PDF
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className="transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transition-none"
+                                >
+                                  ↗
+                                </span>
+                              </a>
+                            )}
+                          {servicio.catalogo && (
                             <a
-                              href={`${assetPath(familia.catalogo || servicio.catalogo)}#page=${familia.paginaCatalogo}`}
+                              href={assetPath(servicio.catalogo)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="group/btn inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-[color,background-color,scale] duration-150 hover:bg-primary-tint active:scale-[0.97] motion-reduce:active:scale-100"
                             >
-                              Ver más modelos
-                              <span className="sr-only">
-                                de {familia.nombre} en el catálogo PDF
-                              </span>
-                              <span
+                              <DownloadIcon
+                                className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5 motion-reduce:transition-none"
                                 aria-hidden="true"
-                                className="transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transition-none"
-                              >
-                                ↗
-                              </span>
+                              />
+                              Descargar catálogo
                             </a>
                           )}
-                          <a
-                            href={assetPath(servicio.catalogo)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/btn inline-flex items-center gap-2 rounded-md border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-[color,background-color,scale] duration-150 hover:bg-primary-tint active:scale-[0.97] motion-reduce:active:scale-100"
-                          >
-                            <DownloadIcon
-                              className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5 motion-reduce:transition-none"
-                              aria-hidden="true"
-                            />
-                            Descargar catálogo
-                          </a>
                         </div>
                       </div>
                     </div>
@@ -281,6 +287,61 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
           </div>
         </div>
       </section>
+
+      {/* Ventajas de la línea, con el mismo lenguaje que "¿Por qué ZINFRA?" del
+          home: filas separadas por reglas finas, título a un lado y texto al
+          otro. Solo aparece si el .md las declara. */}
+      {servicio.ventajas.length > 0 && (
+        <section className="bg-surface-container">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
+            <Reveal>
+              <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
+                ¿Por qué ZINFRA Solutions?
+              </h2>
+            </Reveal>
+            <ul className="border-t border-outline-variant">
+              {servicio.ventajas.map((ventaja, i) => (
+                <li key={ventaja.titulo} className="border-b border-outline-variant">
+                  <Reveal retraso={i * 80}>
+                    <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
+                      <h3 className="text-body-md font-semibold text-on-surface">
+                        {ventaja.titulo}
+                      </h3>
+                      <p className="text-body-md text-on-surface-variant">
+                        {ventaja.texto}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Marcas con que trabaja una línea de servicio. Van como texto hasta que
+          el cliente mande sus logos; vacía, la sección no existe. */}
+      {servicio.marcasAsociadas.length > 0 && (
+        <section className="bg-background">
+          <div className="mx-auto max-w-7xl px-4 py-16 md:px-12 lg:py-20">
+            <Reveal>
+              <h2 className="text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Marcas con que trabajamos
+              </h2>
+              <ul className="mt-8 flex flex-wrap gap-3">
+                {servicio.marcasAsociadas.map((marca) => (
+                  <li
+                    key={marca}
+                    className="text-label-sm rounded-md border border-outline-variant px-4 py-2 font-mono uppercase text-primary"
+                  >
+                    {marca}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Franja final en amarillo señal, igual que en el home. El CTA va en azul
           porque el naranja se pierde sobre amarillo. */}

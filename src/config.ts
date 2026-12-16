@@ -1,4 +1,4 @@
-import type { SiteConfig } from '@/types'
+import type { SiteConfig, SocioComercial } from '@/types'
 
 // Fuente única de todo dato que se repite en el sitio. Ningún componente escribe un
 // teléfono, un correo ni una URL a mano: todo importa de aquí.
@@ -33,6 +33,43 @@ export const siteConfig: SiteConfig = {
   },
   redes: { linkedin: '', facebook: '', instagram: '' },
 }
+
+// Socios comerciales del home, en orden de aparición. El cliente confirmó que
+// tiene autorización para mostrarlos. Logos: subir el archivo a la ruta de `logo`
+// (PNG o webp con fondo transparente); mientras no esté, la tarjeta va con el
+// nombre en texto.
+export const sociosComerciales: SocioComercial[] = [
+  {
+    nombre: 'DE WIT',
+    descripcion:
+      'Instrumentación, neumática, vapor y válvulas para aplicaciones industriales de medición y control.',
+    logo: '/logo/socios/dewit.png',
+    categorias: [],
+    conCatalogos: true,
+  },
+  {
+    nombre: 'Filcar',
+    descripcion:
+      'Filtros de aire, aceite y separadores para maquinaria, compresores y equipos industriales.',
+    logo: '/logo/socios/filcar.png',
+    categorias: [
+      'Filtros de aire',
+      'Filtros especiales',
+      'Separadores aire/aceite y agua/combustible',
+      'Filtros de aceite',
+      'Filtros industriales',
+      'Filtros para compresores',
+      'Filtros de amoníaco',
+    ],
+  },
+  {
+    nombre: 'Stahlpro',
+    descripcion:
+      'Aceros, válvulas, bombas y equipos para los sectores minero e industrial.',
+    logo: '/logo/socios/stahlpro.png',
+    categorias: ['Aceros', 'Válvulas', 'Poleas', 'Bombas', 'HDPE', 'Maquinaria'],
+  },
+]
 
 // Un pendiente del cliente no debe llegar al HTML publicado (ni al JSON-LD, ni a un
 // href). Esta guarda es el filtro único que decide si un valor ya es real.

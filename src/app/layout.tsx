@@ -5,7 +5,7 @@ import { Footer } from '@/components/layout/Footer'
 import { SmoothScroll } from '@/components/efectos/SmoothScroll'
 import { FocoCursor } from '@/components/efectos/FocoCursor'
 import { WhatsAppFlotante } from '@/components/layout/WhatsAppFlotante'
-import { siteConfig, esPendiente } from '@/config'
+import { siteConfig, esPendiente, sociosComerciales } from '@/config'
 import { getAllServicios } from '@/lib/servicios'
 import './globals.css'
 
@@ -69,7 +69,7 @@ function datosEstructurados() {
       addressCountry: 'CL',
     },
     areaServed: { '@type': 'Country', name: 'Chile' },
-    brand: [{ '@type': 'Brand', name: 'DE WIT' }],
+    brand: sociosComerciales.map((socio) => ({ '@type': 'Brand', name: socio.nombre })),
     sameAs: redes.length > 0 ? redes : undefined,
   }
 }

@@ -41,6 +41,7 @@ const LINEAS = [
   { valor: 'Neumática', etiqueta: 'Neumática' },
   { valor: 'Vapor', etiqueta: 'Vapor' },
   { valor: 'Válvulas', etiqueta: 'Válvulas' },
+  { valor: 'Sistemas eléctricos', etiqueta: 'Sistemas eléctricos' },
   { valor: 'Otro', etiqueta: 'Otro / no estoy seguro' },
 ]
 
