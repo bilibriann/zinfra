@@ -22,10 +22,29 @@ export interface Servicio {
   orden: number
   /** Fabricante del catálogo. Zinfra distribuye, no fabrica: la marca se declara. */
   marca: string
-  /** PDF del proveedor en /public/catalogos. Se enlaza tal cual, con su marca. */
+  /**
+   * PDF del proveedor en /public/catalogos. Se enlaza tal cual, con su marca.
+   * Vacío en una línea de servicio: la página y el home omiten los botones de PDF.
+   */
   catalogo: string
   /** Familias de producto, tomadas del catálogo. Nada aquí se inventa. */
   familias: FamiliaProducto[]
+  /**
+   * Título de la lista de familias en la página y en el home. Una línea de
+   * servicio (Sistemas eléctricos) no tiene "familias de producto" sino servicios.
+   */
+  tituloFamilias: string
+  /** Bajada bajo ese título. Vacío usa el texto de catálogo de siempre. */
+  introFamilias: string
+  /** Razones para elegir la línea, en filas título/texto. Vacía: no se muestra. */
+  ventajas: Ventaja[]
+  /** Marcas con que se trabaja en una línea de servicio. Vacía: no se muestra. */
+  marcasAsociadas: string[]
+}
+
+export interface Ventaja {
+  titulo: string
+  texto: string
 }
 
 /**
@@ -103,6 +122,16 @@ async function comoFamilias(valor: unknown): Promise<FamiliaProducto[]> {
   return familias.flat()
 }
 
+function comoVentajas(valor: unknown): Ventaja[] {
+  if (!Array.isArray(valor)) return []
+  return valor.flatMap((item) => {
+    if (typeof item !== 'object' || item === null) return []
+    const { titulo, texto } = item as Record<string, unknown>
+    if (typeof titulo !== 'string') return []
+    return [{ titulo, texto: typeof texto === 'string' ? texto : '' }]
+  })
+}
+
 function comoLista(valor: unknown): string[] {
   return Array.isArray(valor)
     ? valor.filter((item): item is string => typeof item === 'string')
@@ -149,6 +178,13 @@ async function normalizar(data: Record<string, unknown>): Promise<Servicio> {
     marca: typeof data.marca === 'string' ? data.marca : '',
     catalogo: typeof data.catalogo === 'string' ? data.catalogo : '',
     familias: await comoFamilias(data.familias),
+    tituloFamilias:
+      typeof data.tituloFamilias === 'string' && data.tituloFamilias.trim()
+        ? data.tituloFamilias
+        : 'Familias de producto',
+    introFamilias: typeof data.introFamilias === 'string' ? data.introFamilias : '',
+    ventajas: comoVentajas(data.ventajas),
+    marcasAsociadas: comoLista(data.marcasAsociadas),
   }
 }
 
@@ -156,7 +192,7 @@ async function normalizar(data: Record<string, unknown>): Promise<Servicio> {
  * Las fotos de servicio aún no existen en /public. La página se diseñó para
  * funcionar sin ellas, así que se verifica en build en vez de renderizar un roto.
  */
-async function existeEnPublic(ruta: string): Promise<boolean> {
+export async function existeEnPublic(ruta: string): Promise<boolean> {
   if (!ruta.startsWith('/')) return false
   try {
     await fs.access(path.join(publicDir, ruta.slice(1)))
