@@ -14,6 +14,14 @@ export interface Servicio {
   imagen: string
   /** true solo si el archivo declarado en `imagen` existe en /public al momento del build. */
   imagenDisponible: boolean
+  /** Texto alternativo de `imagen`. Sin declarar: "Producto de la línea …". */
+  imagenAlt: string
+  /**
+   * Foto vertical (4:5) de la cabecera de la página, en lugar de `imagen`. Vacía si
+   * no se declara o el archivo no existe en /public: la cabecera usa `imagen`.
+   */
+  imagenCabecera: string
+  imagenCabeceraAlt: string
   /** Se conserva para el CMS; la página de detalle ya no lo renderiza. */
   beneficios: string[]
   normas: string[]
@@ -160,6 +168,7 @@ function comoEspecificaciones(valor: unknown): Especificacion[] {
  */
 async function normalizar(data: Record<string, unknown>): Promise<Servicio> {
   const imagen = typeof data.imagen === 'string' ? data.imagen : ''
+  const cabecera = typeof data.imagenCabecera === 'string' ? data.imagenCabecera : ''
 
   return {
     slug: String(data.slug ?? ''),
@@ -171,6 +180,13 @@ async function normalizar(data: Record<string, unknown>): Promise<Servicio> {
     alcance: typeof data.alcance === 'string' ? data.alcance : '',
     imagen,
     imagenDisponible: await existeEnPublic(imagen),
+    imagenAlt:
+      typeof data.imagenAlt === 'string'
+        ? data.imagenAlt
+        : `Producto de la línea ${String(data.titulo ?? '')}`,
+    imagenCabecera: (await existeEnPublic(cabecera)) ? cabecera : '',
+    imagenCabeceraAlt:
+      typeof data.imagenCabeceraAlt === 'string' ? data.imagenCabeceraAlt : '',
     beneficios: comoLista(data.beneficios),
     normas: comoLista(data.normas),
     sectores: comoLista(data.sectores),

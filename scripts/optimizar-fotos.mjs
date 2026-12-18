@@ -80,6 +80,53 @@ for (const [nombre, origen] of MAPA) {
   )
 }
 
+// Fotos de Sistemas eléctricos: escenas de trabajo, no producto sobre blanco, así
+// que llenan el encuadre (`cover`). `en-hero` va vertical (4:5) en la cabecera; las
+// otras dos, a 4:3 en el cuerpo. La del técnico es vertical y se recorta desde el
+// casco. La de medición sirve además de foto de la banda del home.
+{
+  const dir = 'assets-originales/Sistemas electricos'
+  const cabecera = `${dir}/en-hero.jpg`
+  const tecnico = `${dir}/colsan-ltda-LMb98OOtoYU-unsplash.jpg`
+  const medicion = `${dir}/toolmash-expo-PkHf7BUWbtk-unsplash.jpg`
+  const fotos = [
+    {
+      nombre: 'servicios/sistemas-electricos.webp',
+      origen: medicion,
+      ancho: 1200,
+      alto: 900,
+    },
+    {
+      nombre: 'sistemas-electricos/cabecera.webp',
+      origen: cabecera,
+      ancho: 960,
+      alto: 1200,
+    },
+    {
+      nombre: 'sistemas-electricos/proyectos-instalacion.webp',
+      origen: tecnico,
+      ancho: 1200,
+      alto: 900,
+      recorte: { left: 0, top: 600, width: 3024, height: 2268 },
+    },
+  ]
+  for (const { nombre, origen, ancho, alto, recorte } of fotos) {
+    const salida = path.join(DESTINO, nombre)
+    await mkdir(path.dirname(salida), { recursive: true })
+    const foto = sharp(origen)
+    if (recorte) foto.extract(recorte)
+    const info = await foto
+      .resize(ancho, alto, { fit: 'cover' })
+      .webp({ quality: 80 })
+      .toFile(salida)
+
+    const kb = Math.round(info.size / 1024)
+    console.log(
+      `${nombre.padEnd(36)} ${String(kb).padStart(4)} kB  <- ${path.basename(origen)}`
+    )
+  }
+}
+
 // Fondo del hero: foto ambiental, no de producto. Va a sangre con `cover`, así
 // que se conserva su proporción y solo se limita el ancho.
 {

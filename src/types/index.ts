@@ -39,15 +39,12 @@ export interface SocioComercial {
   /** Una línea sobre qué hace la empresa. */
   descripcion: string
   /**
-   * Logo en /public. Si el archivo no existe al construir, la tarjeta muestra el
+   * Logo en /public. Si el archivo no existe al construir, la fila muestra solo el
    * nombre en texto: el logo aparece solo cuando se sube.
    */
   logo: string
+  /** Sitio web oficial. Sin él, la fila va sin enlace. */
+  web?: string
   /** Categorías o líneas de producto, tal como las publica la empresa. */
   categorias: string[]
-  /**
-   * true en DE WIT: sus categorías son las líneas del sitio que tienen catálogo
-   * PDF, y cada una enlaza a su descarga.
-   */
-  conCatalogos?: boolean
 }

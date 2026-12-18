@@ -64,14 +64,12 @@ el formulario entregando las cotizaciones en el correo corporativo.
 
 Pendiente (nada de esto impide que el sitio funcione):
 
-| Pendiente                      | Dónde va                                                          | Mientras tanto                    |
-| ------------------------------ | ----------------------------------------------------------------- | --------------------------------- |
-| Horario de atención            | `siteConfig.contacto.horario`                                     | Se oculta                         |
-| 6 fotos de familia de producto | `public/images/` + frontmatter                                    | Las fichas van sin foto           |
-| Foto de Sistemas eléctricos    | `public/images/servicios/sistemas-electricos.webp`                | La banda y la página van sin foto |
-| Confirmar servicios eléctricos | `src/content/servicios/sistemas-electricos.md`                    | Se publican tal como están        |
-| Logos de socios comerciales    | `public/logo/socios/` (`dewit.png`, `filcar.png`, `stahlpro.png`) | Va el nombre en texto             |
-| Limpiar `public_html`          | Administrador de archivos                                         | Queda una copia sin uso ahí       |
+| Pendiente                      | Dónde va                                       | Mientras tanto              |
+| ------------------------------ | ---------------------------------------------- | --------------------------- |
+| Horario de atención            | `siteConfig.contacto.horario`                  | Se oculta                   |
+| 6 fotos de familia de producto | `public/images/` + frontmatter                 | Las fichas van sin foto     |
+| Confirmar servicios eléctricos | `src/content/servicios/sistemas-electricos.md` | Se publican tal como están  |
+| Limpiar `public_html`          | Administrador de archivos                      | Queda una copia sin uso ahí |
 
 Las fotos que faltan son: electroválvulas V70, manifold manual y sensores DS1
 (Neumática); filtro «Y» y skid de ingeniería (Vapor); guillotina HSS (Válvulas).
@@ -508,10 +506,13 @@ familias:
 con campos opcionales: `catalogo: ''` oculta los botones de PDF, `tituloFamilias` e
 `introFamilias` cambian el encabezado de la lista («Servicios»), `ventajas` agrega
 filas título/texto y `marcasAsociadas` muestra las marcas si las hay.
+`imagenCabecera` pone una foto vertical (4:5) en la cabecera en lugar de `imagen`.
 
 **Socios comerciales.** Los datos están en `sociosComerciales` de `src/config.ts`.
 El logo de cada uno se comprueba al construir: si el archivo no existe, va el nombre
-en texto. DE WIT muestra como categorías los catálogos PDF de las líneas.
+en texto. La sección es solo informativa: no ofrece los
+catálogos, que están en la página de cada línea. Con `web` se enlaza el sitio oficial
+de la marca.
 
 **Agregar una línea nueva**
 

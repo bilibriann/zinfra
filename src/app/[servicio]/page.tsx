@@ -6,6 +6,7 @@ import { assetPath } from '@/lib/assetPath'
 import { getAllServicios, getServicio } from '@/lib/servicios'
 import { anclaFamilia } from '@/lib/busqueda'
 import { ButtonLink } from '@/components/ui/Button'
+import { PorQueZinfra } from '@/components/ui/PorQueZinfra'
 import { Reveal } from '@/components/efectos/Reveal'
 import { DownloadIcon } from '@/components/ui/icons'
 
@@ -51,11 +52,15 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
   const { servicio: slug } = await props.params
   const servicio = await getServicio(slug)
   if (!servicio) notFound()
+  // Una línea de servicio (sin catálogo) muestra escenas de trabajo y no producto
+  // sobre blanco: las fotos del cuerpo van más grandes, a media ficha, y las
+  // especificaciones en una sola columna para que no queden apretadas al lado.
+  const fotosGrandes = !servicio.catalogo
 
   return (
     <>
       <section className="bg-primary text-on-primary">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-12 lg:grid-cols-[1fr_24rem] lg:items-center lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-12 lg:items-center lg:py-24 lg:grid-cols-[1fr_24rem]">
           <Reveal>
             <h1 className="text-display md:text-display-md max-w-3xl">
               {servicio.titulo}
@@ -84,13 +89,30 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
           </Reveal>
           {/* Foto de ejemplo de la línea, la misma de su banda en el home. En móvil
               va bajo los botones, topada en ancho para no ocupar toda la pantalla. El
-              marco blanco es porque las fotos de catálogo vienen sobre blanco. */}
-          {servicio.imagenDisponible && (
+              marco blanco es porque las fotos de catálogo vienen sobre blanco. Una línea
+              de servicio puede declarar en cambio una foto vertical propia
+              (`imagenCabecera`), que llena su marco. */}
+          {servicio.imagenCabecera && (
+            <Reveal
+              variante="foto"
+              className="aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg lg:max-w-none"
+            >
+              <Image
+                src={servicio.imagenCabecera}
+                alt={servicio.imagenCabeceraAlt}
+                width={960}
+                height={1200}
+                priority
+                className="h-full w-full object-cover"
+              />
+            </Reveal>
+          )}
+          {!servicio.imagenCabecera && servicio.imagenDisponible && (
             <Reveal variante="foto">
               <div className="aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg bg-white lg:max-w-none">
                 <Image
                   src={servicio.imagen}
-                  alt={`Producto de la línea ${servicio.titulo}`}
+                  alt={servicio.imagenAlt}
                   width={1200}
                   height={900}
                   priority
@@ -141,7 +163,9 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                           en la fila de al lado, que es lo contrario de lo que busca
                           una franja de catálogo. */}
                       {conFoto && (
-                        <figure className="w-full max-w-[22rem] md:col-span-4 md:max-w-none">
+                        <figure
+                          className={`w-full md:max-w-none ${fotosGrandes ? 'md:col-span-6' : 'max-w-[22rem] md:col-span-4'}`}
+                        >
                           {/* `contain` y no `cover`: la foto de catálogo ya viene
                               encuadrada a 4:3 sobre blanco y recortarla le cortaría
                               la brida o el volante al producto. El marco va en el
@@ -165,7 +189,15 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                         </figure>
                       )}
 
-                      <div className={conFoto ? 'md:col-span-8' : 'md:col-span-12'}>
+                      <div
+                        className={
+                          !conFoto
+                            ? 'md:col-span-12'
+                            : fotosGrandes
+                              ? 'md:col-span-6'
+                              : 'md:col-span-8'
+                        }
+                      >
                         <header>
                           <h3 className="text-headline-lg-mobile md:text-headline-lg text-on-surface">
                             {familia.nombre}
@@ -200,7 +232,9 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
                         {/* Dos columnas de campo/valor: una tabla de nueve filas, como
                             la de la guillotina, se lee de un vistazo en vez de caer a
                             lo largo. Se apila en una sola columna bajo sm. */}
-                        <dl className="mt-7 grid gap-x-10 sm:grid-cols-2">
+                        <dl
+                          className={`mt-7 grid gap-x-10 ${conFoto && fotosGrandes ? '' : 'sm:grid-cols-2'}`}
+                        >
                           {familia.items.map((spec) => (
                             <div
                               key={spec.valor}
@@ -288,36 +322,9 @@ export default async function ServicioPage(props: PageProps<'/[servicio]'>) {
         </div>
       </section>
 
-      {/* Ventajas de la línea, con el mismo lenguaje que "¿Por qué ZINFRA?" del
-          home: filas separadas por reglas finas, título a un lado y texto al
-          otro. Solo aparece si el .md las declara. */}
-      {servicio.ventajas.length > 0 && (
-        <section className="bg-surface-container">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
-            <Reveal>
-              <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
-                ¿Por qué ZINFRA Solutions?
-              </h2>
-            </Reveal>
-            <ul className="border-t border-outline-variant">
-              {servicio.ventajas.map((ventaja, i) => (
-                <li key={ventaja.titulo} className="border-b border-outline-variant">
-                  <Reveal retraso={i * 80}>
-                    <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
-                      <h3 className="text-body-md font-semibold text-on-surface">
-                        {ventaja.titulo}
-                      </h3>
-                      <p className="text-body-md text-on-surface-variant">
-                        {ventaja.texto}
-                      </p>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      {/* Misma sección que en el home, con las ventajas propias de la línea. Solo
+          aparece si el .md las declara. */}
+      {servicio.ventajas.length > 0 && <PorQueZinfra razones={servicio.ventajas} />}
 
       {/* Marcas con que trabaja una línea de servicio. Van como texto hasta que
           el cliente mande sus logos; vacía, la sección no existe. */}

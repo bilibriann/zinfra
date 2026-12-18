@@ -9,9 +9,12 @@ descripcion: >-
   después con estudios, pruebas y soporte técnico para que tus equipos operen
   de forma segura y continua.
 # TODO cliente: confirmar que estos son los servicios eléctricos que ofrece ZINFRA.
-# Foto pendiente del cliente: al subir public/images/servicios/sistemas-electricos.webp
-# aparece sola en la página y en el home.
+# Foto de la banda del home (y de «Estudios y soporte», más abajo).
 imagen: /images/servicios/sistemas-electricos.webp
+imagenAlt: Técnico midiendo contactores con un tester en un tablero eléctrico
+# Foto vertical (4:5) de la cabecera de la página; ahí reemplaza a `imagen`.
+imagenCabecera: /images/sistemas-electricos/cabecera.webp
+imagenCabeceraAlt: Tablero eléctrico con fuentes de poder, interruptores y cableado
 # Línea de servicio: sin catálogo PDF ni marca de fabricante.
 marca: ''
 catalogo: ''
@@ -22,6 +25,8 @@ introFamilias: >-
 familias:
   - nombre: Proyectos e instalación
     subtitulo: Desde la ingeniería hasta la puesta en marcha de tus equipos eléctricos.
+    imagen: /images/sistemas-electricos/proyectos-instalacion.webp
+    pieDeFoto: Trabajo en tablero eléctrico con casco y careta de protección.
     destacados:
       - 'LLAVE EN MANO'
       - 'INSTALACIÓN'
@@ -39,6 +44,8 @@ familias:
         valor: 'Pruebas eléctricas para verificar el estado y la puesta en servicio de los equipos'
   - nombre: Estudios y soporte
     subtitulo: Diagnóstico, ingeniería y acompañamiento técnico para tu instalación.
+    imagen: /images/servicios/sistemas-electricos.webp
+    pieDeFoto: Medición de contactores con tester.
     destacados:
       - 'CALIDAD DE ENERGÍA'
       - 'TERMOGRAFÍA'

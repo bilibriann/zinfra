@@ -36,22 +36,22 @@ export const siteConfig: SiteConfig = {
 
 // Socios comerciales del home, en orden de aparición. El cliente confirmó que
 // tiene autorización para mostrarlos. Logos: subir el archivo a la ruta de `logo`
-// (PNG o webp con fondo transparente); mientras no esté, la tarjeta va con el
-// nombre en texto.
+// (PNG o webp, recortado sin márgenes); mientras no esté, la fila va solo con
+// el nombre en texto.
 export const sociosComerciales: SocioComercial[] = [
   {
     nombre: 'DE WIT',
     descripcion:
       'Instrumentación, neumática, vapor y válvulas para aplicaciones industriales de medición y control.',
     logo: '/logo/socios/dewit.png',
-    categorias: [],
-    conCatalogos: true,
+    categorias: ['Instrumentación', 'Neumática', 'Vapor', 'Válvulas'],
   },
   {
     nombre: 'Filcar',
     descripcion:
       'Filtros de aire, aceite y separadores para maquinaria, compresores y equipos industriales.',
     logo: '/logo/socios/filcar.png',
+    web: 'https://www.filcar.cl/',
     categorias: [
       'Filtros de aire',
       'Filtros especiales',
@@ -67,6 +67,7 @@ export const sociosComerciales: SocioComercial[] = [
     descripcion:
       'Aceros, válvulas, bombas y equipos para los sectores minero e industrial.',
     logo: '/logo/socios/stahlpro.png',
+    web: 'https://stahlpro.cl/',
     categorias: ['Aceros', 'Válvulas', 'Poleas', 'Bombas', 'HDPE', 'Maquinaria'],
   },
 ]

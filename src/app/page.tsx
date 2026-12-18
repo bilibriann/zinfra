@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { assetPath } from '@/lib/assetPath'
 import { getAllServicios } from '@/lib/servicios'
 import { getSocios } from '@/lib/socios'
 import { indiceBusqueda } from '@/lib/busqueda'
 import { Buscador } from '@/components/ui/Buscador'
 import { ButtonLink } from '@/components/ui/Button'
+import { PorQueZinfra } from '@/components/ui/PorQueZinfra'
 import { Reveal } from '@/components/efectos/Reveal'
 import { ResaltadoLista } from '@/components/efectos/ResaltadoLista'
 import { siteConfig } from '@/config'
-import { DownloadIcon } from '@/components/ui/icons'
 
 const RAZONES = [
   {
@@ -109,8 +108,6 @@ export const metadata: Metadata = {
 export default async function Home() {
   const servicios = await getAllServicios()
   const socios = await getSocios()
-  // Solo las líneas con PDF: una línea de servicio no tiene catálogo que bajar.
-  const conCatalogo = servicios.filter((s) => s.catalogo)
 
   return (
     <>
@@ -215,74 +212,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Dos columnas desde lg: las razones corren a la derecha como filas de un
-          documento, separadas por reglas finas en vez de tarjetas, y el título
-          queda a la izquierda centrado en vertical: la columna se estira al alto
-          de la lista y lo centra (flex). No es sticky: se desplaza junto con la
-          sección, sin quedarse fijo al hacer scroll. Detrás del título va una
-          foto de producto como marca de agua (ver abajo). */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-12 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
-        {/* Marca de agua: la válvula de bola de la línea Válvulas, en gris y al
-            10%, detrás del título. Decorativa (alt vacío). La foto viene sobre
-            blanco y el multiply hace que ese blanco desaparezca en la sección,
-            que también es blanca. En móvil la columna toma un alto mínimo para
-            que la foto alcance a verse. Entra con el mismo acercamiento que el
-            resto de las fotos (Reveal "foto"). */}
-        <div className="relative isolate flex min-h-40 items-center lg:min-h-0">
-          <Reveal
-            variante="foto"
-            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-          >
-            <Image
-              src="/images/servicios/valvulas.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-contain opacity-10 mix-blend-multiply grayscale"
-            />
-          </Reveal>
-          <Reveal>
-            <h2 className="text-headline-lg-mobile md:text-headline-xl text-on-surface">
-              ¿Por qué ZINFRA Solutions?
-            </h2>
-          </Reveal>
-        </div>
-        {/* Las razones no son enlaces: el resaltado va más tenue (gris y barra
-            azul suave) para no sugerir que se pueden clicar. */}
-        <ResaltadoLista fondo="bg-surface-container" barra="bg-primary/50" atenuar>
-          <ul className="border-t border-outline-variant">
-            {RAZONES.map((razon, i) => (
-              <li
-                key={razon.titulo}
-                data-resaltable
-                className="group/fila border-b border-outline-variant"
-              >
-                {/* Escalonadas: en escritorio entran juntas y así se leen de
-                    arriba abajo. */}
-                <Reveal retraso={i * 80}>
-                  {/* Título a un lado, texto al otro desde md; en móvil
-                    el título va sobre el texto. */}
-                  <div className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-7">
-                    <h3 className="text-body-md font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
-                      {razon.titulo}
-                    </h3>
-                    <p className="text-body-md text-on-surface-variant transition-colors duration-200 group-data-[actual]/fila:text-on-surface">
-                      {razon.texto}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </ResaltadoLista>
-      </section>
+      <PorQueZinfra razones={RAZONES} />
 
-      {/* Socios comerciales: una columna por empresa, separadas por la regla gruesa
-          de las fichas de catálogo y no por tarjetas. Cada una lleva su logo (o el
-          nombre en texto mientras el logo no llega), qué hace y sus categorías en
-          filas de ficha técnica. En DE WIT las categorías son los catálogos PDF de
-          las líneas del sitio, así que esas filas sí son enlaces y llevan el
-          resaltado azul; en las demás las filas son solo texto. */}
+      {/* Socios comerciales: sección solo informativa, sin descargas (los catálogos
+          PDF viven en la página de cada línea). El único enlace es al sitio web oficial
+          de la marca, si está declarado en `web`. Una fila por empresa: logo,
+          nombre con descripción y rubros en texto corrido. Sin resaltado al pasar el
+          mouse, para no sugerir que las filas se pueden clicar. */}
       <section className="bg-surface-container">
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-12 lg:py-24">
           <Reveal>
@@ -298,91 +234,76 @@ export default async function Home() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-10">
+          <ul className="mt-12 border-t border-outline-variant">
             {socios.map((socio, i) => (
-              <Reveal key={socio.nombre} retraso={i * 80}>
-                <article className="border-t-2 border-primary/35 pt-8">
-                  {/* Caja de alto fijo para que los tres logos queden alineados
-                      aunque cada uno tenga otra proporción. */}
-                  <div className="flex h-20 items-center rounded-md border border-outline-variant bg-white px-5">
+              <li key={socio.nombre} className="border-b border-outline-variant">
+                <Reveal retraso={i * 80}>
+                  <div className="grid gap-6 py-8 md:grid-cols-[15rem_1fr] md:items-center md:gap-x-10 lg:grid-cols-[15rem_1fr_1fr] lg:py-10">
+                    {/* Placa blanca de tamaño fijo: los logos vienen sobre blanco y
+                        con proporciones distintas. Si el logo falta, queda solo el
+                        nombre del h3 para no repetirlo. */}
                     {socio.logoDisponible ? (
-                      <Image
-                        src={socio.logo}
-                        alt={`Logo de ${socio.nombre}`}
-                        width={240}
-                        height={80}
-                        className="h-12 w-auto max-w-full object-contain"
-                      />
+                      <div className="relative flex h-28 w-60 max-w-full items-center justify-center rounded-md border border-outline-variant bg-white px-5 md:row-span-2 lg:row-span-1">
+                        <Image
+                          src={socio.logo}
+                          alt={`Logo de ${socio.nombre}`}
+                          width={200}
+                          height={80}
+                          className="h-20 w-full object-contain"
+                        />
+                        {/* El logo también lleva al sitio, pero solo con el mouse o
+                            el dedo: para teclado y lector de pantalla ya está el
+                            enlace de texto, y así no se repite. */}
+                        {socio.web && (
+                          <a
+                            href={socio.web}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-md"
+                          />
+                        )}
+                      </div>
                     ) : (
-                      <span
+                      <div
                         aria-hidden="true"
-                        className="text-headline-lg-mobile font-bold uppercase tracking-wide text-primary"
-                      >
-                        {socio.nombre}
-                      </span>
+                        className="hidden md:row-span-2 md:block lg:row-span-1"
+                      />
                     )}
-                  </div>
-                  <h3 className="text-headline-lg-mobile mt-6 text-on-surface">
-                    {socio.nombre}
-                  </h3>
-                  <p className="text-body-md mt-3 text-on-surface-variant">
-                    {socio.descripcion}
-                  </p>
-
-                  <p className="text-label-sm mt-6 font-mono uppercase text-on-surface-variant">
-                    {socio.conCatalogos ? 'Catálogos' : 'Categorías'}
-                  </p>
-                  {socio.conCatalogos ? (
-                    <ResaltadoLista
-                      fondo="bg-primary/5"
-                      barra="bg-primary"
-                      atenuar
-                      className="mt-3"
-                    >
-                      <ul className="border-t border-outline-variant">
-                        {conCatalogo.map((servicio) => (
-                          <li
-                            key={servicio.slug}
-                            data-resaltable
-                            className="group/fila border-b border-outline-variant"
-                          >
-                            <a
-                              href={assetPath(servicio.catalogo)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-baseline gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                            >
-                              <span className="text-body-md flex-1 font-semibold text-on-surface transition-colors duration-200 group-data-[actual]/fila:text-primary">
-                                {servicio.titulo}
-                              </span>
-                              <span className="text-label-sm flex items-center gap-2 self-center font-mono uppercase text-primary">
-                                PDF
-                                <DownloadIcon
-                                  aria-hidden="true"
-                                  className="h-4 w-4 transition-transform duration-200 group-data-[actual]/fila:translate-y-0.5 motion-reduce:transition-none"
-                                />
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </ResaltadoLista>
-                  ) : (
-                    <ul className="mt-3 border-t border-outline-variant">
-                      {socio.categorias.map((categoria) => (
-                        <li
-                          key={categoria}
-                          className="text-body-md border-b border-outline-variant py-3 text-on-surface"
+                    <div>
+                      <h3 className="text-headline-lg-mobile text-on-surface">
+                        {socio.nombre}
+                      </h3>
+                      <p className="text-body-md mt-2 text-on-surface-variant">
+                        {socio.descripcion}
+                      </p>
+                      {socio.web && (
+                        <a
+                          href={socio.web}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="subrayado-crece mt-4 inline-flex items-center pb-1 text-base font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                         >
-                          {categoria}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </article>
-              </Reveal>
+                          Visitar sitio web
+                          <span className="sr-only">
+                            {' '}
+                            de {socio.nombre} (se abre en otra pestaña)
+                          </span>
+                          <span aria-hidden="true" className="ml-2">
+                            ↗
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-body-md text-on-surface">
+                      {socio.categorias.join(' · ')}
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -402,7 +323,7 @@ export default async function Home() {
       {servicios.map((servicio, i) => {
         const tono = TONOS_LINEA[i % TONOS_LINEA.length]
         const fotoDerecha = i % 2 === 1
-        // Sin foto (Sistemas eléctricos mientras el cliente no la manda) la ficha
+        // Una línea cuya foto todavía no llega va sin ella y la ficha
         // ocupa todo el ancho: con las columnas quedaba media banda vacía.
         const conFoto = servicio.imagenDisponible
         const columnas = !conFoto
@@ -429,7 +350,7 @@ export default async function Home() {
                       >
                         <Image
                           src={servicio.imagen}
-                          alt={`Producto de la línea ${servicio.titulo}`}
+                          alt={servicio.imagenAlt}
                           width={1200}
                           height={900}
                           className="foto-zoom h-full w-full object-contain"
