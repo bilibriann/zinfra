@@ -5,12 +5,12 @@ instrumentación, neumática, vapor y válvulas, distribuidor de **DE WIT**. Pre
 las cuatro líneas de producto con su catálogo técnico y recibe solicitudes de
 cotización por formulario, WhatsApp y correo.
 
-| Entorno          | Dirección                         | Cómo se actualiza                  |
-| ---------------- | --------------------------------- | ---------------------------------- |
-| **Producción**   | <https://www.zinfrasolutions.com> | A mano: build y subida a HostGator |
-| Desarrollo local | <http://localhost:3000>           | `npm run dev`                      |
+| Entorno          | Dirección                         | Cómo se actualiza         |
+| ---------------- | --------------------------------- | ------------------------- |
+| **Producción**   | <https://www.zinfrasolutions.com> | Automática: push a `main` |
+| Desarrollo local | <http://localhost:3000>           | `npm run dev`             |
 
-> **Un push a GitHub no actualiza el sitio de producción.** Ver
+> **Todo push a `main` se publica en producción.** Para revisar antes, usa una rama. Ver
 > [Despliegue en producción](#despliegue-en-producción-hostgator).
 
 ## Contenido
@@ -124,7 +124,7 @@ hay Node, base de datos ni API propia; Apache entrega archivos ya hechos.
 
 ```mermaid
 flowchart LR
-  subgraph build["En el computador: npm run build"]
+  subgraph build["En GitHub Actions: npm run build"]
     MD["Contenido<br/>src/content/servicios/*.md"]
     CFG["Datos del sitio<br/>src/config.ts"]
     ENV["Variables<br/>.env"]
@@ -137,7 +137,7 @@ flowchart LR
     PUB --> NEXT
     NEXT --> OUT
   end
-  OUT -- "zip por cPanel" --> APACHE["Apache en HostGator"]
+  OUT -- "FTPS desde GitHub Actions" --> APACHE["Apache en HostGator"]
   subgraph prod["En producción"]
     APACHE --> NAV["Navegador del cliente"]
     NAV -- "cotización" --> W3F["Web3Forms"]
@@ -593,6 +593,29 @@ sueltos en los componentes.
 > ellos.
 
 ## Despliegue en producción (HostGator)
+
+Cada push a `main` ejecuta `.github/workflows/deploy-hostgator.yml`: construye,
+verifica, sube por FTPS lo que cambió y comprueba que el sitio muestre ese build.
+Si falla antes de subir, producción queda como estaba. El resultado se ve en la
+pestaña **Actions** de GitHub; ahí también se puede lanzar a mano, por defecto
+como simulación.
+
+Secrets, en **Settings → Secrets and variables → Actions**:
+
+| Secret                             | Valor                                                         |
+| ---------------------------------- | ------------------------------------------------------------- |
+| `FTP_SERVER`                       | Nombre del servidor terminado en `hostgator.mx`, sin `ftp://` |
+| `FTP_USERNAME`                     | Usuario FTP completo, con `@dominio`                          |
+| `FTP_PASSWORD`                     | Clave de esa cuenta                                           |
+| `NEXT_PUBLIC_FORMS_ENDPOINT`       | Igual que en `.env`                                           |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Igual que en `.env`                                           |
+| `NEXT_PUBLIC_CONTACT_EMAIL`        | Igual que en `.env`                                           |
+
+La cuenta FTP es exclusiva para esto y su directorio es la raíz del dominio. Un
+cambio en `.env` no llega a producción: hay que actualizar también el secret y
+volver a publicar.
+
+Los pasos siguientes son el **respaldo manual**, por si GitHub o el FTP fallan.
 
 ```mermaid
 flowchart LR

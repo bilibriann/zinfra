@@ -8,6 +8,12 @@ DirectoryIndex index.html
 
 ErrorDocument 404 /404.html
 
+# Registro de lo ya subido que deja el despliegue automático. No es secreto, pero
+# no hay razón para publicarlo.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
 # ─── Redirección a https y dominio canónico ───
 # ACTIVA la variante B (con www), que coincide con siteConfig.url en
 # src/config.ts. Depende del certificado SSL del dominio: si venciera o se

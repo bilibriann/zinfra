@@ -1,5 +1,9 @@
 # Despliegue en HostGator
 
+> Cada push a `main` publica el sitio automáticamente (ver «Despliegue en
+> producción» en el README). Esta guía cubre la primera instalación y la subida
+> manual de respaldo.
+
 El sitio es un export estático (`output: 'export'`): `npm run build` genera la
 carpeta `out/` con HTML, CSS, JS, imágenes y PDF, y eso es lo único que se sube.
 HostGator no corre Node; no hay nada que instalar en el servidor.

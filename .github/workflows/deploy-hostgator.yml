@@ -1,0 +1,79 @@
+# Publica el sitio en HostGator con cada push a main. HostGator no corre Node: el
+# build se hace aquí y solo viaja out/ por FTPS. Si algo falla antes de la subida,
+# el sitio publicado no se toca. Secrets necesarios: README, «Despliegue».
+name: Publicar en HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: Simular (muestra qué subiría, sin cambiar nada)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# En fila y sin cancelar: cortar una subida a medias dejaría el sitio mezclado.
+concurrency:
+  group: hostgator
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # El botón manual permite elegir otra rama; producción sale solo de main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Acciones fijadas por commit: una etiqueta se puede mover, y estas
+      # conviven con la clave del hosting.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+
+      # next build también comprueba los tipos. Las NEXT_PUBLIC_* se hornean acá.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_FORMS_ENDPOINT: ${{ secrets.NEXT_PUBLIC_FORMS_ENDPOINT }}
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ secrets.NEXT_PUBLIC_CONTACT_EMAIL }}
+
+      - run: npm run check:export
+
+      # Solo sube lo que cambió y solo borra lo que él mismo subió antes. El
+      # destino es la carpeta asignada a la cuenta FTP, o sea la raíz del dominio.
+      - name: Subir a HostGator
+        uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # Exige un certificado válido: FTP_SERVER debe terminar en hostgator.mx.
+          security: strict
+          local-dir: ./out/
+          server-dir: ./
+          dry-run: ${{ inputs.simular || false }}
+
+      # Una cuenta FTP apuntando a otra carpeta sube sin errores y no publica nada.
+      - name: Comprobar el sitio publicado
+        if: ${{ !inputs.simular }}
+        run: |
+          for intento in 1 2 3 4 5; do
+            if curl -fsS --max-time 30 https://www.zinfrasolutions.com/ | cmp -s - out/index.html; then
+              echo "El sitio publicado coincide con este build."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::El sitio no muestra este build. Revisa que el directorio de la cuenta FTP sea la raíz del dominio."
+          exit 1
