@@ -580,14 +580,14 @@ sueltos en los componentes.
 
 ## Infraestructura
 
-| Pieza                | Servicio                   | Nota                                               |
-| -------------------- | -------------------------- | -------------------------------------------------- |
-| DNS del dominio      | HostGator                  | `zinfrasolutions.com`                              |
-| Hosting              | HostGator (Apache, cPanel) | Raíz del sitio: `/public_html/zinfrasolutions.com` |
-| Certificado SSL      | Let's Encrypt              | Cubre el dominio con y sin `www`                   |
-| Correo corporativo   | Titan                      | Se lee en `app.titan.email`, no en cPanel          |
-| Envío del formulario | Web3Forms                  | Entrega en la casilla con que se creó la key       |
-| Código               | GitHub                     | Repositorio público                                |
+| Pieza                | Servicio                   | Nota                                         |
+| -------------------- | -------------------------- | -------------------------------------------- |
+| DNS del dominio      | HostGator                  | `zinfrasolutions.com`                        |
+| Hosting              | HostGator (Apache, cPanel) | Raíz del sitio: `~/zinfrasolutions.com`      |
+| Certificado SSL      | Let's Encrypt              | Cubre el dominio con y sin `www`             |
+| Correo corporativo   | Titan                      | Se lee en `app.titan.email`, no en cPanel    |
+| Envío del formulario | Web3Forms                  | Entrega en la casilla con que se creó la key |
+| Código               | GitHub                     | Repositorio público                          |
 
 > **No modificar los registros MX del dominio**: el correo de Titan depende de
 > ellos.
@@ -669,7 +669,7 @@ Guarda este zip con la fecha en el nombre: es la forma más rápida de volver at
 
 1. cPanel → **Administrador de archivos** → **Configuración** → **Mostrar archivos
    ocultos**. Sin esto no se ve `.htaccess`.
-2. Abrir **`/public_html/zinfrasolutions.com`**. No es `public_html` a secas. Se
+2. Abrir **`~/zinfrasolutions.com`**. No está dentro de `public_html`; `~` es la carpeta principal de la cuenta. Se
    confirma en cPanel → **Dominios**, columna «Raíz del documento».
 3. Subir el zip con **Cargar**.
 4. Borrar solo la carpeta `_next/` anterior. Sus archivos cambian de nombre en cada
@@ -757,7 +757,7 @@ proyecto: `git worktree remove --force ../zinfra-anterior`.
 
 | Síntoma                                               | Causa probable                                            | Solución                                           |
 | ----------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
-| 403 en el inicio y 404 en lo demás                    | Los archivos quedaron en otra carpeta                     | Subirlos a `/public_html/zinfrasolutions.com`      |
+| 403 en el inicio y 404 en lo demás                    | Los archivos quedaron en otra carpeta                     | Subirlos a `~/zinfrasolutions.com`                 |
 | Una dirección inexistente muestra la 404 de HostGator | Falta `.htaccess`                                         | Mostrar archivos ocultos y subirlo                 |
 | La página carga sin estilos                           | Falta `_next/` o se construyó con `NEXT_PUBLIC_BASE_PATH` | Repetir el build y la subida                       |
 | «El formulario aún no está configurado»               | Se construyó sin `.env`                                   | Completar `.env`, reconstruir y subir              |

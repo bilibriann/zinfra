@@ -64,8 +64,8 @@ npm run check:export
 ## 4. Subida al hosting
 
 1. Entra al cPanel de HostGator → **Administrador de archivos**.
-2. Abre la raíz del dominio: **`/public_html/zinfrasolutions.com`**. No es
-   `public_html` a secas. Se confirma en cPanel → **Dominios**, columna «Raíz del
+2. Abre la raíz del dominio: **`~/zinfrasolutions.com`**. No está
+   dentro de `public_html`; `~` es la carpeta principal de la cuenta. Se confirma en cPanel → **Dominios**, columna «Raíz del
    documento».
 3. Activa **Configuración → Mostrar archivos ocultos**: el `.htaccess` empieza
    con punto y si no se ve no se sube.
@@ -135,7 +135,7 @@ assets de `_next/` tienen caché larga porque su nombre cambia con cada build.
 
 | Síntoma                                               | Causa                                      | Solución                                            |
 | ----------------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
-| Error 403 en el inicio y 404 en lo demás              | los archivos quedaron en otra carpeta      | subirlos a `/public_html/zinfrasolutions.com`       |
+| Error 403 en el inicio y 404 en lo demás              | los archivos quedaron en otra carpeta      | subirlos a `~/zinfrasolutions.com`                  |
 | Una dirección inexistente muestra la 404 de HostGator | no se subió `.htaccess`                    | mostrar archivos ocultos y subirlo                  |
 | La página carga sin estilos ni imágenes               | build con `NEXT_PUBLIC_BASE_PATH` definida | `npm run build` sin `NEXT_PUBLIC_BASE_PATH`         |
 | El formulario dice «aún no está configurado»          | build sin `.env`                           | crear `.env` (paso 2) y reconstruir                 |
